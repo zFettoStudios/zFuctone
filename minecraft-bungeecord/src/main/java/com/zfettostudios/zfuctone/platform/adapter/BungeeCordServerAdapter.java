@@ -1,11 +1,10 @@
 package com.zfettostudios.zfuctone.platform.adapter;
 
+import com.zfettostudios.zfuctone.model.constant.ValueConstant;
 import net.md_5.bungee.api.ProxyServer;
 import org.jspecify.annotations.NonNull;
 
 public class BungeeCordServerAdapter implements PlatformServerAdapter {
-    private final static double[] TPSEmpty = new double[0];
-
     @Override
     public boolean isProjectExists(@NonNull String name) {
         return ProxyServer.getInstance().getPluginManager().getPlugin(name) != null;
@@ -29,7 +28,7 @@ public class BungeeCordServerAdapter implements PlatformServerAdapter {
 
     @Override
     public double[] getTPS() {
-        return TPSEmpty;
+        return ValueConstant.TPS_EMPTY;
     }
 
     @Override

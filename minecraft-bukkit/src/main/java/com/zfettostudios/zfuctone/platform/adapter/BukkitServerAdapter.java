@@ -1,16 +1,14 @@
 package com.zfettostudios.zfuctone.platform.adapter;
 
 import com.zfettostudios.zfuctone.ZFuctone;
+import com.zfettostudios.zfuctone.model.constant.ValueConstant;
 import com.zfettostudios.zfuctone.model.constant.type.PlatformType;
-import com.zfettostudios.zfuctone.provider.ZFuctoneProvider;
 import com.zfettostudios.zfuctone.util.LazyInstance;
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.jspecify.annotations.NonNull;
 
 public class BukkitServerAdapter implements PlatformServerAdapter {
-    private final static double[] TPSEmpty = new double[0];
-
     private final LazyInstance<JavaPlugin> plugin = LazyInstance.build(zfuctone -> zfuctone.getLoader(JavaPlugin.class));
     private final LazyInstance<PlatformType> platformType = LazyInstance.build(ZFuctone::getPlatformType);
 
@@ -42,7 +40,7 @@ public class BukkitServerAdapter implements PlatformServerAdapter {
 
     @Override
     public double[] getTPS() {
-        if (platformType.get() == PlatformType.BUKKIT) return TPSEmpty;
+        if (platformType.get() == PlatformType.BUKKIT) return ValueConstant.TPS_EMPTY;
         return PaperServerAdapter.getTPS();
     }
 
