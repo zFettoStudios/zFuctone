@@ -17,18 +17,14 @@ import com.zfettostudios.zfuctone.resolver.library.LibraryResolver;
 import com.zfettostudios.zfuctone.resolver.ReflectionResolver;
 import org.bukkit.Bukkit;
 import org.bukkit.event.HandlerList;
-import org.bukkit.event.Listener;
 import org.bukkit.plugin.PluginManager;
 import org.jspecify.annotations.NonNull;
 
 import java.nio.file.Path;
-import java.util.Set;
-import java.util.concurrent.CopyOnWriteArraySet;
 
 public class BukkitZFuctone extends ZFuctoneImpl {
     private final BukkitLoader loader;
     private final PluginManager pm = Bukkit.getPluginManager();
-    private final Set<Listener> listeners = new CopyOnWriteArraySet<>();
 
     public BukkitZFuctone(BukkitLoader loader, ReflectionResolver reflectionResolver,
                           PlatformType platformType, LibraryResolver libraryResolver) {
@@ -55,19 +51,12 @@ public class BukkitZFuctone extends ZFuctoneImpl {
 
     @Override
     protected void registerListeners() {
-        listeners.clear();
-
-        register(new BukkitListener());
-    }
-
-    private void register(Listener listener) {
-        listeners.add(listener);
-        pm.registerEvents(listener, loader);
+        pm.registerEvents(new BukkitListener(), loader);
     }
 
     @Override
     protected void unregisterListeners() {
-        for (Listener listener : listeners) HandlerList.unregisterAll(listener);
+        HandlerList.unregisterAll(loader);
     }
 
     @Override

@@ -8,7 +8,8 @@ ext.libraries = [
         paper: "io.papermc.paper:dev-bundle:$paper_version",
         folia: "dev.folia:dev-bundle:$folia_version",
         spigot: "org.spigotmc:spigot-api:$spigot_version",
-        velocity: "com.velocitypowered:velocity-api:$velocity_version"
+        velocity: "com.velocitypowered:velocity-api:$velocity_version",
+        bungeecord: "net.md-5:bungeecord-api:$bungeecord_version"
     ],
 
     annotation: [
@@ -26,7 +27,8 @@ ext.libraries = [
     packeteventsmodern: [
         api: "net.flectone:packeteventsmodern-api:$packeteventsmodern_version",
         spigot: "net.flectone:packeteventsmodern-spigot:$packeteventsmodern_version",
-        velocity: "net.flectone:packeteventsmodern-velocity:$packeteventsmodern_version"
+        velocity: "net.flectone:packeteventsmodern-velocity:$packeteventsmodern_version",
+        bungeecord: "net.flectone:packeteventsmodern-bungeecord:$packeteventsmodern_version"
     ],
 
     libby: [
@@ -39,6 +41,7 @@ ext.libraries = [
         paper: "org.incendo:cloud-paper:$cloud_minecraft_version",
         bukkit: "org.incendo:cloud-bukkit:$cloud_minecraft_version",
         velocity: "org.incendo:cloud-velocity:$cloud_minecraft_version",
+        bungeecord: "org.incendo:cloud-bungee:$cloud_minecraft_version",
         brigadier: "com.mojang:brigadier:$mojang_brigadier_version"
     ],
 

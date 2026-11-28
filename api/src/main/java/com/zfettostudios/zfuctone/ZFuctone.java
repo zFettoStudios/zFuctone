@@ -20,7 +20,7 @@ import com.zfettostudios.zfuctone.service.PlatformPlayerService;
 import org.jspecify.annotations.NonNull;
 
 public interface ZFuctone extends Toggleable<ZFuctone> {
-    @NonNull <L> L getLoader(Class<L> loader);
+    @NonNull <L> L getLoader(Class<L> loaderClass);
 
     @NonNull Object getLoader();
 

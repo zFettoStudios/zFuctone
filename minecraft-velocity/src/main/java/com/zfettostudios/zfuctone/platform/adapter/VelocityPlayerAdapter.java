@@ -8,6 +8,7 @@ import com.zfettostudios.zfuctone.util.LazyInstance;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import java.util.Locale;
 import java.util.UUID;
 
 public class VelocityPlayerAdapter implements PlatformPlayerAdapter {
@@ -59,7 +60,13 @@ public class VelocityPlayerAdapter implements PlatformPlayerAdapter {
 
     @Override
     public @NonNull String getLocale(@NonNull Object platformPlayer) {
-        return "";
+        Player player = getPlayerFrom(platformPlayer);
+        if (player == null) return "";
+
+        Locale locale = player.getEffectiveLocale();
+        if (locale == null) return "";
+
+        return locale.toLanguageTag().toLowerCase().replace("-", "_");
     }
 
     @Override

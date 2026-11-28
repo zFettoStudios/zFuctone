@@ -39,12 +39,14 @@ subprojects {
         maven { url = sonatype_repository }
         maven { url = papermc_repository }
         maven { url = spigotmc_repository }
+        maven { url = spigotmc_2_repository }
         maven { url = jitpack_repository }
         maven { url = extendedclip_repository }
         maven { url = helpch_repository }
         maven { url = viaversion_repository }
         maven { url = opencollab_repository }
         maven { url = codemc_repository }
+        maven { url = minecraft_repository }
     }
 
     dependencies {

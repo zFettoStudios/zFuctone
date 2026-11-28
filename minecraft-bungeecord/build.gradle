@@ -1,0 +1,26 @@
+dependencies {
+    implementation project(":api")
+    implementation project(":common")
+
+    compileOnly libraries.platform.bungeecord
+
+    compileOnly libraries.cloud.bungeecord
+
+    compileOnly libraries.packeteventsmodern.bungeecord
+}
+
+processResources {
+    def props = [
+        "name": "$project_name",
+        "version": "$project_version",
+        "main": "${project_group}.BungeeCordLoader",
+        "author": "$project_authors"
+    ]
+
+    inputs.properties props
+    filteringCharset = "UTF-8"
+
+    filesMatching("bungee.yml") {
+        expand props
+    }
+}
