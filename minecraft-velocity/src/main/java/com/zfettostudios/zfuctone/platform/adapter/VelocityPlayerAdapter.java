@@ -39,6 +39,9 @@ public class VelocityPlayerAdapter implements PlatformPlayerAdapter {
 
     @Override
     public @NonNull PlatformPlayerAdapter executeCommand(@NonNull Object platformPlayer, @NonNull String command) {
+        Player player = getPlayerFrom(platformPlayer);
+        if (player != null) server.get().getCommandManager().executeAsync(player, command);
+
         return this;
     }
 
@@ -86,7 +89,7 @@ public class VelocityPlayerAdapter implements PlatformPlayerAdapter {
 
     @Override
     public boolean isOnline(@NonNull Object platformPlayer) {
-        return false;
+        return true;
     }
 
     @Override
