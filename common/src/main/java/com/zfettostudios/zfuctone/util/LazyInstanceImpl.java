@@ -17,6 +17,13 @@ public class LazyInstanceImpl<T> implements LazyInstance<T> {
     private int updateId = ZFuctoneProvider.updateId();
     private T instance;
 
+    public LazyInstanceImpl(Supplier<T> supplierGet, Function<ZFuctone, T> functionGet, boolean update, T init) {
+        this.supplierGet = supplierGet;
+        this.functionGet = functionGet;
+        this.update = update;
+        this.instance = init;
+    }
+
     @Override
     public @NonNull T get() {
         int latestUpdateId = ZFuctoneProvider.updateId();

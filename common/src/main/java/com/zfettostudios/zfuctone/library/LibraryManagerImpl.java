@@ -10,6 +10,7 @@ import com.alessiodp.libby.classloader.SystemClassLoaderHelper;
 import com.alessiodp.libby.classloader.URLClassLoaderHelper;
 import com.alessiodp.libby.logging.adapters.JDKLogAdapter;
 import com.alessiodp.libby.relocation.Relocation;
+import com.zfettostudios.zfuctone.ZFuctone;
 import com.zfettostudios.zfuctone.exception.LibraryLoadException;
 import com.zfettostudios.zfuctone.logging.ZLogger;
 import com.zfettostudios.zfuctone.logging.ZLoggerImpl;
@@ -28,8 +29,6 @@ import java.util.logging.Logger;
 @Getter
 @Accessors(fluent = true)
 public class LibraryManagerImpl implements LibraryManager {
-    private static boolean notInitLogger = true;
-
     protected final static Set<String> adventureArtifacts = new CopyOnWriteArraySet<>();
     protected final static Set<String> packetEventsArtifacts = new CopyOnWriteArraySet<>();
     protected final static Set<String> cloudArtifacts = new CopyOnWriteArraySet<>();
@@ -51,14 +50,7 @@ public class LibraryManagerImpl implements LibraryManager {
         cloudArtifacts.add("cloud-brigadier");
     }
 
-    protected final LazyInstance<ZLogger> logger = LazyInstance.build(zfuctone -> {
-        if (notInitLogger) {
-            notInitLogger = false;
-            return new ZLoggerImpl();
-        }
-
-        return zfuctone.logger();
-    });
+    protected final LazyInstance<ZLogger> logger = LazyInstance.build(ZFuctone::logger, new ZLoggerImpl());
     protected final Path saveDirectory;
     protected final Set<String> repositories = new CopyOnWriteArraySet<>();
     protected final IsolatedClassLoader isolatedClassLoader = new IsolatedClassLoader();
