@@ -1,3 +1,7 @@
 dependencies {
     implementation project(":api")
+
+    implementation libraries.byte_reflection.asm.core
+    implementation libraries.byte_reflection.asm.commons
+    implementation libraries.json.nanojson
 }

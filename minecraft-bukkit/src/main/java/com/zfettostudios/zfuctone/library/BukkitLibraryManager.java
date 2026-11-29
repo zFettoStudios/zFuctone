@@ -6,11 +6,6 @@ import java.nio.file.Path;
 
 public class BukkitLibraryManager extends LibraryManagerImpl {
     public BukkitLibraryManager(Path dataDirectory, PlatformType platformType) {
-        super(dataDirectory);
-
-        if (platformType == PlatformType.BUKKIT) cloudArtifacts.add("cloud-bukkit");
-        else cloudArtifacts.add("cloud-paper");
-
-        packetEventsArtifacts.add("packeteventsmodern-spigot");
+        super(dataDirectory, platformType == PlatformType.BUKKIT ? "cloud-bukkit" : "cloud-paper", "packeteventsmodern-spigot");
     }
 }

@@ -62,9 +62,12 @@ ext.libraries = [
             commons: "org.ow2.asm:asm-commons:$asm_version"
         ],
         byte_buddy: [
-            core: "net.bytebuddy:byte-buddy:$bytebuddy_version",
             agent: "net.bytebuddy:byte-buddy-agent:$bytebuddy_version"
         ]
+    ],
+
+    json: [
+        nanojson: "com.grack:nanojson:$nanojson_version"
     ],
 
     adventure: [

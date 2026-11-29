@@ -83,11 +83,6 @@ subprojects {
         compileOnly libraries.adventure.ansi
         compileOnly libraries.adventure.logger
 
-        compileOnly libraries.byte_reflection.asm.core
-        compileOnly libraries.byte_reflection.asm.commons
-        compileOnly libraries.byte_reflection.byte_buddy.core
-        compileOnly libraries.byte_reflection.byte_buddy.agent
-
         compileOnly libraries.rest.slf4j
 
         compileOnly libraries.rest.zjtime
@@ -123,11 +118,7 @@ subprojects {
         relocate("org.snakeyaml.engine", "${project_path_libraries}.snakeyaml")
         relocate("com.zfettostudios.zjtime", "${project_path_libraries}.zjtime")
         relocate("org.objectweb.asm", "${project_path_libraries}.asm")
-        relocate("me.lucko.jarrelocator", "${project_path_libraries}.jarrelocator")
-        relocate("net.bytebuddy", "${project_path_libraries}.bytebuddy")
-        relocate("win32-x86", "${project_path_libraries}.bytebuddy.win32-x86")
-        relocate("win32-x86-64", "${project_path_libraries}.bytebuddy.win32-x86-64")
-        relocate("win32-aarch64", "${project_path_libraries}.bytebuddy.win32-aarch64")
+        relocate("com.grack.nanojson", "${project_path_libraries}.nanojson")
         relocate("org.incendo.cloud", "${project_path_libraries}.cloud")
         relocate("io.leangen.geantyref", "${project_path_libraries}.cloud")
         relocate("com.google.gson", "${project_path_libraries}.gson")

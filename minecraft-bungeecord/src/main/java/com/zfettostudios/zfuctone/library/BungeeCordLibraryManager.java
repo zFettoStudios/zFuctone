@@ -4,9 +4,6 @@ import java.nio.file.Path;
 
 public class BungeeCordLibraryManager extends LibraryManagerImpl {
     public BungeeCordLibraryManager(Path dataDirectory) {
-        super(dataDirectory);
-
-        cloudArtifacts.add("cloud-bungee");
-        packetEventsArtifacts.add("packeteventsmodern-spigot");
+        super(dataDirectory, "cloud-bungee", "packeteventsmodern-bungeecord");
     }
 }
