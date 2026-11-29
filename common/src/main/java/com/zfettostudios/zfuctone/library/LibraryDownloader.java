@@ -23,8 +23,10 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.time.Duration;
 import java.util.Collection;
+import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.Semaphore;
 
 import static java.lang.System.Logger.Level.DEBUG;
@@ -34,6 +36,7 @@ final class LibraryDownloader {
     private static final String USER_AGENT = BuildConstant.PROJECT_NAME + '/' + BuildConstant.PROJECT_VERSION;
     private static final Duration CONNECT_TIMEOUT = Duration.ofSeconds(10);
     private static final Duration REQUEST_TIMEOUT = Duration.ofMinutes(1);
+    private static final Duration SNAPSHOT_CACHE_TTL = Duration.ofMinutes(5);
     private static final int MAX_CONCURRENT_REQUESTS = 6;
     private static final String SNAPSHOT_SUFFIX = "-SNAPSHOT";
 
@@ -42,6 +45,7 @@ final class LibraryDownloader {
         .followRedirects(HttpClient.Redirect.NORMAL)
         .build();
     private final Semaphore requestPermits = new Semaphore(MAX_CONCURRENT_REQUESTS);
+    private final Map<String, CachedSnapshotVersion> snapshotCache = new ConcurrentHashMap<>();
     private final LibraryLogger logger;
 
     LibraryDownloader(LibraryLogger logger) {
@@ -58,6 +62,10 @@ final class LibraryDownloader {
 
     static Path temporary(Path destination) {
         return destination.resolveSibling(destination.getFileName() + "." + UUID.randomUUID() + ".tmp");
+    }
+
+    void clearCaches() {
+        snapshotCache.clear();
     }
 
     Path download(Library library, Collection<String> urls, Path destination) {
@@ -113,9 +121,7 @@ final class LibraryDownloader {
 
         String fileVersion = version;
         if (version.endsWith(SNAPSHOT_SUFFIX)) {
-            String metadataName = repository.startsWith("file:") ? "maven-metadata-local.xml" : "maven-metadata.xml";
-            Optional<String> resolved = fetch(repository + partialPath + metadataName)
-                .flatMap(metadata -> snapshotVersion(metadata, version));
+            Optional<String> resolved = resolveSnapshotVersion(repository, partialPath, groupId, artifactId, version);
             if (resolved.isEmpty()) return Optional.empty();
 
             fileVersion = resolved.get();
@@ -123,6 +129,23 @@ final class LibraryDownloader {
 
         String suffix = classifier == null || classifier.isEmpty() ? "" : "-" + classifier;
         return Optional.of(repository + partialPath + artifactId + '-' + fileVersion + suffix + '.' + extension);
+    }
+
+    private Optional<String> resolveSnapshotVersion(String repository, String partialPath,
+                                                    String groupId, String artifactId, String version) {
+        String metadataName = repository.startsWith("file:") ? "maven-metadata-local.xml" : "maven-metadata.xml";
+        String metadataUrl = repository + partialPath + metadataName;
+        String cacheKey = groupId + ':' + artifactId + ':' + version + '@' + metadataUrl;
+
+        long now = System.nanoTime();
+        CachedSnapshotVersion cached = snapshotCache.get(cacheKey);
+        if (cached != null && (now - cached.loadedAtNanos()) < SNAPSHOT_CACHE_TTL.toNanos()) {
+            return Optional.of(cached.resolvedVersion());
+        }
+
+        Optional<String> resolved = fetch(metadataUrl).flatMap(metadata -> snapshotVersion(metadata, version));
+        resolved.ifPresent(ver -> snapshotCache.put(cacheKey, new CachedSnapshotVersion(ver, System.nanoTime())));
+        return resolved;
     }
 
     private Optional<String> snapshotVersion(byte[] metadata, String version) {
@@ -200,5 +223,8 @@ final class LibraryDownloader {
         } catch (IOException e) {
             logger.log(DEBUG, "Could not delete temporary file " + file, e);
         }
+    }
+
+    private record CachedSnapshotVersion(String resolvedVersion, long loadedAtNanos) {
     }
 }

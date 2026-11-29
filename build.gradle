@@ -92,7 +92,7 @@ subprojects {
         compileOnly libraries.integration.floodgate
         compileOnly libraries.integration.flectonepulse
         compileOnly libraries.integration.luckperms
-        compileOnly libraries.integration.skinsrestorer
+        //compileOnly libraries.integration.skinsrestorer
         compileOnly libraries.integration.miniplaceholders
     }
 
@@ -184,6 +184,7 @@ subprojects {
 static def getModuleName(String projectName) {
     if (projectName == "minecraft-bukkit") return "Bukkit"
     else if (projectName == "minecraft-velocity") return "Velocity"
+    else if (projectName == "minecraft-bungeecord") return "BungeeCord"
     else if (projectName == "minecraft-core") return "Core"
 
     return projectName

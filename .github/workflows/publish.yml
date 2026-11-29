@@ -41,6 +41,9 @@ jobs:
       - name: Build minecraft-core
         run: ./gradlew :minecraft-core:build
 
+      - name: Build minecraft-bungeecord
+        run: ./gradlew :minecraft-bungeecord:build
+
       - name: Upload artifacts
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
@@ -62,6 +65,14 @@ jobs:
         with:
           name: zFuctone Velocity
           path: build/compiled/zFuctone-Velocity-*.jar
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Upload BungeeCord artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: zFuctone BungeeCord
+          path: build/compiled/zFuctone-BungeeCord-*.jar
           if-no-files-found: warn
           retention-days: 14
 
