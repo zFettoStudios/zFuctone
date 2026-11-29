@@ -13,9 +13,9 @@ import com.velocitypowered.api.plugin.annotation.DataDirectory;
 import com.velocitypowered.api.proxy.ProxyServer;
 import com.zfettostudios.zfuctone.model.constant.BuildConstant;
 import com.zfettostudios.zfuctone.model.constant.type.PlatformType;
-import com.zfettostudios.zfuctone.resolver.library.LibraryResolver;
+import com.zfettostudios.zfuctone.library.LibraryManager;
 import com.zfettostudios.zfuctone.resolver.ReflectionResolverImpl;
-import com.zfettostudios.zfuctone.resolver.library.VelocityLibraryResolver;
+import com.zfettostudios.zfuctone.library.VelocityLibraryManager;
 import io.github.retrooper.packetevents.velocity.factory.VelocityPacketEventsBuilder;
 
 import java.nio.file.Path;
@@ -45,13 +45,13 @@ public class VelocityLoader {
 
     @Subscribe
     public void onProxyInitialize(ProxyInitializeEvent event) {
-        LibraryResolver libraryResolver = new VelocityLibraryResolver(dataDirectory);
-        libraryResolver.enable();
+        LibraryManager libraryManager = new VelocityLibraryManager(dataDirectory);
+        libraryManager.enable();
 
         PacketEvents.setAPI(VelocityPacketEventsBuilder.build(server, container, null, null));
         PacketEvents.getAPI().load();
 
-        zfuctone = new VelocityZFuctone(this, new ReflectionResolverImpl(), PlatformType.VELOCITY, libraryResolver);
+        zfuctone = new VelocityZFuctone(this, new ReflectionResolverImpl(), PlatformType.VELOCITY, libraryManager);
         zfuctone.enable();
     }
 

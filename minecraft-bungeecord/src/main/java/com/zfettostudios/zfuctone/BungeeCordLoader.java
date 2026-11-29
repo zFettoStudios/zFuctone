@@ -4,8 +4,8 @@ import com.github.retrooper.packetevents.PacketEvents;
 import com.zfettostudios.zfuctone.model.constant.BuildConstant;
 import com.zfettostudios.zfuctone.model.constant.type.PlatformType;
 import com.zfettostudios.zfuctone.resolver.ReflectionResolverImpl;
-import com.zfettostudios.zfuctone.resolver.library.BungeeCordLibraryResolver;
-import com.zfettostudios.zfuctone.resolver.library.LibraryResolver;
+import com.zfettostudios.zfuctone.library.BungeeCordLibraryManager;
+import com.zfettostudios.zfuctone.library.LibraryManager;
 import io.github.retrooper.packetevents.bungee.factory.BungeePacketEventsBuilder;
 import net.md_5.bungee.api.plugin.Plugin;
 
@@ -15,12 +15,12 @@ import java.security.CodeSource;
 
 public class BungeeCordLoader extends Plugin {
     private ZFuctone zfuctone;
-    private LibraryResolver libraryResolver;
+    private LibraryManager libraryManager;
 
     @Override
     public void onLoad() {
-        libraryResolver = new BungeeCordLibraryResolver(getDataPathInLoad());
-        libraryResolver.enable();
+        libraryManager = new BungeeCordLibraryManager(getDataPathInLoad());
+        libraryManager.enable();
 
         PacketEvents.setAPI(BungeePacketEventsBuilder.build(this));
         PacketEvents.getAPI().load();
@@ -28,7 +28,7 @@ public class BungeeCordLoader extends Plugin {
 
     @Override
     public void onEnable() {
-        zfuctone = new BungeeCordZFuctone(this, new ReflectionResolverImpl(), PlatformType.BUNGEECORD, libraryResolver);
+        zfuctone = new BungeeCordZFuctone(this, new ReflectionResolverImpl(), PlatformType.BUNGEECORD, libraryManager);
         zfuctone.enable();
     }
 

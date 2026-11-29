@@ -3,8 +3,8 @@ package com.zfettostudios.zfuctone;
 import com.github.retrooper.packetevents.PacketEvents;
 import com.zfettostudios.zfuctone.model.constant.BuildConstant;
 import com.zfettostudios.zfuctone.model.constant.type.PlatformType;
-import com.zfettostudios.zfuctone.resolver.library.BukkitLibraryResolver;
-import com.zfettostudios.zfuctone.resolver.library.LibraryResolver;
+import com.zfettostudios.zfuctone.library.BukkitLibraryManager;
+import com.zfettostudios.zfuctone.library.LibraryManager;
 import com.zfettostudios.zfuctone.resolver.ReflectionResolver;
 import com.zfettostudios.zfuctone.resolver.ReflectionResolverImpl;
 import io.github.retrooper.packetevents.factory.spigot.SpigotPacketEventsBuilder;
@@ -18,12 +18,12 @@ public class BukkitLoader extends JavaPlugin {
     private ZFuctone zfuctone;
     private final ReflectionResolver reflectionResolver = new ReflectionResolverImpl();
     private final PlatformType platformType = detectPlatformType();
-    private LibraryResolver libraryResolver;
+    private LibraryManager libraryManager;
 
     @Override
     public void onLoad() {
-        libraryResolver = new BukkitLibraryResolver(getDataPathInLoad(), platformType);
-        libraryResolver.enable();
+        libraryManager = new BukkitLibraryManager(getDataPathInLoad(), platformType);
+        libraryManager.enable();
 
         PacketEvents.setAPI(SpigotPacketEventsBuilder.build(this));
         PacketEvents.getAPI().load();
@@ -31,7 +31,7 @@ public class BukkitLoader extends JavaPlugin {
 
     @Override
     public void onEnable() {
-        zfuctone = new BukkitZFuctone(this, reflectionResolver, platformType, libraryResolver);
+        zfuctone = new BukkitZFuctone(this, reflectionResolver, platformType, libraryManager);
         zfuctone.enable();
     }
 

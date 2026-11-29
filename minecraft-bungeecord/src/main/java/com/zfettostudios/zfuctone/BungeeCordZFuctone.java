@@ -14,7 +14,7 @@ import com.zfettostudios.zfuctone.platform.registry.BungeeCordPermissionRegistry
 import com.zfettostudios.zfuctone.platform.registry.CommandRegistry;
 import com.zfettostudios.zfuctone.platform.registry.PermissionRegistry;
 import com.zfettostudios.zfuctone.resolver.ReflectionResolver;
-import com.zfettostudios.zfuctone.resolver.library.LibraryResolver;
+import com.zfettostudios.zfuctone.library.LibraryManager;
 import net.md_5.bungee.api.plugin.PluginManager;
 import org.jspecify.annotations.NonNull;
 
@@ -26,8 +26,8 @@ public class BungeeCordZFuctone extends ZFuctoneImpl {
     private final PluginManager pm;
 
     public BungeeCordZFuctone(BungeeCordLoader loader, ReflectionResolver reflectionResolver,
-                              PlatformType platformType, LibraryResolver libraryResolver) {
-        super(reflectionResolver, platformType, libraryResolver);
+                              PlatformType platformType, LibraryManager libraryManager) {
+        super(reflectionResolver, platformType, libraryManager);
 
         this.loader = loader;
         pm = loader.getProxy().getPluginManager();

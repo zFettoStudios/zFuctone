@@ -13,7 +13,7 @@ import com.zfettostudios.zfuctone.platform.registry.BukkitCommandRegistry;
 import com.zfettostudios.zfuctone.platform.registry.BukkitPermissionRegistry;
 import com.zfettostudios.zfuctone.platform.registry.CommandRegistry;
 import com.zfettostudios.zfuctone.platform.registry.PermissionRegistry;
-import com.zfettostudios.zfuctone.resolver.library.LibraryResolver;
+import com.zfettostudios.zfuctone.library.LibraryManager;
 import com.zfettostudios.zfuctone.resolver.ReflectionResolver;
 import org.bukkit.Bukkit;
 import org.bukkit.event.HandlerList;
@@ -27,9 +27,9 @@ public class BukkitZFuctone extends ZFuctoneImpl {
     private final PluginManager pm = Bukkit.getPluginManager();
 
     public BukkitZFuctone(BukkitLoader loader, ReflectionResolver reflectionResolver,
-                          PlatformType platformType, LibraryResolver libraryResolver) {
+                          PlatformType platformType, LibraryManager libraryManager) {
         this.loader = loader;
-        super(reflectionResolver, platformType, libraryResolver);
+        super(reflectionResolver, platformType, libraryManager);
     }
 
     @Override

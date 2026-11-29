@@ -55,7 +55,7 @@ import com.zfettostudios.zfuctone.platform.registry.PlaceholderRegistry;
 import com.zfettostudios.zfuctone.platform.registry.PlaceholderRegistryImpl;
 import com.zfettostudios.zfuctone.provider.FactoryProviderImpl;
 import com.zfettostudios.zfuctone.provider.ZFuctoneProvider;
-import com.zfettostudios.zfuctone.resolver.library.LibraryResolver;
+import com.zfettostudios.zfuctone.library.LibraryManager;
 import com.zfettostudios.zfuctone.resolver.ReflectionResolver;
 import com.zfettostudios.zfuctone.scheduler.TaskScheduler;
 import com.zfettostudios.zfuctone.scheduler.TaskSchedulerImpl;
@@ -79,7 +79,7 @@ public abstract class ZFuctoneImpl implements ZFuctone {
     protected final MessageDispatcher messageDispatcher;
     protected final ReflectionResolver reflectionResolver;
     protected final ModuleController moduleController;
-    protected final LibraryResolver libraryResolver;
+    protected final LibraryManager libraryManager;
     protected final PermissionRegistry permissionRegistry;
     protected final PlaceholderRegistry placeholderRegistry;
     protected final ListenerRegistry listenerRegistry;
@@ -90,13 +90,13 @@ public abstract class ZFuctoneImpl implements ZFuctone {
 
     protected boolean isEnable;
 
-    public ZFuctoneImpl(ReflectionResolver reflectionResolver, PlatformType platformType, LibraryResolver libraryResolver) {
+    public ZFuctoneImpl(ReflectionResolver reflectionResolver, PlatformType platformType, LibraryManager libraryManager) {
         ZFuctoneProvider.set(this);
         FactoryProviderImpl.init();
 
         this.reflectionResolver = reflectionResolver;
         this.platformType = platformType;
-        this.libraryResolver = libraryResolver;
+        this.libraryManager = libraryManager;
 
         PacketEvents.getAPI().init();
         PacketEvents.getAPI().getSettings()
@@ -164,7 +164,7 @@ public abstract class ZFuctoneImpl implements ZFuctone {
         playerService.disable();
 
         fileFacade.disable();
-        libraryResolver.disable();
+        libraryManager.disable();
 
         taskScheduler.shutdown();
 

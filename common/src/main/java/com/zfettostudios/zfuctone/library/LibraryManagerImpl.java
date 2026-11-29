@@ -1,34 +1,35 @@
-package com.zfettostudios.zfuctone.resolver.library;
+package com.zfettostudios.zfuctone.library;
+
+import lombok.Getter;
+import lombok.experimental.Accessors;
 
 import com.alessiodp.libby.Library;
-import com.alessiodp.libby.LibraryManager;
 import com.alessiodp.libby.classloader.ClassLoaderHelper;
+import com.alessiodp.libby.classloader.IsolatedClassLoader;
 import com.alessiodp.libby.classloader.SystemClassLoaderHelper;
 import com.alessiodp.libby.classloader.URLClassLoaderHelper;
 import com.alessiodp.libby.logging.adapters.JDKLogAdapter;
 import com.alessiodp.libby.relocation.Relocation;
 import com.zfettostudios.zfuctone.exception.LibraryLoadException;
+import com.zfettostudios.zfuctone.logging.ZLogger;
+import com.zfettostudios.zfuctone.logging.ZLoggerImpl;
 import com.zfettostudios.zfuctone.model.constant.BuildConstant;
+import com.zfettostudios.zfuctone.util.LazyInstance;
 import org.jetbrains.annotations.NotNull;
 import org.jspecify.annotations.NonNull;
 
-import java.io.IOException;
-import java.io.UncheckedIOException;
 import java.net.URLClassLoader;
-import java.nio.file.Files;
 import java.nio.file.Path;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
-import java.util.Arrays;
-import java.util.Base64;
-import java.util.Collection;
 import java.util.Set;
+import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CopyOnWriteArraySet;
 import java.util.logging.Logger;
 
-import static java.util.Objects.requireNonNull;
+@Getter
+@Accessors(fluent = true)
+public class LibraryManagerImpl implements LibraryManager {
+    private static boolean notInitLogger = true;
 
-public abstract class LibraryResolverImpl extends LibraryManager implements LibraryResolver {
     protected final static Set<String> adventureArtifacts = new CopyOnWriteArraySet<>();
     protected final static Set<String> packetEventsArtifacts = new CopyOnWriteArraySet<>();
     protected final static Set<String> cloudArtifacts = new CopyOnWriteArraySet<>();
@@ -50,102 +51,69 @@ public abstract class LibraryResolverImpl extends LibraryManager implements Libr
         cloudArtifacts.add("cloud-brigadier");
     }
 
-    private final ClassLoaderHelper classLoaderHelper;
+    protected final LazyInstance<ZLogger> logger = LazyInstance.build(zfuctone -> {
+        if (notInitLogger) {
+            notInitLogger = false;
+            return new ZLoggerImpl();
+        }
 
-    public LibraryResolverImpl(Path dataDirectory) {
-        super(new JDKLogAdapter(Logger.getGlobal()), dataDirectory, "libraries");
+        return zfuctone.logger();
+    });
+    protected final Path saveDirectory;
+    protected final Set<String> repositories = new CopyOnWriteArraySet<>();
+    protected final IsolatedClassLoader isolatedClassLoader = new IsolatedClassLoader();
+    protected final ClassLoaderHelper classLoaderHelper;
+    protected final com.alessiodp.libby.LibraryManager libbyLibraryManager;
+
+    public LibraryManagerImpl(Path dataDirectory) {
+        this.saveDirectory = dataDirectory.resolve("libraries");
+        libbyLibraryManager = new com.alessiodp.libby.LibraryManager(new JDKLogAdapter(Logger.getGlobal()), dataDirectory, "libraries") {
+            @Override
+            protected void addToClasspath(@NotNull Path file) {
+                classLoaderHelper().addToClasspath(file);
+            }
+        };
 
         ClassLoader classLoader = getClass().getClassLoader();
-        if (classLoader instanceof URLClassLoader urlClassLoader) {
-            classLoaderHelper = new URLClassLoaderHelper(urlClassLoader, this);
-        } else if (classLoader == ClassLoader.getSystemClassLoader()) {
-            classLoaderHelper = new SystemClassLoaderHelper(classLoader, this);
-        } else {
-            throw new LibraryLoadException("Unsupported class loader: " + classLoader.getClass().getName());
-        }
+        if (classLoader instanceof URLClassLoader urlClassLoader)
+            classLoaderHelper = new URLClassLoaderHelper(urlClassLoader, libbyLibraryManager);
+        else if (classLoader == ClassLoader.getSystemClassLoader())
+            classLoaderHelper = new SystemClassLoaderHelper(classLoader, libbyLibraryManager);
+        else throw new LibraryLoadException("Unsupported class loader: " + classLoader.getClass().getName());
     }
 
     @Override
-    public @NonNull LibraryResolver enable() {
+    public @NonNull CompletableFuture<Void> loadAsync(@NonNull Library library) {
+        return CompletableFuture.completedFuture(null);
+    }
+
+    @Override
+    public @NonNull CompletableFuture<Void> unloadAsync(@NonNull Library library) {
+        return CompletableFuture.completedFuture(null);
+    }
+
+    @Override
+    public @NonNull CompletableFuture<Path> downloadAsync(@NonNull Library library) {
+        return CompletableFuture.completedFuture(saveDirectory);
+    }
+
+    @Override
+    public @NonNull LibraryManager addRepository(@NonNull String repository) {
+        repositories.add(repository);
+        libbyLibraryManager.addRepository(repository);
+        return this;
+    }
+
+    @Override
+    public @NonNull LibraryManager enable() {
         resolveRepositories();
         loadLibraries();
         return this;
     }
 
     @Override
-    public @NonNull LibraryResolver disable() {
+    public @NonNull LibraryManager disable() {
         return this;
-    }
-
-    @Override
-    public @NonNull Path downloadLibrary(@NonNull Library library) {
-        Path file = saveDirectory.resolve(requireNonNull(library, "library").getPath());
-        if (Files.exists(file)) {
-            if (library.hasRelocations())
-                file = relocate(file, requireNonNull(library.getRelocatedPath(), "library.getRelocatedPath()"),
-                    library.getRelocations());
-
-            return file;
-        }
-
-        Collection<String> urls = resolveLibrary(library);
-        if (urls.isEmpty())
-            throw new LibraryLoadException("Library \"" + library + "\" couldn't be resolved, add a repository");
-
-        MessageDigest md = null;
-        if (library.hasChecksum()) {
-            try {
-                md = MessageDigest.getInstance("SHA-256");
-            } catch (NoSuchAlgorithmException e) {
-                throw new LibraryLoadException("SHA-256 is not available", e);
-            }
-        }
-
-        Path out = file.resolveSibling(file.getFileName() + ".tmp");
-        out.toFile().deleteOnExit();
-
-        try {
-            Files.createDirectories(file.getParent());
-
-            for (String url : urls) {
-                byte[] bytes = downloadLibrary(url);
-                if (bytes == null) continue;
-
-                if (md != null) {
-                    byte[] checksum = md.digest(bytes);
-                    if (!Arrays.equals(checksum, library.getChecksum())) {
-                        logger.warn("*** INVALID CHECKSUM ***");
-                        logger.warn(" Library :  " + library);
-                        logger.warn(" URL :  " + url);
-                        logger.warn(" Expected :  " + Base64.getEncoder().encodeToString(library.getChecksum()));
-                        logger.warn(" Actual :  " + Base64.getEncoder().encodeToString(checksum));
-                        continue;
-                    }
-                }
-
-                Files.write(out, bytes);
-                Files.move(out, file);
-
-                if (library.hasRelocations()) file = relocate(file, requireNonNull(library.getRelocatedPath(),
-                    "library.getRelocatedPath()"), library.getRelocations());
-
-                return file;
-            }
-        } catch (IOException e) {
-            throw new UncheckedIOException(e);
-        } finally {
-            try {
-                Files.deleteIfExists(out);
-            } catch (IOException _) {
-            }
-        }
-
-        throw new LibraryLoadException("Failed to download library \"" + library + "\"");
-    }
-
-    @Override
-    protected void addToClasspath(@NotNull Path path) {
-        classLoaderHelper.addToClasspath(path);
     }
 
     private void loadLibraries() {
@@ -155,7 +123,7 @@ public abstract class LibraryResolverImpl extends LibraryManager implements Libr
         loadPacketEvents();
         loadPlatformLibraries();
 
-        loadLibrary(Library.builder()
+        libbyLibraryManager.loadLibrary(Library.builder()
             .groupId("com{}github{}zfettostudios")
             .artifactId("zjtime")
             .version(BuildConstant.ZJTIME_VERSION)
@@ -170,7 +138,7 @@ public abstract class LibraryResolverImpl extends LibraryManager implements Libr
     }
 
     private void loadJackson() {
-        loadLibrary(Library.builder()
+        libbyLibraryManager.loadLibrary(Library.builder()
             .groupId("tools{}jackson{}dataformat")
             .artifactId("jackson-dataformat-yaml")
             .version(BuildConstant.JACKSON_VERSION)
@@ -204,7 +172,7 @@ public abstract class LibraryResolverImpl extends LibraryManager implements Libr
             .build()
         );
 
-        loadLibrary(Library.builder()
+        libbyLibraryManager.loadLibrary(Library.builder()
             .groupId("org{}snakeyaml")
             .artifactId("snakeyaml-engine")
             .version(BuildConstant.SNAKEYAML_VERSION)
@@ -229,7 +197,7 @@ public abstract class LibraryResolverImpl extends LibraryManager implements Libr
         );
     }
     private void loadAdventure() {
-        adventureArtifacts.forEach(artifact -> loadLibrary(Library.builder()
+        adventureArtifacts.forEach(artifact -> libbyLibraryManager.loadLibrary(Library.builder()
             .groupId("net{}kyori")
             .artifactId(artifact)
             .version(BuildConstant.ADVENTURE_VERSION)
@@ -244,7 +212,7 @@ public abstract class LibraryResolverImpl extends LibraryManager implements Libr
         ));
     }
     private void loadCloud() {
-        loadLibrary(Library.builder()
+        libbyLibraryManager.loadLibrary(Library.builder()
             .groupId("org{}incendo")
             .artifactId("cloud-core")
             .version(BuildConstant.CLOUD_CORE_VERSION)
@@ -262,7 +230,7 @@ public abstract class LibraryResolverImpl extends LibraryManager implements Libr
             )
             .build());
 
-        cloudArtifacts.forEach(artifact -> loadLibrary(Library.builder()
+        cloudArtifacts.forEach(artifact -> libbyLibraryManager.loadLibrary(Library.builder()
             .groupId("org{}incendo")
             .artifactId(artifact)
             .version(BuildConstant.CLOUD_MINECRAFT_VERSION)
@@ -282,7 +250,7 @@ public abstract class LibraryResolverImpl extends LibraryManager implements Libr
         ));
     }
     private void loadPacketEvents() {
-        packetEventsArtifacts.forEach(artifact -> loadLibrary(Library.builder()
+        packetEventsArtifacts.forEach(artifact -> libbyLibraryManager.loadLibrary(Library.builder()
             .groupId("net{}flectone")
             .artifactId(artifact)
             .version(BuildConstant.PACKETEVENTSMODERN_VERSION)
@@ -316,7 +284,6 @@ public abstract class LibraryResolverImpl extends LibraryManager implements Libr
     }
 
     private void resolveRepositories() {
-        addJitPack();
         addRepository(BuildConstant.MAVEN_REPOSITORY);
         addRepository(BuildConstant.CODEMC_REPOSITORY);
         addRepository(BuildConstant.JITPACK_REPOSITORY);

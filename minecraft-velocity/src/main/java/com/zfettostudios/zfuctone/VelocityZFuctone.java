@@ -14,7 +14,7 @@ import com.zfettostudios.zfuctone.platform.registry.CommandRegistry;
 import com.zfettostudios.zfuctone.platform.registry.PermissionRegistry;
 import com.zfettostudios.zfuctone.platform.registry.VelocityCommandRegistry;
 import com.zfettostudios.zfuctone.platform.registry.VelocityPermissionRegistry;
-import com.zfettostudios.zfuctone.resolver.library.LibraryResolver;
+import com.zfettostudios.zfuctone.library.LibraryManager;
 import com.zfettostudios.zfuctone.resolver.ReflectionResolver;
 import org.jspecify.annotations.NonNull;
 
@@ -26,10 +26,10 @@ public class VelocityZFuctone extends ZFuctoneImpl {
     private final EventManager em;
 
     public VelocityZFuctone(VelocityLoader loader, ReflectionResolver reflectionResolver,
-                            PlatformType platformType, LibraryResolver libraryResolver) {
+                            PlatformType platformType, LibraryManager libraryManager) {
         this.loader = loader;
         this.em = loader.getServer().getEventManager();
-        super(reflectionResolver, platformType, libraryResolver);
+        super(reflectionResolver, platformType, libraryManager);
     }
 
     @Override

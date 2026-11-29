@@ -1,9 +1,9 @@
-package com.zfettostudios.zfuctone.resolver.library;
+package com.zfettostudios.zfuctone.library;
 
 import java.nio.file.Path;
 
-public class VelocityLibraryResolver extends LibraryResolverImpl {
-    public VelocityLibraryResolver(Path dataDirectory) {
+public class VelocityLibraryManager extends LibraryManagerImpl {
+    public VelocityLibraryManager(Path dataDirectory) {
         super(dataDirectory);
 
         cloudArtifacts.add("cloud-velocity");

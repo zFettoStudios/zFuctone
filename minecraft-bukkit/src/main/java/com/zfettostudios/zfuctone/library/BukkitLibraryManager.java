@@ -1,11 +1,11 @@
-package com.zfettostudios.zfuctone.resolver.library;
+package com.zfettostudios.zfuctone.library;
 
 import com.zfettostudios.zfuctone.model.constant.type.PlatformType;
 
 import java.nio.file.Path;
 
-public class BukkitLibraryResolver extends LibraryResolverImpl {
-    public BukkitLibraryResolver(Path dataDirectory, PlatformType platformType) {
+public class BukkitLibraryManager extends LibraryManagerImpl {
+    public BukkitLibraryManager(Path dataDirectory, PlatformType platformType) {
         super(dataDirectory);
 
         if (platformType == PlatformType.BUKKIT) cloudArtifacts.add("cloud-bukkit");
