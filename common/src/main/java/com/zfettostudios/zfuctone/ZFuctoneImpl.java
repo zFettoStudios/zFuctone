@@ -53,7 +53,6 @@ import com.zfettostudios.zfuctone.platform.registry.ListenerRegistryImpl;
 import com.zfettostudios.zfuctone.platform.registry.PermissionRegistry;
 import com.zfettostudios.zfuctone.platform.registry.PlaceholderRegistry;
 import com.zfettostudios.zfuctone.platform.registry.PlaceholderRegistryImpl;
-import com.zfettostudios.zfuctone.provider.FactoryProviderImpl;
 import com.zfettostudios.zfuctone.provider.ZFuctoneProvider;
 import com.zfettostudios.zfuctone.library.LibraryManager;
 import com.zfettostudios.zfuctone.resolver.ReflectionResolver;
@@ -92,7 +91,6 @@ public abstract class ZFuctoneImpl implements ZFuctone {
 
     public ZFuctoneImpl(ReflectionResolver reflectionResolver, PlatformType platformType, LibraryManager libraryManager) {
         ZFuctoneProvider.set(this);
-        FactoryProviderImpl.init();
 
         this.reflectionResolver = reflectionResolver;
         this.platformType = platformType;

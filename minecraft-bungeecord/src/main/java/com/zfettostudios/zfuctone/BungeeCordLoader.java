@@ -3,6 +3,7 @@ package com.zfettostudios.zfuctone;
 import com.github.retrooper.packetevents.PacketEvents;
 import com.zfettostudios.zfuctone.model.constant.BuildConstant;
 import com.zfettostudios.zfuctone.model.constant.type.PlatformType;
+import com.zfettostudios.zfuctone.provider.FactoryProviderImpl;
 import com.zfettostudios.zfuctone.resolver.ReflectionResolverImpl;
 import com.zfettostudios.zfuctone.library.BungeeCordLibraryManager;
 import com.zfettostudios.zfuctone.library.LibraryManager;
@@ -19,6 +20,8 @@ public class BungeeCordLoader extends Plugin {
 
     @Override
     public void onLoad() {
+        FactoryProviderImpl.init();
+
         libraryManager = new BungeeCordLibraryManager(getDataPathInLoad());
         libraryManager.enable();
 
