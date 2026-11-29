@@ -194,7 +194,6 @@ public class LibraryManagerImpl implements LibraryManager {
             .artifactId(artifact)
             .version(BuildConstant.ADVENTURE_VERSION)
             .repository(BuildConstant.MAVEN_REPOSITORY)
-            .resolveTransitiveDependencies(true)
             .relocate(Relocation.builder()
                 .pattern("com{}google{}gson")
                 .relocatedPattern(BuildConstant.PROJECT_PATH_LIBRARIES + ".gson")
