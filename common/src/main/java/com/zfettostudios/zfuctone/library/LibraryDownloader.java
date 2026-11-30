@@ -80,6 +80,8 @@ final class LibraryDownloader {
 
     Optional<Path> tryDownload(String description, Collection<String> urls, Path destination, byte @Nullable [] checksum) {
         for (String url : urls) {
+            if (isUpToDate(destination, url)) return Optional.of(destination);
+
             Path temporary = temporary(destination);
             try {
                 Files.createDirectories(destination.getParent());
@@ -91,7 +93,8 @@ final class LibraryDownloader {
                 }
 
                 moveIntoPlace(temporary, destination);
-                logger.get().info("Downloaded {} from {}", description, url);
+                rememberSource(destination, url);
+                logger.get().info("Downloaded {}", url);
                 return Optional.of(destination);
             } catch (IOException ignored) {
                 // A mirror may not host the artifact; try the next repository silently.
@@ -101,6 +104,32 @@ final class LibraryDownloader {
         }
 
         return Optional.empty();
+    }
+
+    // A snapshot URL contains its timestamp, so the same URL means the same file: no need to download it on every start.
+    private static Path sourceMarker(Path destination) {
+        return destination.resolveSibling(destination.getFileName() + ".source");
+    }
+
+    private static boolean isUpToDate(Path destination, String url) {
+        if (url.startsWith("file:") || !Files.isRegularFile(destination)) return false;
+
+        try {
+            Path marker = sourceMarker(destination);
+            return Files.isRegularFile(marker) && Files.readString(marker).trim().equals(url);
+        } catch (IOException e) {
+            return false;
+        }
+    }
+
+    private static void rememberSource(Path destination, String url) {
+        if (url.startsWith("file:")) return;
+
+        try {
+            Files.writeString(sourceMarker(destination), url);
+        } catch (IOException ignored) {
+            // The file is simply downloaded again next time.
+        }
     }
 
     void clearCaches() {

@@ -14,33 +14,50 @@ import org.bukkit.plugin.java.JavaPlugin;
 import java.net.URISyntaxException;
 import java.nio.file.Path;
 import java.security.CodeSource;
+import java.util.logging.Level;
 
 public class BukkitLoader extends JavaPlugin {
     private ZFuctone zfuctone;
     private final ReflectionResolver reflectionResolver = new ReflectionResolverImpl();
     private final PlatformType platformType = detectPlatformType();
     private LibraryManager libraryManager;
+    private boolean loaded;
 
     @Override
     public void onLoad() {
-        FactoryProviderImpl.init();
+        try {
+            FactoryProviderImpl.init();
 
-        libraryManager = new BukkitLibraryManager(getDataPathInLoad(), platformType);
-        libraryManager.enable();
+            libraryManager = new BukkitLibraryManager(getDataPathInLoad(), platformType);
+            libraryManager.enable();
 
-        PacketEvents.setAPI(SpigotPacketEventsBuilder.build(this));
-        PacketEvents.getAPI().load();
+            PacketEvents.setAPI(SpigotPacketEventsBuilder.build(this));
+            PacketEvents.getAPI().load();
+
+            loaded = true;
+        } catch (RuntimeException | LinkageError e) {
+            getLogger().log(Level.SEVERE, "Could not load the libraries, the plugin will be disabled", e);
+        }
     }
 
     @Override
     public void onEnable() {
+        if (!loaded) {
+            getServer().getPluginManager().disablePlugin(this);
+            return;
+        }
+
         zfuctone = new BukkitZFuctone(this, reflectionResolver, platformType, libraryManager);
         zfuctone.enable();
     }
 
     @Override
     public void onDisable() {
-        zfuctone.disable();
+        if (zfuctone != null) {
+            zfuctone.disable();
+        } else if (libraryManager != null) {
+            libraryManager.disable();
+        }
     }
 
     private PlatformType detectPlatformType() {

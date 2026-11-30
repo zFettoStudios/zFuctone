@@ -60,6 +60,8 @@ public class VelocityLoader {
 
     @Subscribe
     public void onProxyShutdown(ProxyShutdownEvent event) {
+        if (zfuctone == null) return;
+
         zfuctone.disable();
     }
 }

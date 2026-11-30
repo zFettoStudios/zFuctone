@@ -6,12 +6,11 @@ import com.alessiodp.libby.classloader.IsolatedClassLoader;
 import com.alessiodp.libby.relocation.Relocation;
 import com.zfettostudios.zfuctone.ZFuctone;
 import com.zfettostudios.zfuctone.exception.LibraryLoadException;
-import com.zfettostudios.zfuctone.library.maven.MavenCoordinates;
-import com.zfettostudios.zfuctone.library.maven.MavenPom;
 import com.zfettostudios.zfuctone.library.relocation.JarRelocator;
 import com.zfettostudios.zfuctone.logging.ZLogger;
 import com.zfettostudios.zfuctone.logging.ZLoggerImpl;
 import com.zfettostudios.zfuctone.model.constant.BuildConstant;
+import com.zfettostudios.zfuctone.model.constant.type.PlatformType;
 import com.zfettostudios.zfuctone.resolver.ReflectionResolver;
 import com.zfettostudios.zfuctone.resolver.ReflectionResolverImpl;
 import com.zfettostudios.zfuctone.util.LazyInstance;
@@ -22,9 +21,12 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.UncheckedIOException;
 import java.net.URLClassLoader;
+import java.nio.file.DirectoryNotEmptyException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Collection;
+import java.util.Comparator;
+import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
@@ -40,11 +42,13 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.locks.ReentrantLock;
+import java.util.stream.Stream;
 
 public class LibraryManagerImpl implements LibraryManager {
     private static final String GLOBAL_LOADER_NAME = "global";
 
     private final Path saveDirectory;
+    private final PlatformType platformType;
     private final String cloudPlatformArtifact;
     private final String packetEventsPlatformArtifact;
 
@@ -57,7 +61,8 @@ public class LibraryManagerImpl implements LibraryManager {
     private final Set<String> repositories = new CopyOnWriteArraySet<>();
     private final Map<Path, CompletableFuture<Path>> pendingDownloads = new ConcurrentHashMap<>();
     private final Map<Path, CompletableFuture<Path>> pendingRawDownloads = new ConcurrentHashMap<>();
-    private final Map<MavenCoordinates, CompletableFuture<Optional<MavenPom>>> pomCache = new ConcurrentHashMap<>();
+    // snapshot files already refreshed during this run, so they are not downloaded again
+    private final Set<Path> refreshedThisRun = ConcurrentHashMap.newKeySet();
 
     private final ReentrantLock classPathLock = new ReentrantLock();
     private final Set<Path> classPathEntries = new LinkedHashSet<>();
@@ -68,7 +73,9 @@ public class LibraryManagerImpl implements LibraryManager {
     private volatile ExecutorService executor;
     private volatile boolean enabled;
 
-    public LibraryManagerImpl(@NonNull Path dataDirectory, @NonNull String cloudPlatformArtifact, @NonNull String packetEventsPlatformArtifact) {
+    public LibraryManagerImpl(@NonNull Path dataDirectory, @NonNull PlatformType platformType,
+                              @NonNull String cloudPlatformArtifact, @NonNull String packetEventsPlatformArtifact) {
+        this.platformType = platformType;
         this.saveDirectory = dataDirectory.toAbsolutePath().resolve("libraries");
         this.cloudPlatformArtifact = cloudPlatformArtifact;
         this.packetEventsPlatformArtifact = packetEventsPlatformArtifact;
@@ -152,7 +159,11 @@ public class LibraryManagerImpl implements LibraryManager {
             addRepository(BuildConstant.SPIGOTMC_REPOSITORY);
             addRepository(BuildConstant.PAPERMC_REPOSITORY);
 
-            load(DefaultLibraries.create(cloudPlatformArtifact, packetEventsPlatformArtifact));
+            DefaultLibraries.Plan plan = DefaultLibraries.create(platformType, cloudPlatformArtifact, packetEventsPlatformArtifact);
+            load(plan.required());
+            loadOptional(plan.optional());
+
+            removeUnusedFiles(Stream.concat(plan.required().stream(), plan.optional().stream()).toList());
         } catch (RuntimeException e) {
             disable();
             throw e;
@@ -172,7 +183,7 @@ public class LibraryManagerImpl implements LibraryManager {
 
         pendingDownloads.clear();
         pendingRawDownloads.clear();
-        pomCache.clear();
+        refreshedThisRun.clear();
         downloader.clearCaches();
 
         classPathLock.lock();
@@ -194,9 +205,14 @@ public class LibraryManagerImpl implements LibraryManager {
         if (!enabled) return notEnabled();
 
         Path target = targetPath(library);
-        if (!library.isSnapshot() && Files.exists(target)) return CompletableFuture.completedFuture(target);
+        boolean upToDate = !library.isSnapshot() || refreshedThisRun.contains(target);
+        if (upToDate && Files.exists(target)) return CompletableFuture.completedFuture(target);
 
-        return submit(pendingDownloads, target, () -> materialize(library, target));
+        return submit(pendingDownloads, target, () -> {
+            Path result = materialize(library, target);
+            refreshedThisRun.add(target);
+            return result;
+        });
     }
 
     @Override
@@ -209,22 +225,85 @@ public class LibraryManagerImpl implements LibraryManager {
         ExecutorService workers = executor;
         if (!enabled || workers == null) return notEnabled();
 
-        return downloadAsync(library).thenCompose(file -> {
-            CompletableFuture<Void> dependencies = library.resolveTransitiveDependencies()
-                ? resolveTransitiveAsync(library, workers).thenCompose(transitive -> loadAsync(transitive))
-                : CompletableFuture.completedFuture(null);
+        if (library.resolveTransitiveDependencies()) {
+            logger.get().warn("Dependencies of {} are not resolved automatically, add them to the library list", library);
+        }
 
-            return dependencies.thenRunAsync(() -> attach(library, file), workers);
-        });
+        return downloadAsync(library).thenAcceptAsync(file -> attach(library, file), workers);
     }
 
     @Override
     public @NonNull CompletableFuture<Void> loadAsync(@NonNull Collection<Library> libraries) {
         List<CompletableFuture<Void>> futures = libraries.stream()
-            .map(library -> loadAsync(library))
+            .map(this::loadAsync)
             .toList();
 
         return CompletableFuture.allOf(futures.toArray(CompletableFuture<?>[]::new));
+    }
+
+    private void loadOptional(Collection<Library> libraries) {
+        List<CompletableFuture<Void>> futures = libraries.stream()
+            .map(library -> loadAsync(library).exceptionally(throwable -> {
+                logger.get().warn("Optional library {} was not loaded: {}", library, rootMessage(throwable));
+                return null;
+            }))
+            .toList();
+
+        futures.forEach(CompletableFuture::join);
+    }
+
+    /**
+     * Deletes everything in the libraries folder that the current library list does not use: old versions,
+     * removed libraries, POM files, temporary files and empty folders. Runs once after the default libraries are loaded.
+     */
+    private void removeUnusedFiles(Collection<Library> used) {
+        Path base = saveDirectory.normalize();
+        if (!Files.isDirectory(base)) return;
+
+        Set<Path> keep = new HashSet<>();
+        for (Library library : used) {
+            keep.add(rawPath(library));
+            keep.add(targetPath(library));
+            keep.add(sourceMarker(rawPath(library)));
+        }
+        keep.add(instrumentation.jarPath());
+        keep.add(sourceMarker(instrumentation.jarPath()));
+
+        int removed = 0;
+        try (Stream<Path> walk = Files.walk(base)) {
+            // children first, so that folders are already empty when they are checked
+            for (Path path : walk.sorted(Comparator.reverseOrder()).toList()) {
+                if (path.equals(base)) continue;
+
+                try {
+                    if (Files.isDirectory(path)) {
+                        Files.delete(path);
+                    } else if (!keep.contains(path.normalize())) {
+                        Files.delete(path);
+                        removed++;
+                    }
+                } catch (DirectoryNotEmptyException ignored) {
+                    // the folder still contains used files
+                } catch (IOException e) {
+                    logger.get().warn("Could not delete the unused file {}", path);
+                }
+            }
+        } catch (IOException | UncheckedIOException e) {
+            logger.get().warn("Could not clean up the library folder {}", base);
+        }
+
+        if (removed > 0) logger.get().info("Removed {} unused library files", removed);
+    }
+
+    private static Path sourceMarker(Path file) {
+        return file.resolveSibling(file.getFileName() + ".source");
+    }
+
+    private static String rootMessage(Throwable throwable) {
+        Throwable current = throwable;
+        while (current.getCause() != null) current = current.getCause();
+
+        return String.valueOf(current.getMessage());
     }
 
     @Override
@@ -304,9 +383,17 @@ public class LibraryManagerImpl implements LibraryManager {
         }
 
         if (!library.hasRelocations()) return raw;
-        if (!library.isSnapshot() && Files.exists(target)) return target;
+        if (Files.exists(target) && !isOlder(target, raw)) return target;
 
         return relocateFile(raw, target, library.getRelocations());
+    }
+
+    private static boolean isOlder(Path file, Path other) {
+        try {
+            return Files.getLastModifiedTime(file).compareTo(Files.getLastModifiedTime(other)) < 0;
+        } catch (IOException e) {
+            return true;
+        }
     }
 
     private Path downloadRaw(Library library, Path raw) {
@@ -325,13 +412,6 @@ public class LibraryManagerImpl implements LibraryManager {
         } finally {
             deleteQuietly(temporary);
         }
-    }
-
-    private CompletableFuture<List<Library>> resolveTransitiveAsync(Library library, ExecutorService workers) {
-        List<String> libraryRepositories = resolveRepositories(library);
-
-        return CompletableFuture.supplyAsync(() -> new LibraryDependencyResolver(saveDirectory, downloader, logger, workers, pomCache)
-            .resolve(library, libraryRepositories), workers);
     }
 
     private void attach(Library library, Path file) {

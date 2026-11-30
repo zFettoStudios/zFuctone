@@ -9,8 +9,11 @@ import com.zfettostudios.zfuctone.resolver.ReflectionResolver;
 
 import java.lang.instrument.Instrumentation;
 import java.lang.reflect.Method;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.util.Collection;
 import java.util.stream.Stream;
 
@@ -38,10 +41,29 @@ final class InstrumentationProvider {
 
     synchronized Instrumentation instrumentation() {
         if (instrumentation == null) {
-            instrumentation = attach(agentJar());
+            instrumentation = attach(asciiSafe(agentJar()));
         }
 
         return instrumentation;
+    }
+
+    // The external attach process cannot open jars from paths with non-ASCII characters on Windows,
+    // so such a jar is copied to a temporary file with an ASCII-only name.
+    private static Path asciiSafe(Path jar) {
+        if (StandardCharsets.US_ASCII.newEncoder().canEncode(jar.toAbsolutePath().toString())) return jar;
+
+        try {
+            Path copy = Files.createTempFile("zfuctone-agent-", ".jar");
+            copy.toFile().deleteOnExit();
+            Files.copy(jar, copy, StandardCopyOption.REPLACE_EXISTING);
+            return StandardCharsets.US_ASCII.newEncoder().canEncode(copy.toAbsolutePath().toString()) ? copy : jar;
+        } catch (IOException e) {
+            return jar;
+        }
+    }
+
+    Path jarPath() {
+        return saveDirectory.resolve(AGENT.getPath()).normalize();
     }
 
     private Path agentJar() {
@@ -57,6 +79,9 @@ final class InstrumentationProvider {
     }
 
     private Instrumentation attach(Path agentJar) {
+        // lets the JVM attach to itself in-process, without starting an external process
+        System.setProperty("jdk.attach.allowAttachSelf", "true");
+
         IsolatedClassLoader loader = new IsolatedClassLoader();
         loader.addPath(agentJar);
 

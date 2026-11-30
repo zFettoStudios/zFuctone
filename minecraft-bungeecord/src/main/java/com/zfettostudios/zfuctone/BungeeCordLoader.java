@@ -13,31 +13,45 @@ import net.md_5.bungee.api.plugin.Plugin;
 import java.net.URISyntaxException;
 import java.nio.file.Path;
 import java.security.CodeSource;
+import java.util.logging.Level;
 
 public class BungeeCordLoader extends Plugin {
     private ZFuctone zfuctone;
     private LibraryManager libraryManager;
+    private boolean loaded;
 
     @Override
     public void onLoad() {
-        FactoryProviderImpl.init();
+        try {
+            FactoryProviderImpl.init();
 
-        libraryManager = new BungeeCordLibraryManager(getDataPathInLoad());
-        libraryManager.enable();
+            libraryManager = new BungeeCordLibraryManager(getDataPathInLoad());
+            libraryManager.enable();
 
-        PacketEvents.setAPI(BungeePacketEventsBuilder.build(this));
-        PacketEvents.getAPI().load();
+            PacketEvents.setAPI(BungeePacketEventsBuilder.build(this));
+            PacketEvents.getAPI().load();
+
+            loaded = true;
+        } catch (RuntimeException | LinkageError e) {
+            getLogger().log(Level.SEVERE, "Could not load the libraries, the plugin will not start", e);
+        }
     }
 
     @Override
     public void onEnable() {
+        if (!loaded) return;
+
         zfuctone = new BungeeCordZFuctone(this, new ReflectionResolverImpl(), PlatformType.BUNGEECORD, libraryManager);
         zfuctone.enable();
     }
 
     @Override
     public void onDisable() {
-        zfuctone.disable();
+        if (zfuctone != null) {
+            zfuctone.disable();
+        } else if (libraryManager != null) {
+            libraryManager.disable();
+        }
     }
 
     private Path getDataPathInLoad() {

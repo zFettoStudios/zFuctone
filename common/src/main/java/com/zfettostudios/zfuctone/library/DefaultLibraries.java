@@ -2,116 +2,174 @@ package com.zfettostudios.zfuctone.library;
 
 import com.alessiodp.libby.Library;
 import com.zfettostudios.zfuctone.model.constant.BuildConstant;
+import com.zfettostudios.zfuctone.model.constant.type.PlatformType;
 
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * The complete list of libraries downloaded at runtime. Dependencies of the libraries are NOT resolved from their POM
+ * files: everything that is needed is listed here explicitly. To add a library, add it to the matching method below.
+ *
+ * <p>Every library is relocated with the same rules that {@code build.gradle} applies to the plugin classes
+ * (see {@link #relocations(PlatformType)}), otherwise the plugin and the libraries would not see each other.
+ */
 final class DefaultLibraries {
     private static final String LIBRARIES = BuildConstant.PROJECT_PATH_LIBRARIES;
     private static final String MAVEN = BuildConstant.MAVEN_REPOSITORY;
     private static final String CODEMC = BuildConstant.CODEMC_REPOSITORY;
-
-    private static final String GSON = "com{}google{}gson";
-    private static final String GOOGLE_COMMON = "com{}google{}common";
-    private static final String CLOUD = "org{}incendo{}cloud";
-    private static final String GEANTYREF = "io{}leangen{}geantyref";
-
-    private static final List<String> ADVENTURE_ARTIFACTS = List.of(
-        "adventure-api",
-        "adventure-nbt",
-        "adventure-key",
-        "adventure-text-minimessage",
-        "adventure-text-serializer-ansi",
-        "adventure-text-serializer-plain",
-        "adventure-text-serializer-legacy",
-        "adventure-text-serializer-gson",
-        "adventure-text-logger-slf4j"
-    );
+    private static final String JITPACK = BuildConstant.JITPACK_REPOSITORY;
 
     private DefaultLibraries() {
         throw new UnsupportedOperationException("Utility class");
     }
 
-    static List<Library> create(String cloudPlatformArtifact, String packetEventsPlatformArtifact) {
-        List<Library> libraries = new ArrayList<>();
+    /**
+     * @param required libraries without which the plugin cannot work; a failed download stops the plugin
+     * @param optional libraries that may be provided by the platform or may not exist; a failed download is only logged
+     */
+    record Plan(List<Library> required, List<Library> optional) {
+    }
 
-        libraries.add(Library.builder()
-            .groupId("com{}github{}zfettostudios")
-            .artifactId("zjtime")
-            .version(BuildConstant.ZJTIME_VERSION)
-            .repository(BuildConstant.JITPACK_REPOSITORY)
-            .relocate("com{}zfettostudios{}zjtime", relocated("zjtime"))
-            .build());
+    static Plan create(PlatformType platform, String cloudPlatformArtifact, String packetEventsPlatformArtifact) {
+        List<String[]> relocations = relocations(platform);
+        List<Library> required = new ArrayList<>();
+        List<Library> optional = new ArrayList<>();
 
-        libraries.add(Library.builder()
-            .groupId("tools{}jackson{}dataformat")
-            .artifactId("jackson-dataformat-yaml")
-            .version(BuildConstant.JACKSON_VERSION)
-            .repository(MAVEN)
-            .resolveTransitiveDependencies(true)
-            .relocate("com{}fasterxml{}jackson", relocated("jackson"))
-            .relocate("tools{}jackson", relocated("jackson"))
-            .relocate("org{}snakeyaml{}engine", relocated("snakeyaml"))
-            .relocate(GOOGLE_COMMON, relocated("google.common"))
-            .relocate(GSON, relocated("gson"))
-            .build());
+        // zJTime
+        required.add(library(relocations, "com{}github{}zfettostudios", "zjtime", BuildConstant.ZJTIME_VERSION, JITPACK, null));
 
-        libraries.add(Library.builder()
-            .groupId("org{}snakeyaml")
-            .artifactId("snakeyaml-engine")
-            .version(BuildConstant.SNAKEYAML_VERSION)
-            .repository(MAVEN)
-            .resolveTransitiveDependencies(true)
-            .relocate("org{}snakeyaml{}engine", relocated("snakeyaml"))
-            .relocate(GOOGLE_COMMON, relocated("google.common"))
-            .relocate(GSON, relocated("gson"))
-            .build());
+        // Jackson 3 (core, databind, yaml) with its annotations (Jackson 2 group) and the YAML engine
+        required.add(library(relocations, "tools{}jackson{}core", "jackson-core", BuildConstant.JACKSON_VERSION, MAVEN, null));
+        required.add(library(relocations, "tools{}jackson{}core", "jackson-databind", BuildConstant.JACKSON_VERSION, MAVEN, null));
+        required.add(library(relocations, "com{}fasterxml{}jackson{}core", "jackson-annotations", BuildConstant.JACKSON_ANNOTATIONS_VERSION, MAVEN, null));
+        required.add(library(relocations, "tools{}jackson{}dataformat", "jackson-dataformat-yaml", BuildConstant.JACKSON_VERSION, MAVEN, null));
+        required.add(library(relocations, "org{}snakeyaml", "snakeyaml-engine", BuildConstant.SNAKEYAML_VERSION, MAVEN, null));
 
-        for (String artifact : ADVENTURE_ARTIFACTS) {
-            libraries.add(Library.builder()
-                .groupId("net{}kyori")
-                .artifactId(artifact)
-                .version(BuildConstant.ADVENTURE_VERSION)
-                .repository(MAVEN)
-                .relocate(GSON, relocated("gson"))
-                .build());
-        }
+        // used by the plugin (MessageFormatter) and by PacketEvents
+        required.add(library(relocations, "org{}slf4j", "slf4j-api", BuildConstant.SLF4J_VERSION, MAVEN, null));
+        required.add(library(relocations, "com{}google{}code{}gson", "gson", BuildConstant.GSON_VERSION, MAVEN, null));
 
-        libraries.add(cloud("cloud-core", BuildConstant.CLOUD_CORE_VERSION));
-        libraries.add(cloud("cloud-brigadier", BuildConstant.CLOUD_MINECRAFT_VERSION));
-        libraries.add(cloud(cloudPlatformArtifact, BuildConstant.CLOUD_MINECRAFT_VERSION));
+        addCloud(required, relocations, platform, cloudPlatformArtifact);
 
+        // PacketEvents
         for (String artifact : List.of("packeteventsmodern-api", "packeteventsmodern-netty-common", packetEventsPlatformArtifact)) {
-            libraries.add(packetEvents(artifact));
+            required.add(library(relocations, "net{}flectone", artifact, BuildConstant.PACKETEVENTSMODERN_VERSION, MAVEN, CODEMC));
         }
 
-        return libraries;
+        // PacketEvents needs Adventure NBT, which no platform contains
+        required.add(adventure(relocations, "adventure-nbt"));
+
+        addAdventure(required, optional, relocations, platform);
+
+        return new Plan(List.copyOf(required), List.copyOf(optional));
     }
 
-    private static Library cloud(String artifact, String version) {
-        return Library.builder()
-            .groupId("org{}incendo")
-            .artifactId(artifact)
+    private static void addCloud(List<Library> required, List<String[]> relocations, PlatformType platform, String platformArtifact) {
+        required.add(library(relocations, "org{}incendo", "cloud-core", BuildConstant.CLOUD_CORE_VERSION, MAVEN, null));
+        required.add(library(relocations, "org{}incendo", "cloud-services", BuildConstant.CLOUD_CORE_VERSION, MAVEN, null));
+        required.add(library(relocations, "io{}leangen{}geantyref", "geantyref", BuildConstant.GEANTYREF_VERSION, MAVEN, null));
+
+        // Brigadier support of the cloud platform modules (BungeeCord has no Brigadier)
+        if (platform != PlatformType.BUNGEECORD) {
+            required.add(cloudMinecraft(relocations, "cloud-brigadier"));
+        }
+
+        // cloud-paper is built on top of cloud-bukkit
+        if (platformArtifact.equals("cloud-paper")) {
+            required.add(cloudMinecraft(relocations, "cloud-bukkit"));
+        }
+
+        required.add(cloudMinecraft(relocations, platformArtifact));
+    }
+
+    private static Library cloudMinecraft(List<String[]> relocations, String artifact) {
+        return library(relocations, "org{}incendo", artifact, BuildConstant.CLOUD_MINECRAFT_VERSION, MAVEN, null);
+    }
+
+    /**
+     * Paper, Folia and Velocity already contain Adventure (except NBT, see {@link #create}), so nothing more is downloaded there.
+     * On Bukkit (Spigot) it is added as it is, on BungeeCord it is relocated.
+     */
+    private static void addAdventure(List<Library> required, List<Library> optional, List<String[]> relocations, PlatformType platform) {
+        if (platform != PlatformType.BUKKIT && platform != PlatformType.BUNGEECORD) return;
+
+        for (String artifact : List.of(
+            "adventure-api",
+            "adventure-key",
+            "adventure-text-minimessage",
+            "adventure-text-serializer-gson",
+            "adventure-text-serializer-legacy",
+            "adventure-text-serializer-plain",
+            "adventure-text-logger-slf4j"
+        )) {
+            required.add(adventure(relocations, artifact));
+        }
+
+        // dependencies of the modules above; they are optional because they do not exist in every Adventure version
+        for (String artifact : List.of(
+            "adventure-text-serializer-json",
+            "adventure-text-serializer-commons",
+            "adventure-text-serializer-ansi"
+        )) {
+            optional.add(adventure(relocations, artifact));
+        }
+
+        optional.add(library(relocations, "net{}kyori", "ansi", BuildConstant.ANSI_VERSION, MAVEN, null));
+        optional.add(library(relocations, "net{}kyori", "examination-api", BuildConstant.EXAMINATION_VERSION, MAVEN, null));
+        optional.add(library(relocations, "net{}kyori", "examination-string", BuildConstant.EXAMINATION_VERSION, MAVEN, null));
+        optional.add(library(relocations, "net{}kyori", "option", BuildConstant.OPTION_VERSION, MAVEN, null));
+    }
+
+    private static Library adventure(List<String[]> relocations, String artifact) {
+        return library(relocations, "net{}kyori", artifact, BuildConstant.ADVENTURE_VERSION, MAVEN, null);
+    }
+
+    private static Library library(List<String[]> relocations, String groupId, String artifactId, String version,
+                                   String repository, String fallbackRepository) {
+        Library.Builder builder = Library.builder()
+            .groupId(groupId)
+            .artifactId(artifactId)
             .version(version)
-            .repository(MAVEN)
-            .resolveTransitiveDependencies(true)
-            .relocate(CLOUD, relocated("cloud"))
-            .relocate(GEANTYREF, relocated("geantyref"))
-            .build();
+            .repository(repository);
+
+        if (fallbackRepository != null) builder.fallbackRepository(fallbackRepository);
+        relocations.forEach(rule -> builder.relocate(rule[0], rule[1]));
+
+        return builder.build();
     }
 
-    private static Library packetEvents(String artifact) {
-        return Library.builder()
-            .groupId("net{}flectone")
-            .artifactId(artifact)
-            .version(BuildConstant.PACKETEVENTSMODERN_VERSION)
-            .repository(MAVEN)
-            .fallbackRepository(CODEMC)
-            .relocate("com{}github{}retrooper{}packetevents", relocated("packetevents"))
-            .relocate("io{}github{}retrooper{}packetevents", relocated("packetevents.impl"))
-            .relocate(GSON, relocated("gson"))
-            .relocate("org{}slf4j", relocated("slf4j"))
-            .build();
+    /**
+     * The same relocations as in the {@code shadowJar} block of build.gradle, for the libraries that are downloaded
+     * (ASM, NanoJson and Libby are packed into the plugin jar, so they are not listed here).
+     * {@code assets.mappings} is intentionally missing: the plugin jar does not contain PacketEvents, and the runtime
+     * relocator moves files but cannot rewrite the resource paths inside classes, so moving them would break PacketEvents.
+     */
+    private static List<String[]> relocations(PlatformType platform) {
+        List<String[]> rules = new ArrayList<>(List.of(
+            rule("tools{}jackson", relocated("jackson")),
+            rule("com{}fasterxml{}jackson", relocated("jackson")),
+            rule("org{}snakeyaml{}engine", relocated("snakeyaml")),
+            rule("com{}zfettostudios{}zjtime", relocated("zjtime")),
+            rule("org{}incendo{}cloud", relocated("cloud")),
+            rule("io{}leangen{}geantyref", relocated("geantyref")),
+            rule("com{}google{}gson", relocated("gson")),
+            rule("com{}github{}retrooper{}packetevents", relocated("packetevents")),
+            rule("io{}github{}retrooper{}packetevents", relocated("packetevents.impl")),
+            rule("org{}slf4j", relocated("slf4j"))
+        ));
+
+        // build.gradle does not relocate Adventure in the Bukkit and Velocity modules
+        if (platform != PlatformType.BUKKIT && platform != PlatformType.PAPER
+            && platform != PlatformType.FOLIA && platform != PlatformType.VELOCITY) {
+            rules.add(rule("net{}kyori", LIBRARIES));
+        }
+
+        return rules;
+    }
+
+    private static String[] rule(String pattern, String relocated) {
+        return new String[]{pattern, relocated};
     }
 
     private static String relocated(String name) {
