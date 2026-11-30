@@ -31,9 +31,10 @@ public class ZLoggerImpl implements ZLogger {
         if (zfuctone == null) return bootstrapConfig;
 
         var fileFacade = zfuctone.fileFacade();
+        if (fileFacade == null) return bootstrapConfig;
 
         Config config = fileFacade.config();
-        return config.logger();
+        return config == null ? bootstrapConfig : config.logger();
     }
 
     @Override

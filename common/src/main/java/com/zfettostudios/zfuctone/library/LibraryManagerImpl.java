@@ -6,6 +6,8 @@ import com.alessiodp.libby.classloader.IsolatedClassLoader;
 import com.alessiodp.libby.relocation.Relocation;
 import com.zfettostudios.zfuctone.ZFuctone;
 import com.zfettostudios.zfuctone.exception.LibraryLoadException;
+import com.zfettostudios.zfuctone.library.maven.MavenCoordinates;
+import com.zfettostudios.zfuctone.library.maven.MavenPom;
 import com.zfettostudios.zfuctone.library.relocation.JarRelocator;
 import com.zfettostudios.zfuctone.logging.ZLogger;
 import com.zfettostudios.zfuctone.logging.ZLoggerImpl;
@@ -22,7 +24,6 @@ import java.io.UncheckedIOException;
 import java.net.URLClassLoader;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.time.Duration;
 import java.util.Collection;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -56,6 +57,7 @@ public class LibraryManagerImpl implements LibraryManager {
     private final Set<String> repositories = new CopyOnWriteArraySet<>();
     private final Map<Path, CompletableFuture<Path>> pendingDownloads = new ConcurrentHashMap<>();
     private final Map<Path, CompletableFuture<Path>> pendingRawDownloads = new ConcurrentHashMap<>();
+    private final Map<MavenCoordinates, CompletableFuture<Optional<MavenPom>>> pomCache = new ConcurrentHashMap<>();
 
     private final ReentrantLock classPathLock = new ReentrantLock();
     private final Set<Path> classPathEntries = new LinkedHashSet<>();
@@ -150,9 +152,7 @@ public class LibraryManagerImpl implements LibraryManager {
             addRepository(BuildConstant.SPIGOTMC_REPOSITORY);
             addRepository(BuildConstant.PAPERMC_REPOSITORY);
 
-            long start = System.nanoTime();
             load(DefaultLibraries.create(cloudPlatformArtifact, packetEventsPlatformArtifact));
-            logger.get().info("Loaded default libraries in {} ms", Duration.ofNanos(System.nanoTime() - start).toMillis());
         } catch (RuntimeException e) {
             disable();
             throw e;
@@ -172,6 +172,7 @@ public class LibraryManagerImpl implements LibraryManager {
 
         pendingDownloads.clear();
         pendingRawDownloads.clear();
+        pomCache.clear();
         downloader.clearCaches();
 
         classPathLock.lock();
@@ -309,9 +310,7 @@ public class LibraryManagerImpl implements LibraryManager {
     }
 
     private Path downloadRaw(Library library, Path raw) {
-        Path downloaded = downloader.download(library, resolveLibrary(library), raw);
-        logger.get().info("Downloaded {}", library);
-        return downloaded;
+        return downloader.download(library, resolveLibrary(library), raw);
     }
 
     private Path relocateFile(Path input, Path target, Collection<Relocation> relocations) {
@@ -319,8 +318,7 @@ public class LibraryManagerImpl implements LibraryManager {
         try {
             Files.createDirectories(target.getParent());
             JarRelocator.relocate(input, temporary, relocations);
-            LibraryDownloader.moveAtomically(temporary, target);
-            logger.get().info("Relocated {} to {}", input.getFileName(), target.getFileName());
+            LibraryDownloader.moveIntoPlace(temporary, target);
             return target;
         } catch (IOException e) {
             throw new LibraryLoadException("Could not relocate " + input + " to " + target, e);
@@ -332,7 +330,7 @@ public class LibraryManagerImpl implements LibraryManager {
     private CompletableFuture<List<Library>> resolveTransitiveAsync(Library library, ExecutorService workers) {
         List<String> libraryRepositories = resolveRepositories(library);
 
-        return CompletableFuture.supplyAsync(() -> new LibraryDependencyResolver(saveDirectory, downloader, logger, workers)
+        return CompletableFuture.supplyAsync(() -> new LibraryDependencyResolver(saveDirectory, downloader, logger, workers, pomCache)
             .resolve(library, libraryRepositories), workers);
     }
 
@@ -354,7 +352,6 @@ public class LibraryManagerImpl implements LibraryManager {
 
         try {
             appender.append(file);
-            logger.get().info("Added {} to the class path", file.getFileName());
         } catch (RuntimeException e) {
             classPathEntries.remove(file);
             throw e;
@@ -367,7 +364,6 @@ public class LibraryManagerImpl implements LibraryManager {
 
         try {
             group.loader.addPath(file);
-            logger.get().info("Added {} to the isolated class loader", file.getFileName());
         } catch (RuntimeException e) {
             group.files.remove(file);
             throw e;
@@ -486,8 +482,7 @@ public class LibraryManagerImpl implements LibraryManager {
     private void deleteQuietly(Path file) {
         try {
             Files.deleteIfExists(file);
-        } catch (IOException e) {
-            logger.get().warn("Could not delete {}", file, e);
+        } catch (IOException ignored) {
         }
     }
 

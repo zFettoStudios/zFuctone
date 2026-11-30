@@ -63,6 +63,16 @@ final class LibraryDownloader {
         return destination.resolveSibling(destination.getFileName() + "." + UUID.randomUUID() + ".tmp");
     }
 
+    static void moveIntoPlace(Path source, Path destination) throws IOException {
+        try {
+            moveAtomically(source, destination);
+        } catch (IOException e) {
+            // On Windows another downloader may still hold the destination open for
+            // reading, which makes the atomic replace fail with AccessDeniedException.
+            if (!Files.isRegularFile(destination)) throw e;
+        }
+    }
+
     Path download(Library library, Collection<String> urls, Path destination) {
         return tryDownload(library.toString(), urls, destination, library.getChecksum())
             .orElseThrow(() -> new LibraryLoadException("Library " + library + " could not be downloaded from any repository"));
@@ -80,11 +90,11 @@ final class LibraryDownloader {
                     continue;
                 }
 
-                moveAtomically(temporary, destination);
+                moveIntoPlace(temporary, destination);
                 logger.get().info("Downloaded {} from {}", description, url);
                 return Optional.of(destination);
-            } catch (IOException e) {
-                logger.get().info("Could not download {} from {}", description, url, e);
+            } catch (IOException ignored) {
+                // A mirror may not host the artifact; try the next repository silently.
             } finally {
                 deleteQuietly(temporary);
             }
@@ -105,8 +115,7 @@ final class LibraryDownloader {
             }
 
             return execute(url, HttpResponse.BodyHandlers.ofByteArray()).map(HttpResponse::body);
-        } catch (IOException | IllegalArgumentException e) {
-            logger.get().info("Could not fetch {}", url, e);
+        } catch (IOException | IllegalArgumentException ignored) {
             return Optional.empty();
         }
     }
@@ -147,8 +156,7 @@ final class LibraryDownloader {
     private Optional<String> snapshotVersion(byte[] metadata, String version) {
         try {
             return MavenMetadata.snapshotVersion(metadata, version);
-        } catch (IOException e) {
-            logger.get().info("Invalid maven-metadata.xml for {}", version, e);
+        } catch (IOException ignored) {
             return Optional.empty();
         }
     }
@@ -188,11 +196,6 @@ final class LibraryDownloader {
         int status = response.statusCode();
         if (status == 200) return Optional.of(response);
 
-        if (status == 404 || status == 410) {
-            logger.get().info("Not found: {}", url);
-        } else {
-            logger.get().warn("Unexpected HTTP {} from {}", status, url);
-        }
         return Optional.empty();
     }
 
@@ -216,8 +219,7 @@ final class LibraryDownloader {
     private void deleteQuietly(Path file) {
         try {
             Files.deleteIfExists(file);
-        } catch (IOException e) {
-            logger.get().info("Could not delete temporary file {}", file, e);
+        } catch (IOException ignored) {
         }
     }
 

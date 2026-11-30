@@ -24,7 +24,6 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.Executor;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -38,21 +37,21 @@ final class LibraryDependencyResolver {
     private final LibraryDownloader downloader;
     private final LazyInstance<ZLogger> logger;
     private final Executor executor;
+    private final Map<MavenCoordinates, CompletableFuture<Optional<MavenPom>>> pomCache;
 
-    LibraryDependencyResolver(Path saveDirectory, LibraryDownloader downloader, LazyInstance<ZLogger> logger, Executor executor) {
+    LibraryDependencyResolver(Path saveDirectory, LibraryDownloader downloader, LazyInstance<ZLogger> logger,
+                              Executor executor, Map<MavenCoordinates, CompletableFuture<Optional<MavenPom>>> pomCache) {
         this.saveDirectory = saveDirectory;
         this.downloader = downloader;
         this.logger = logger;
         this.executor = executor;
+        this.pomCache = pomCache;
     }
 
     List<Library> resolve(Library root, Collection<String> repositories) {
-        Session session = new Session(repositories);
+        Session session = new Session(repositories, pomCache);
         Optional<Effective> rootPom = effective(session, new MavenCoordinates(root.getGroupId(), root.getArtifactId(), root.getVersion()), 0);
-        if (rootPom.isEmpty()) {
-            logger.get().warn("Cannot resolve transitive dependencies of {}: its POM was not found", root);
-            return List.of();
-        }
+        if (rootPom.isEmpty()) return List.of();
 
         Map<String, String> rootVersions = new HashMap<>();
         rootPom.get().managed().forEach((key, managed) -> {
@@ -78,10 +77,7 @@ final class LibraryDependencyResolver {
             for (int i = 0; i < accepted.size(); i++) {
                 Node node = accepted.get(i);
                 Optional<Effective> pom = loaded.get(i).join();
-                if (pom.isEmpty()) {
-                    logger.get().warn("Skipping {} because its POM was not found", node.coordinates());
-                    continue;
-                }
+                if (pom.isEmpty()) continue;
 
                 selected.add(node);
                 next.addAll(children(pom.get(), node.excludedChildren(), rootVersions, false));
@@ -124,10 +120,7 @@ final class LibraryDependencyResolver {
             String key = dependency.conflictKey();
             String version = rootLevel ? null : rootVersions.get(key);
             if (version == null) version = dependency.version() != null ? dependency.version() : managedVersion(pom, key);
-            if (version == null || version.isBlank() || version.contains("${")) {
-                logger.get().warn("Skipping {}:{} because its version is unresolved", dependency.groupId(), dependency.artifactId());
-                continue;
-            }
+            if (version == null || version.isBlank() || version.contains("${")) continue;
 
             Set<MavenExclusion> excludedChildren = new HashSet<>(parentExclusions);
             excludedChildren.addAll(dependency.exclusions());
@@ -218,8 +211,17 @@ final class LibraryDependencyResolver {
         CompletableFuture<Optional<MavenPom>> existing = session.poms.putIfAbsent(coordinates, future);
         if (existing != null) return existing.join();
 
-        future.complete(loadPom(session, coordinates));
-        return future.join();
+        Optional<MavenPom> loaded;
+        try {
+            loaded = loadPom(session, coordinates);
+        } catch (RuntimeException e) {
+            session.poms.remove(coordinates, future);
+            throw e;
+        }
+
+        future.complete(loaded);
+        if (loaded.isEmpty()) session.poms.remove(coordinates, future);
+        return loaded;
     }
 
     private Optional<MavenPom> loadPom(Session session, MavenCoordinates coordinates) {
@@ -304,10 +306,11 @@ final class LibraryDependencyResolver {
 
     private static final class Session {
         private final List<String> repositories;
-        private final ConcurrentHashMap<MavenCoordinates, CompletableFuture<Optional<MavenPom>>> poms = new ConcurrentHashMap<>();
+        private final Map<MavenCoordinates, CompletableFuture<Optional<MavenPom>>> poms;
 
-        private Session(Collection<String> repositories) {
+        private Session(Collection<String> repositories, Map<MavenCoordinates, CompletableFuture<Optional<MavenPom>>> poms) {
             this.repositories = List.copyOf(repositories);
+            this.poms = poms;
         }
     }
 }
