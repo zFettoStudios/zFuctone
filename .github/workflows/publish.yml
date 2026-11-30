@@ -92,11 +92,6 @@ jobs:
       - name: Checkout sources
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
 
-      - name: Download compiled artifacts
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
-        with:
-          path: build/compiled
-
       - name: Check version
         id: check_version
         run: |
@@ -107,6 +102,12 @@ jobs:
           else
             echo "is_release=false" >> "$GITHUB_OUTPUT"
           fi
+
+      - name: Download compiled artifacts
+        if: steps.check_version.outputs.is_release == 'true'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          path: build/compiled
 
       - name: Create GitHub Release
         if: steps.check_version.outputs.is_release == 'true'
