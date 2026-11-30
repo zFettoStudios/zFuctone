@@ -1,4 +1,4 @@
-name: Publish to Github and Maven central
+name: Build and Publish
 
 on:
   push:
@@ -32,25 +32,8 @@ jobs:
       - name: Change wrapper permissions
         run: chmod +x ./gradlew
 
-      - name: Build minecraft-bukkit
+      - name: Build Bukkit
         run: ./gradlew :minecraft-bukkit:build
-
-      - name: Build minecraft-velocity
-        run: ./gradlew :minecraft-velocity:build
-
-      - name: Build minecraft-core
-        run: ./gradlew :minecraft-core:build
-
-      - name: Build minecraft-bungeecord
-        run: ./gradlew :minecraft-bungeecord:build
-
-      - name: Upload artifacts all
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        with:
-          name: zFuctone All
-          path: build/compiled
-          if-no-files-found: warn
-          retention-days: 14
 
       - name: Upload Bukkit artifact
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
@@ -60,6 +43,9 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
 
+      - name: Build Velocity
+        run: ./gradlew :minecraft-velocity:build
+
       - name: Upload Velocity artifact
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
@@ -67,6 +53,9 @@ jobs:
           path: build/compiled/zFuctone-Velocity-*.jar
           if-no-files-found: warn
           retention-days: 14
+
+      - name: Build BungeeCord
+        run: ./gradlew :minecraft-bungeecord:build
 
       - name: Upload BungeeCord artifact
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
@@ -76,11 +65,22 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
 
+      - name: Build Core
+        run: ./gradlew :minecraft-core:build
+
       - name: Upload Core artifact
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: zFuctone Core
           path: build/compiled/zFuctone-Core-*.jar
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Upload artifacts all
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: zFuctone All
+          path: build/compiled
           if-no-files-found: warn
           retention-days: 14
 
@@ -97,7 +97,7 @@ jobs:
         with:
           path: build/compiled
 
-      - name: Check version in gradle.properties
+      - name: Check version
         id: check_version
         run: |
           VERSION=$(grep -E '^project_version=' gradle.properties | cut -d'=' -f2- | tr -d '[:space:]')
@@ -108,7 +108,7 @@ jobs:
             echo "is_release=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Create GitHub Release and upload files
+      - name: Create GitHub Release
         if: steps.check_version.outputs.is_release == 'true'
         uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3
         with:
