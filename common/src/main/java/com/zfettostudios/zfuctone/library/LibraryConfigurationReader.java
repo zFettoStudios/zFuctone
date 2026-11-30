@@ -13,17 +13,14 @@ import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Reads the libby-compatible JSON format: {@code repositories}, global {@code relocations} and {@code libraries}.
- */
-final class LibraryConfigurationReader {
+public class LibraryConfigurationReader {
     private static final int SUPPORTED_VERSION = 0;
 
     private LibraryConfigurationReader() {
         throw new UnsupportedOperationException("Utility class");
     }
 
-    static LibraryConfiguration read(InputStream input) {
+    public static LibraryConfiguration read(InputStream input) {
         JsonObject root;
         try {
             root = JsonParser.object().from(input);

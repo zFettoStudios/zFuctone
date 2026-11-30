@@ -1,5 +1,7 @@
 package com.zfettostudios.zfuctone.library.relocation;
 
+import lombok.experimental.UtilityClass;
+
 import com.alessiodp.libby.relocation.Relocation;
 import org.objectweb.asm.ClassReader;
 import org.objectweb.asm.ClassWriter;
@@ -25,25 +27,18 @@ import java.util.jar.JarOutputStream;
 import java.util.jar.Manifest;
 import java.util.regex.Pattern;
 
-/**
- * Rewrites a jar so that its packages, class references, string constants and resources live under the relocated
- * names. Signatures and {@code module-info} descriptors are dropped because they cannot stay valid after relocation.
- */
-public final class JarRelocator {
-    private static final String MANIFEST = "META-INF/MANIFEST.MF";
-    private static final String SERVICES = "META-INF/services/";
-    private static final Pattern SKIPPED_ENTRY = Pattern.compile(
+@UtilityClass
+public class JarRelocator {
+    private final String MANIFEST = "META-INF/MANIFEST.MF";
+    private final String SERVICES = "META-INF/services/";
+    private final Pattern SKIPPED_ENTRY = Pattern.compile(
         "META-INF/INDEX\\.LIST"
             + "|META-INF/(?:[^/]+\\.(?:SF|DSA|RSA|EC)|SIG-[^/]+)"
             + "|(?:META-INF/versions/\\d+/)?module-info\\.class"
     );
-    private static final Pattern DIGEST_ATTRIBUTE = Pattern.compile(".+-Digest(?:-Manifest)?");
+    private final Pattern DIGEST_ATTRIBUTE = Pattern.compile(".+-Digest(?:-Manifest)?");
 
-    private JarRelocator() {
-        throw new UnsupportedOperationException("Utility class");
-    }
-
-    public static void relocate(Path input, Path output, Collection<Relocation> relocations) throws IOException {
+    public void relocate(Path input, Path output, Collection<Relocation> relocations) throws IOException {
         RelocationRules rules = new RelocationRules(relocations);
         RelocatingRemapper remapper = new RelocatingRemapper(rules);
         Map<String, Set<String>> services = new LinkedHashMap<>();
@@ -78,7 +73,7 @@ public final class JarRelocator {
         }
     }
 
-    private static JarOutputStream createOutput(OutputStream stream, JarFile jar) throws IOException {
+    private JarOutputStream createOutput(OutputStream stream, JarFile jar) throws IOException {
         Manifest manifest = jar.getManifest();
         if (manifest == null) return new JarOutputStream(stream);
 
@@ -93,7 +88,7 @@ public final class JarRelocator {
         return new JarOutputStream(stream, sanitized);
     }
 
-    private static void writeClass(JarOutputStream out, RelocatingRemapper remapper, String name, byte[] bytes, Set<String> written) throws IOException {
+    private void writeClass(JarOutputStream out, RelocatingRemapper remapper, String name, byte[] bytes, Set<String> written) throws IOException {
         ClassReader reader;
         try {
             reader = new ClassReader(bytes);
@@ -109,7 +104,7 @@ public final class JarRelocator {
         writeEntry(out, prefix + relocated, writer.toByteArray(), written);
     }
 
-    private static void collectService(RelocationRules rules, String name, byte[] bytes, Map<String, Set<String>> services) {
+    private void collectService(RelocationRules rules, String name, byte[] bytes, Map<String, Set<String>> services) {
         String service = name.substring(SERVICES.length());
         String relocatedService = rules.relocatePath(service.replace('.', '/')).replace('/', '.');
 
@@ -124,7 +119,7 @@ public final class JarRelocator {
         }
     }
 
-    private static void writeEntry(JarOutputStream out, String name, byte[] bytes, Set<String> written) throws IOException {
+    private void writeEntry(JarOutputStream out, String name, byte[] bytes, Set<String> written) throws IOException {
         if (!written.add(name)) return;
 
         out.putNextEntry(new JarEntry(name));

@@ -2,9 +2,13 @@ package com.zfettostudios.zfuctone.library;
 
 import com.alessiodp.libby.Library;
 import com.alessiodp.libby.Util;
+import com.zfettostudios.zfuctone.ZFuctone;
 import com.zfettostudios.zfuctone.exception.LibraryLoadException;
 import com.zfettostudios.zfuctone.library.maven.MavenMetadata;
+import com.zfettostudios.zfuctone.logging.ZLogger;
+import com.zfettostudios.zfuctone.logging.ZLoggerImpl;
 import com.zfettostudios.zfuctone.model.constant.BuildConstant;
+import com.zfettostudios.zfuctone.util.LazyInstance;
 import org.jspecify.annotations.Nullable;
 
 import java.io.IOException;
@@ -32,7 +36,7 @@ import java.util.concurrent.Semaphore;
 import static java.lang.System.Logger.Level.DEBUG;
 import static java.lang.System.Logger.Level.WARNING;
 
-final class LibraryDownloader {
+public class LibraryDownloader {
     private static final String USER_AGENT = BuildConstant.PROJECT_NAME + '/' + BuildConstant.PROJECT_VERSION;
     private static final Duration CONNECT_TIMEOUT = Duration.ofSeconds(10);
     private static final Duration REQUEST_TIMEOUT = Duration.ofMinutes(1);
@@ -46,13 +50,9 @@ final class LibraryDownloader {
         .build();
     private final Semaphore requestPermits = new Semaphore(MAX_CONCURRENT_REQUESTS);
     private final Map<String, CachedSnapshotVersion> snapshotCache = new ConcurrentHashMap<>();
-    private final LibraryLogger logger;
+    private final LazyInstance<ZLogger> logger = LazyInstance.build(ZFuctone::logger, new ZLoggerImpl());
 
-    LibraryDownloader(LibraryLogger logger) {
-        this.logger = logger;
-    }
-
-    static void moveAtomically(Path source, Path target) throws IOException {
+    public static void moveAtomically(Path source, Path target) throws IOException {
         try {
             Files.move(source, target, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
         } catch (AtomicMoveNotSupportedException e) {
@@ -60,20 +60,20 @@ final class LibraryDownloader {
         }
     }
 
-    static Path temporary(Path destination) {
+    public static Path temporary(Path destination) {
         return destination.resolveSibling(destination.getFileName() + "." + UUID.randomUUID() + ".tmp");
     }
 
-    void clearCaches() {
+    public void clearCaches() {
         snapshotCache.clear();
     }
 
-    Path download(Library library, Collection<String> urls, Path destination) {
+    public Path download(Library library, Collection<String> urls, Path destination) {
         return tryDownload(library.toString(), urls, destination, library.getChecksum())
             .orElseThrow(() -> new LibraryLoadException("Library " + library + " could not be downloaded from any repository"));
     }
 
-    Optional<Path> tryDownload(String description, Collection<String> urls, Path destination, byte @Nullable [] checksum) {
+    public Optional<Path> tryDownload(String description, Collection<String> urls, Path destination, byte @Nullable [] checksum) {
         for (String url : urls) {
             Path temporary = temporary(destination);
             try {
@@ -81,15 +81,15 @@ final class LibraryDownloader {
                 if (!transfer(url, temporary)) continue;
 
                 if (checksum != null && !checksumMatches(temporary, checksum)) {
-                    logger.log(WARNING, "*** INVALID CHECKSUM *** Library: " + description + ", URL: " + url);
+                    logger.get().warn("*** INVALID CHECKSUM *** Library: {}, URL: {}", description, url);
                     continue;
                 }
 
                 moveAtomically(temporary, destination);
-                logger.log(DEBUG, "Downloaded " + description + " from " + url);
+                logger.get().warn("Downloaded {} from {}", description, url);
                 return Optional.of(destination);
             } catch (IOException e) {
-                logger.log(DEBUG, "Could not download " + description + " from " + url, e);
+                logger.get().warn("Could not download {} from {}: {}", description, url, e);
             } finally {
                 deleteQuietly(temporary);
             }
@@ -107,7 +107,7 @@ final class LibraryDownloader {
 
             return execute(url, HttpResponse.BodyHandlers.ofByteArray()).map(HttpResponse::body);
         } catch (IOException | IllegalArgumentException e) {
-            logger.log(DEBUG, "Could not fetch " + url, e);
+            logger.get().warn("Could not fetch {}: {}", url, e);
             return Optional.empty();
         }
     }
@@ -152,7 +152,7 @@ final class LibraryDownloader {
         try {
             return MavenMetadata.snapshotVersion(metadata, version);
         } catch (IOException e) {
-            logger.log(DEBUG, "Invalid maven-metadata.xml for " + version, e);
+            logger.get().warn("Invalid maven-metadata.xml for {}: {}", version, e);
             return Optional.empty();
         }
     }
@@ -193,9 +193,9 @@ final class LibraryDownloader {
         if (status == 200) return Optional.of(response);
 
         if (status == 404 || status == 410) {
-            logger.log(DEBUG, "Not found: " + url);
+            logger.get().warn("Not found: {}", url);
         } else {
-            logger.log(WARNING, "Unexpected HTTP " + status + " from " + url);
+            logger.get().warn("Unexpected HTTP {} from {}", status, url);
         }
         return Optional.empty();
     }
@@ -221,7 +221,7 @@ final class LibraryDownloader {
         try {
             Files.deleteIfExists(file);
         } catch (IOException e) {
-            logger.log(DEBUG, "Could not delete temporary file " + file, e);
+            logger.get().warn("Could not delete temporary file {}: {}", file, e);
         }
     }
 

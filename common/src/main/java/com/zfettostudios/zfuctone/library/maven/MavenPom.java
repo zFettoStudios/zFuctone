@@ -11,9 +11,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-/**
- * The raw content of a POM file. Values are not interpolated and parents are not merged.
- */
 public record MavenPom(
     @Nullable String groupId,
     @NonNull String artifactId,

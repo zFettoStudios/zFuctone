@@ -14,11 +14,7 @@ import java.nio.file.Path;
 import java.util.Collection;
 import java.util.stream.Stream;
 
-/**
- * Obtains an {@link Instrumentation} instance by attaching ByteBuddy's agent. The agent is downloaded on first use and
- * loaded into an isolated class loader, so it is never bundled into the plugin and never shadows the server's classes.
- */
-final class InstrumentationProvider {
+public class InstrumentationProvider {
     private static final String AGENT_CLASS = "net.bytebuddy.agent.ByteBuddyAgent";
     private static final Library AGENT = Library.builder()
         .groupId("net{}bytebuddy")
@@ -34,13 +30,13 @@ final class InstrumentationProvider {
     private final ReflectionResolver reflection;
     private Instrumentation instrumentation;
 
-    InstrumentationProvider(Path saveDirectory, LibraryDownloader downloader, ReflectionResolver reflection) {
+    public InstrumentationProvider(Path saveDirectory, LibraryDownloader downloader, ReflectionResolver reflection) {
         this.saveDirectory = saveDirectory;
         this.downloader = downloader;
         this.reflection = reflection;
     }
 
-    synchronized Instrumentation instrumentation() {
+    public synchronized Instrumentation instrumentation() {
         if (instrumentation == null) {
             instrumentation = attach(agentJar());
         }

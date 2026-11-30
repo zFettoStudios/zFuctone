@@ -8,23 +8,23 @@ import java.util.Optional;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-final class RelocationRules {
+public class RelocationRules {
     private static final Pattern VERSIONED_PATH = Pattern.compile("(META-INF/versions/\\d+/)(.*)");
 
     private final List<Rule> rules;
 
-    RelocationRules(Collection<Relocation> relocations) {
+    public RelocationRules(Collection<Relocation> relocations) {
         this.rules = relocations.stream().map(Rule::new).toList();
     }
 
-    Optional<String> relocateInternalName(String internalName) {
+    public Optional<String> relocateInternalName(String internalName) {
         return rules.stream()
             .filter(rule -> rule.matches(internalName))
             .findFirst()
             .map(rule -> rule.relocate(internalName));
     }
 
-    String relocatePath(String path) {
+    public String relocatePath(String path) {
         Matcher versioned = VERSIONED_PATH.matcher(path);
         if (versioned.matches()) {
             return versioned.group(1) + relocateInternalName(versioned.group(2)).orElse(versioned.group(2));

@@ -7,10 +7,10 @@ import java.lang.instrument.Instrumentation;
 import java.nio.file.Path;
 import java.util.jar.JarFile;
 
-final class SystemClassPathAppender implements ClassPathAppender {
+public class SystemClassPathAppender implements ClassPathAppender {
     private final InstrumentationProvider instrumentation;
 
-    SystemClassPathAppender(InstrumentationProvider instrumentation) {
+    public SystemClassPathAppender(InstrumentationProvider instrumentation) {
         this.instrumentation = instrumentation;
     }
 

@@ -5,10 +5,8 @@ import org.objectweb.asm.commons.Remapper;
 
 import java.util.regex.Pattern;
 
-final class RelocatingRemapper extends Remapper {
-    private static final Pattern QUALIFIED_NAME = Pattern.compile(
-        "\\p{javaJavaIdentifierStart}\\p{javaJavaIdentifierPart}*(?:\\.\\p{javaJavaIdentifierStart}\\p{javaJavaIdentifierPart}*)+"
-    );
+public class RelocatingRemapper extends Remapper {
+    private static final Pattern QUALIFIED_NAME = Pattern.compile("\\p{javaJavaIdentifierStart}\\p{javaJavaIdentifierPart}*(?:\\.\\p{javaJavaIdentifierStart}\\p{javaJavaIdentifierPart}*)+");
 
     private final RelocationRules rules;
 

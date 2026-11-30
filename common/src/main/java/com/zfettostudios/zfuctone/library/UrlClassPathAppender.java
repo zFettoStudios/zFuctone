@@ -12,14 +12,14 @@ import java.nio.file.Path;
 import java.util.Map;
 import java.util.Set;
 
-final class UrlClassPathAppender implements ClassPathAppender {
+public  class UrlClassPathAppender implements ClassPathAppender {
     private final URLClassLoader classLoader;
     private final Method addUrl;
     private final InstrumentationProvider instrumentation;
     private final ReflectionResolver reflection;
     private boolean accessible;
 
-    UrlClassPathAppender(URLClassLoader classLoader, InstrumentationProvider instrumentation, ReflectionResolver reflection) {
+    public  UrlClassPathAppender(URLClassLoader classLoader, InstrumentationProvider instrumentation, ReflectionResolver reflection) {
         this.classLoader = classLoader;
         this.instrumentation = instrumentation;
         this.reflection = reflection;

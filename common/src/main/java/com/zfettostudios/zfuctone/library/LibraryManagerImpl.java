@@ -1,28 +1,33 @@
 package com.zfettostudios.zfuctone.library;
 
+import lombok.Getter;
+import lombok.Setter;
+import lombok.experimental.Accessors;
+
 import com.alessiodp.libby.Library;
 import com.alessiodp.libby.RepositoryResolutionMode;
 import com.alessiodp.libby.classloader.IsolatedClassLoader;
 import com.alessiodp.libby.relocation.Relocation;
+import com.zfettostudios.zfuctone.ZFuctone;
 import com.zfettostudios.zfuctone.exception.LibraryLoadException;
 import com.zfettostudios.zfuctone.library.relocation.JarRelocator;
+import com.zfettostudios.zfuctone.logging.ZLogger;
+import com.zfettostudios.zfuctone.logging.ZLoggerImpl;
 import com.zfettostudios.zfuctone.model.constant.BuildConstant;
 import com.zfettostudios.zfuctone.resolver.ReflectionResolver;
 import com.zfettostudios.zfuctone.resolver.ReflectionResolverImpl;
+import com.zfettostudios.zfuctone.util.LazyInstance;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.UncheckedIOException;
-import java.lang.System.Logger.Level;
 import java.net.URLClassLoader;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Duration;
-import java.util.ArrayList;
 import java.util.Collection;
-import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -32,6 +37,7 @@ import java.util.concurrent.CancellationException;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionException;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.CopyOnWriteArraySet;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -42,10 +48,11 @@ import static java.lang.System.Logger.Level.DEBUG;
 import static java.lang.System.Logger.Level.INFO;
 import static java.lang.System.Logger.Level.WARNING;
 
+@Getter
+@Setter
+@Accessors(fluent = true)
 public class LibraryManagerImpl implements LibraryManager {
-    protected static final String LIBRARIES = BuildConstant.PROJECT_PATH_LIBRARIES;
-    private static final String GLOBAL_LOADER_NAME = "global";
-    private static final List<String> ADVENTURE_ARTIFACTS = List.of(
+    protected static final List<String> ADVENTURE_ARTIFACTS = List.of(
         "adventure-api",
         "adventure-nbt",
         "adventure-key",
@@ -57,31 +64,32 @@ public class LibraryManagerImpl implements LibraryManager {
         "adventure-text-logger-slf4j"
     );
 
-    private final Path saveDirectory;
-    private final String cloudPlatformArtifact;
-    private final String packetEventsPlatformArtifact;
+    protected final Path saveDirectory;
+    protected final String cloudPlatformArtifact;
+    protected final String packetEventsPlatformArtifact;
 
-    private final LibraryLogger logger = new LibraryLogger();
-    private final LibraryDownloader downloader = new LibraryDownloader(logger);
-    private final ReflectionResolver reflection = new ReflectionResolverImpl();
-    private final InstrumentationProvider instrumentation;
-    private final ClassPathAppender appender;
+    protected final LazyInstance<ZLogger> logger = LazyInstance.build(ZFuctone::logger, new ZLoggerImpl());
+    protected final LibraryDownloader downloader = new LibraryDownloader();
+    protected final ReflectionResolver reflection = new ReflectionResolverImpl();
+    protected final InstrumentationProvider instrumentation;
+    protected final ClassPathAppender appender;
 
-    private final Set<String> repositories = new CopyOnWriteArraySet<>();
-    private final Map<Path, CompletableFuture<Path>> pendingDownloads = new ConcurrentHashMap<>();
-    private final Map<Path, CompletableFuture<Path>> pendingRawDownloads = new ConcurrentHashMap<>();
-    private final Map<String, CompletableFuture<Void>> pendingLoads = new ConcurrentHashMap<>();
+    protected final Set<String> repositories = new CopyOnWriteArraySet<>();
+    protected final Map<Path, CompletableFuture<Path>> pendingDownloads = new ConcurrentHashMap<>();
+    protected final Map<Path, CompletableFuture<Path>> pendingRawDownloads = new ConcurrentHashMap<>();
+    protected final Map<String, CompletableFuture<Void>> pendingLoads = new ConcurrentHashMap<>();
 
-    private final ReentrantLock classPathLock = new ReentrantLock();
-    private final Set<Path> classPathEntries = new LinkedHashSet<>();
-    private final Map<String, IsolatedGroup> isolatedGroups = new ConcurrentHashMap<>();
-    private IsolatedGroup globalGroup;
+    protected final ReentrantLock classPathLock = new ReentrantLock();
+    protected final Set<Path> classPathEntries = new CopyOnWriteArraySet<>();
+    protected final Map<String, IsolatedGroup> isolatedGroups = new ConcurrentHashMap<>();
+    protected IsolatedGroup globalGroup;
 
-    private volatile RepositoryResolutionMode resolutionMode = RepositoryResolutionMode.DEFAULT;
-    private volatile ExecutorService executor;
-    private volatile boolean enabled;
+    protected volatile RepositoryResolutionMode repositoryResolutionMode = RepositoryResolutionMode.DEFAULT;
+    protected volatile ExecutorService executor;
+    protected volatile boolean enabled;
 
-    public LibraryManagerImpl(@NonNull Path dataDirectory, @NonNull String cloudPlatformArtifact, @NonNull String packetEventsPlatformArtifact) {
+    public LibraryManagerImpl(@NonNull Path dataDirectory, @NonNull String cloudPlatformArtifact,
+                              @NonNull String packetEventsPlatformArtifact) {
         this.saveDirectory = dataDirectory.toAbsolutePath().resolve("libraries");
         this.cloudPlatformArtifact = cloudPlatformArtifact;
         this.packetEventsPlatformArtifact = packetEventsPlatformArtifact;
@@ -90,20 +98,10 @@ public class LibraryManagerImpl implements LibraryManager {
     }
 
     @Override
-    public @NonNull Path saveDirectory() {
-        return saveDirectory;
-    }
-
-    @Override
-    public @NonNull Collection<String> repositories() {
-        return List.copyOf(repositories);
-    }
-
-    @Override
     public @NonNull LibraryManager addRepository(@NonNull String repository) {
-        if (!repository.isBlank()) {
+        if (!repository.isBlank())
             repositories.add(repository.endsWith("/") ? repository : repository + '/');
-        }
+
         return this;
     }
 
@@ -123,30 +121,8 @@ public class LibraryManagerImpl implements LibraryManager {
     }
 
     @Override
-    public @NonNull RepositoryResolutionMode repositoryResolutionMode() {
-        return resolutionMode;
-    }
-
-    @Override
-    public @NonNull LibraryManager repositoryResolutionMode(@NonNull RepositoryResolutionMode mode) {
-        this.resolutionMode = mode;
-        return this;
-    }
-
-    @Override
-    public @NonNull Level logLevel() {
-        return logger.level();
-    }
-
-    @Override
-    public @NonNull LibraryManager logLevel(@NonNull Level level) {
-        logger.level(level);
-        return this;
-    }
-
-    @Override
     public @NonNull Collection<String> resolveLibrary(@NonNull Library library) {
-        Set<String> urls = new LinkedHashSet<>(library.getUrls());
+        Set<String> urls = new CopyOnWriteArraySet<>(library.getUrls());
         for (String repository : resolveRepositories(library)) {
             downloader.resolveFileUrl(repository, library.getGroupId(), library.getArtifactId(),
                     library.getVersion(), library.getClassifier(), "jar")
@@ -157,7 +133,8 @@ public class LibraryManagerImpl implements LibraryManager {
     }
 
     @Override
-    public @NonNull Path relocate(@NonNull Path input, @NonNull String relativeOutput, @NonNull Collection<Relocation> relocations) {
+    public @NonNull Path relocate(@NonNull Path input, @NonNull String relativeOutput,
+                                  @NonNull Collection<Relocation> relocations) {
         Path target = saveDirectory.resolve(relativeOutput).normalize();
         if (Files.exists(target)) return target;
 
@@ -180,12 +157,11 @@ public class LibraryManagerImpl implements LibraryManager {
             registerDefaultRepositories();
 
             long start = System.nanoTime();
-            List<Library> libraries = new ArrayList<>();
+            List<Library> libraries = new CopyOnWriteArrayList<>();
             libraries.addAll(defaultLibraries());
             libraries.addAll(platformLibraries());
 
             load(libraries);
-            logger.log(INFO, "Loaded default libraries in " + Duration.ofNanos(System.nanoTime() - start).toMillis() + " ms");
         } catch (RuntimeException e) {
             disable();
             throw e;
@@ -201,9 +177,7 @@ public class LibraryManagerImpl implements LibraryManager {
         enabled = false;
         ExecutorService currentExecutor = this.executor;
         this.executor = null;
-        if (currentExecutor != null) {
-            currentExecutor.shutdownNow();
-        }
+        if (currentExecutor != null) currentExecutor.shutdownNow();
 
         pendingDownloads.clear();
         pendingRawDownloads.clear();
@@ -213,12 +187,11 @@ public class LibraryManagerImpl implements LibraryManager {
         classPathLock.lock();
         try {
             classPathEntries.clear();
-            closeIsolatedGroup(GLOBAL_LOADER_NAME, globalGroup);
+            closeIsolatedGroup(BuildConstant.PROJECT_NAME, globalGroup);
             globalGroup = null;
 
-            for (Map.Entry<String, IsolatedGroup> entry : isolatedGroups.entrySet()) {
+            for (Map.Entry<String, IsolatedGroup> entry : isolatedGroups.entrySet())
                 closeIsolatedGroup(entry.getKey(), entry.getValue());
-            }
             isolatedGroups.clear();
         } finally {
             classPathLock.unlock();
@@ -286,13 +259,15 @@ public class LibraryManagerImpl implements LibraryManager {
     }
 
     @Override
-    public void load(@NonNull Library library) {
+    public @NonNull LibraryManager load(@NonNull Library library) {
         await(loadAsync(library));
+        return this;
     }
 
     @Override
-    public void load(@NonNull Collection<Library> libraries) {
+    public @NonNull LibraryManager load(@NonNull Collection<Library> libraries) {
         await(loadAsync(libraries));
+        return this;
     }
 
     @Override
@@ -321,19 +296,22 @@ public class LibraryManagerImpl implements LibraryManager {
     }
 
     @Override
-    public void configureFromJSON(@NonNull InputStream json) {
+    public @NonNull LibraryManager configureFromJSON(@NonNull InputStream json) {
         LibraryConfiguration configuration = LibraryConfigurationReader.read(json);
         configuration.repositories().forEach(this::addRepository);
         load(configuration.libraries());
+
+        return this;
     }
 
     @Override
-    public void configureFromJSON() {
+    public @NonNull LibraryManager configureFromJSON() {
         configureFromJSON("libby.json");
+        return this;
     }
 
     @Override
-    public void configureFromJSON(@NonNull String resourceName) {
+    public @NonNull LibraryManager configureFromJSON(@NonNull String resourceName) {
         try (InputStream stream = getClass().getClassLoader().getResourceAsStream(resourceName)) {
             if (stream == null) throw new IllegalArgumentException("Resource " + resourceName + " was not found");
 
@@ -341,6 +319,8 @@ public class LibraryManagerImpl implements LibraryManager {
         } catch (IOException e) {
             throw new UncheckedIOException(e);
         }
+
+        return this;
     }
 
     protected void registerDefaultRepositories() {
@@ -357,14 +337,14 @@ public class LibraryManagerImpl implements LibraryManager {
     }
 
     protected @NonNull List<Library> defaultLibraries() {
-        List<Library> libraries = new ArrayList<>();
+        List<Library> libraries = new CopyOnWriteArrayList<>();
 
         libraries.add(Library.builder()
             .groupId("com{}github{}zfettostudios")
             .artifactId("zjtime")
             .version(BuildConstant.ZJTIME_VERSION)
             .repository(BuildConstant.JITPACK_REPOSITORY)
-            .relocate("com{}zfettostudios{}zjtime", LIBRARIES + ".zjtime")
+            .relocate("com{}zfettostudios{}zjtime", BuildConstant.PROJECT_PATH_LIBRARIES + ".zjtime")
             .build());
 
         libraries.add(Library.builder()
@@ -373,10 +353,10 @@ public class LibraryManagerImpl implements LibraryManager {
             .version(BuildConstant.JACKSON_VERSION)
             .repository(BuildConstant.MAVEN_REPOSITORY)
             .resolveTransitiveDependencies(true)
-            .relocate("com{}fasterxml{}jackson", LIBRARIES + ".jackson")
-            .relocate("tools{}jackson", LIBRARIES + ".jackson")
-            .relocate("org{}snakeyaml{}engine", LIBRARIES + ".snakeyaml")
-            .relocate("com{}google{}common", LIBRARIES + ".google.common")
+            .relocate("com{}fasterxml{}jackson", BuildConstant.PROJECT_PATH_LIBRARIES + ".jackson")
+            .relocate("tools{}jackson", BuildConstant.PROJECT_PATH_LIBRARIES + ".jackson")
+            .relocate("org{}snakeyaml{}engine", BuildConstant.PROJECT_PATH_LIBRARIES + ".snakeyaml")
+            .relocate("com{}google{}common", BuildConstant.PROJECT_PATH_LIBRARIES + ".google.common")
             .build());
 
         libraries.add(Library.builder()
@@ -385,8 +365,8 @@ public class LibraryManagerImpl implements LibraryManager {
             .version(BuildConstant.SNAKEYAML_VERSION)
             .repository(BuildConstant.MAVEN_REPOSITORY)
             .resolveTransitiveDependencies(true)
-            .relocate("org{}snakeyaml{}engine", LIBRARIES + ".snakeyaml")
-            .relocate("com{}google{}common", LIBRARIES + ".google.common")
+            .relocate("org{}snakeyaml{}engine", BuildConstant.PROJECT_PATH_LIBRARIES + ".snakeyaml")
+            .relocate("com{}google{}common", BuildConstant.PROJECT_PATH_LIBRARIES + ".google.common")
             .build());
 
         for (String artifact : ADVENTURE_ARTIFACTS) {
@@ -404,8 +384,8 @@ public class LibraryManagerImpl implements LibraryManager {
             .version(BuildConstant.CLOUD_CORE_VERSION)
             .repository(BuildConstant.MAVEN_REPOSITORY)
             .resolveTransitiveDependencies(true)
-            .relocate("org{}incendo{}cloud", LIBRARIES + ".cloud")
-            .relocate("io{}leangen{}geantyref", LIBRARIES + ".geantyref")
+            .relocate("org{}incendo{}cloud", BuildConstant.PROJECT_PATH_LIBRARIES + ".cloud")
+            .relocate("io{}leangen{}geantyref", BuildConstant.PROJECT_PATH_LIBRARIES + ".geantyref")
             .build());
 
         for (String artifact : List.of("cloud-brigadier", cloudPlatformArtifact)) {
@@ -415,8 +395,8 @@ public class LibraryManagerImpl implements LibraryManager {
                 .version(BuildConstant.CLOUD_MINECRAFT_VERSION)
                 .repository(BuildConstant.MAVEN_REPOSITORY)
                 .resolveTransitiveDependencies(true)
-                .relocate("org{}incendo{}cloud", LIBRARIES + ".cloud")
-                .relocate("io{}leangen{}geantyref", LIBRARIES + ".geantyref")
+                .relocate("org{}incendo{}cloud", BuildConstant.PROJECT_PATH_LIBRARIES + ".cloud")
+                .relocate("io{}leangen{}geantyref", BuildConstant.PROJECT_PATH_LIBRARIES + ".geantyref")
                 .build());
         }
 
@@ -427,9 +407,9 @@ public class LibraryManagerImpl implements LibraryManager {
                 .version(BuildConstant.PACKETEVENTSMODERN_VERSION)
                 .repository(BuildConstant.MAVEN_REPOSITORY)
                 .fallbackRepository(BuildConstant.CODEMC_REPOSITORY)
-                .relocate("com{}github{}retrooper{}packetevents", LIBRARIES + ".packetevents")
-                .relocate("io{}github{}retrooper{}packetevents", LIBRARIES + ".packetevents.impl")
-                .relocate("org{}slf4j", LIBRARIES + ".slf4j")
+                .relocate("com{}github{}retrooper{}packetevents", BuildConstant.PROJECT_PATH_LIBRARIES + ".packetevents")
+                .relocate("io{}github{}retrooper{}packetevents", BuildConstant.PROJECT_PATH_LIBRARIES + ".packetevents.impl")
+                .relocate("org{}slf4j", BuildConstant.PROJECT_PATH_LIBRARIES + ".slf4j")
                 .build());
         }
 
@@ -463,7 +443,7 @@ public class LibraryManagerImpl implements LibraryManager {
 
     private Path downloadRaw(Library library, Path raw) {
         Path downloaded = downloader.download(library, resolveLibrary(library), raw);
-        logger.log(INFO, "Downloaded " + library);
+        logger.get().info("Download complete for library {}", library.getPath());
         return downloaded;
     }
 
@@ -473,7 +453,6 @@ public class LibraryManagerImpl implements LibraryManager {
             Files.createDirectories(target.getParent());
             JarRelocator.relocate(input, temporary, relocations);
             LibraryDownloader.moveAtomically(temporary, target);
-            logger.log(INFO, "Relocated " + input.getFileName() + " to " + target.getFileName());
             return target;
         } catch (IOException e) {
             throw new LibraryLoadException("Could not relocate " + input + " to " + target, e);
@@ -487,7 +466,7 @@ public class LibraryManagerImpl implements LibraryManager {
         ExecutorService workers = executor;
         if (workers == null) return notEnabled();
 
-        return CompletableFuture.supplyAsync(() -> new LibraryDependencyResolver(saveDirectory, downloader, logger, workers)
+        return CompletableFuture.supplyAsync(() -> new LibraryDependencyResolver(saveDirectory, downloader, workers)
             .resolve(library, libraryRepositories), workers);
     }
 
@@ -509,7 +488,6 @@ public class LibraryManagerImpl implements LibraryManager {
 
         try {
             appender.append(file);
-            logger.log(DEBUG, "Added " + file.getFileName() + " to the class path");
         } catch (RuntimeException e) {
             classPathEntries.remove(file);
             throw e;
@@ -522,7 +500,6 @@ public class LibraryManagerImpl implements LibraryManager {
 
         try {
             group.loader.addPath(file);
-            logger.log(DEBUG, "Added " + file.getFileName() + " to the isolated class loader");
         } catch (RuntimeException e) {
             group.files.remove(file);
             throw e;
@@ -550,7 +527,7 @@ public class LibraryManagerImpl implements LibraryManager {
             }
             if (group == null) return;
 
-            closeIsolatedGroup(loaderId == null ? GLOBAL_LOADER_NAME : loaderId, group);
+            closeIsolatedGroup(loaderId == null ? BuildConstant.PROJECT_NAME : loaderId, group);
         } finally {
             classPathLock.unlock();
         }
@@ -562,9 +539,7 @@ public class LibraryManagerImpl implements LibraryManager {
         group.files.clear();
         try {
             group.loader.close();
-            logger.log(INFO, "Unloaded isolated class loader " + name);
-        } catch (IOException e) {
-            logger.log(WARNING, "Could not close isolated class loader " + name, e);
+        } catch (IOException _) {
         }
     }
 
@@ -610,8 +585,8 @@ public class LibraryManagerImpl implements LibraryManager {
     }
 
     private List<String> resolveRepositories(Library library) {
-        Set<String> ordered = new LinkedHashSet<>();
-        switch (resolutionMode) {
+        Set<String> ordered = new CopyOnWriteArraySet<>();
+        switch (repositoryResolutionMode) {
             case GLOBAL_FIRST -> {
                 ordered.addAll(repositories());
                 ordered.addAll(library.getRepositories());
@@ -646,7 +621,7 @@ public class LibraryManagerImpl implements LibraryManager {
         try {
             Files.deleteIfExists(file);
         } catch (IOException e) {
-            logger.log(DEBUG, "Could not delete " + file, e);
+            logger.get().warn("Could not delete {}: {}", file, e);
         }
     }
 
@@ -668,7 +643,7 @@ public class LibraryManagerImpl implements LibraryManager {
 
     private static final class IsolatedGroup {
         private final IsolatedClassLoader loader;
-        private final Set<Path> files = new LinkedHashSet<>();
+        private final Set<Path> files = new CopyOnWriteArraySet<>();
 
         private IsolatedGroup(IsolatedClassLoader loader) {
             this.loader = loader;

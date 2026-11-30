@@ -1,11 +1,17 @@
 package com.zfettostudios.zfuctone.library;
 
+import lombok.RequiredArgsConstructor;
+
 import com.alessiodp.libby.Library;
 import com.alessiodp.libby.Util;
+import com.zfettostudios.zfuctone.ZFuctone;
 import com.zfettostudios.zfuctone.library.maven.MavenCoordinates;
 import com.zfettostudios.zfuctone.library.maven.MavenDependency;
 import com.zfettostudios.zfuctone.library.maven.MavenExclusion;
 import com.zfettostudios.zfuctone.library.maven.MavenPom;
+import com.zfettostudios.zfuctone.logging.ZLogger;
+import com.zfettostudios.zfuctone.logging.ZLoggerImpl;
+import com.zfettostudios.zfuctone.util.LazyInstance;
 import org.jspecify.annotations.Nullable;
 
 import java.io.IOException;
@@ -27,35 +33,21 @@ import java.util.concurrent.Executor;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import static java.lang.System.Logger.Level.WARNING;
-
-/**
- * Resolves the transitive dependencies of a library from its POM files, following Maven's rules: parents and imported
- * BOMs are merged, the nearest declaration wins, optional and test-like scopes are skipped and exclusions prune their
- * subtree. Exclusions configured on the library filter the result, as they do in Libby.
- */
-final class LibraryDependencyResolver {
+@RequiredArgsConstructor
+public class LibraryDependencyResolver {
     private static final int MAX_POM_DEPTH = 16;
     private static final int MAX_INTERPOLATION_PASSES = 8;
     private static final Pattern PLACEHOLDER = Pattern.compile("\\$\\{([^}]+)}");
 
     private final Path saveDirectory;
     private final LibraryDownloader downloader;
-    private final LibraryLogger logger;
+    private final LazyInstance<ZLogger> logger = LazyInstance.build(ZFuctone::logger, new ZLoggerImpl());
     private final Executor executor;
-
-    LibraryDependencyResolver(Path saveDirectory, LibraryDownloader downloader, LibraryLogger logger, Executor executor) {
-        this.saveDirectory = saveDirectory;
-        this.downloader = downloader;
-        this.logger = logger;
-        this.executor = executor;
-    }
 
     List<Library> resolve(Library root, Collection<String> repositories) {
         Session session = new Session(repositories);
         Optional<Effective> rootPom = effective(session, new MavenCoordinates(root.getGroupId(), root.getArtifactId(), root.getVersion()), 0);
         if (rootPom.isEmpty()) {
-            logger.log(WARNING, "Cannot resolve transitive dependencies of " + root + ": its POM was not found");
             return List.of();
         }
 
@@ -84,7 +76,6 @@ final class LibraryDependencyResolver {
                 Node node = accepted.get(i);
                 Optional<Effective> pom = loaded.get(i).join();
                 if (pom.isEmpty()) {
-                    logger.log(WARNING, "Skipping " + node.coordinates() + " because its POM was not found");
                     continue;
                 }
 
@@ -130,7 +121,6 @@ final class LibraryDependencyResolver {
             String version = rootLevel ? null : rootVersions.get(key);
             if (version == null) version = dependency.version() != null ? dependency.version() : managedVersion(pom, key);
             if (version == null || version.isBlank() || version.contains("${")) {
-                logger.log(WARNING, "Skipping " + dependency.groupId() + ':' + dependency.artifactId() + " because its version is unresolved");
                 continue;
             }
 
@@ -149,7 +139,6 @@ final class LibraryDependencyResolver {
 
     private Optional<Effective> effective(Session session, MavenCoordinates coordinates, int depth) {
         if (depth > MAX_POM_DEPTH) {
-            logger.log(WARNING, "The POM hierarchy of " + coordinates + " is deeper than " + MAX_POM_DEPTH);
             return Optional.empty();
         }
 
@@ -166,7 +155,6 @@ final class LibraryDependencyResolver {
         String groupId = pom.groupId() != null ? pom.groupId() : parent != null ? parent.groupId() : null;
         String version = pom.version() != null ? pom.version() : parent != null ? parent.version() : null;
         if (groupId == null || version == null) {
-            logger.log(WARNING, "The POM " + coordinates + " does not declare its groupId or version");
             return Optional.empty();
         }
 
@@ -249,7 +237,6 @@ final class LibraryDependencyResolver {
         try (InputStream in = Files.newInputStream(file)) {
             return Optional.of(MavenPom.read(in));
         } catch (IOException e) {
-            logger.log(WARNING, "Invalid POM " + file + ", it will be downloaded again", e);
             try {
                 Files.deleteIfExists(file);
             } catch (IOException ignored) {
