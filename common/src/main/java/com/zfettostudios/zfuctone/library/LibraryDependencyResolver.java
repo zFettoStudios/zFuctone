@@ -1,13 +1,13 @@
 package com.zfettostudios.zfuctone.library;
 
-import lombok.RequiredArgsConstructor;
-
 import com.alessiodp.libby.Library;
 import com.alessiodp.libby.Util;
 import com.zfettostudios.zfuctone.library.maven.MavenCoordinates;
 import com.zfettostudios.zfuctone.library.maven.MavenDependency;
 import com.zfettostudios.zfuctone.library.maven.MavenExclusion;
 import com.zfettostudios.zfuctone.library.maven.MavenPom;
+import com.zfettostudios.zfuctone.logging.ZLogger;
+import com.zfettostudios.zfuctone.util.LazyInstance;
 import org.jspecify.annotations.Nullable;
 
 import java.io.IOException;
@@ -29,20 +29,28 @@ import java.util.concurrent.Executor;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-@RequiredArgsConstructor
-public class LibraryDependencyResolver {
+final class LibraryDependencyResolver {
     private static final int MAX_POM_DEPTH = 16;
     private static final int MAX_INTERPOLATION_PASSES = 8;
     private static final Pattern PLACEHOLDER = Pattern.compile("\\$\\{([^}]+)}");
 
     private final Path saveDirectory;
     private final LibraryDownloader downloader;
+    private final LazyInstance<ZLogger> logger;
     private final Executor executor;
+
+    LibraryDependencyResolver(Path saveDirectory, LibraryDownloader downloader, LazyInstance<ZLogger> logger, Executor executor) {
+        this.saveDirectory = saveDirectory;
+        this.downloader = downloader;
+        this.logger = logger;
+        this.executor = executor;
+    }
 
     List<Library> resolve(Library root, Collection<String> repositories) {
         Session session = new Session(repositories);
         Optional<Effective> rootPom = effective(session, new MavenCoordinates(root.getGroupId(), root.getArtifactId(), root.getVersion()), 0);
         if (rootPom.isEmpty()) {
+            logger.get().warn("Cannot resolve transitive dependencies of {}: its POM was not found", root);
             return List.of();
         }
 
@@ -71,6 +79,7 @@ public class LibraryDependencyResolver {
                 Node node = accepted.get(i);
                 Optional<Effective> pom = loaded.get(i).join();
                 if (pom.isEmpty()) {
+                    logger.get().warn("Skipping {} because its POM was not found", node.coordinates());
                     continue;
                 }
 
@@ -116,6 +125,7 @@ public class LibraryDependencyResolver {
             String version = rootLevel ? null : rootVersions.get(key);
             if (version == null) version = dependency.version() != null ? dependency.version() : managedVersion(pom, key);
             if (version == null || version.isBlank() || version.contains("${")) {
+                logger.get().warn("Skipping {}:{} because its version is unresolved", dependency.groupId(), dependency.artifactId());
                 continue;
             }
 
@@ -134,6 +144,7 @@ public class LibraryDependencyResolver {
 
     private Optional<Effective> effective(Session session, MavenCoordinates coordinates, int depth) {
         if (depth > MAX_POM_DEPTH) {
+            logger.get().warn("The POM hierarchy of {} is deeper than {}", coordinates, MAX_POM_DEPTH);
             return Optional.empty();
         }
 
@@ -150,6 +161,7 @@ public class LibraryDependencyResolver {
         String groupId = pom.groupId() != null ? pom.groupId() : parent != null ? parent.groupId() : null;
         String version = pom.version() != null ? pom.version() : parent != null ? parent.version() : null;
         if (groupId == null || version == null) {
+            logger.get().warn("The POM {} does not declare its groupId or version", coordinates);
             return Optional.empty();
         }
 
@@ -232,6 +244,7 @@ public class LibraryDependencyResolver {
         try (InputStream in = Files.newInputStream(file)) {
             return Optional.of(MavenPom.read(in));
         } catch (IOException e) {
+            logger.get().warn("Invalid POM {}, it will be downloaded again", file, e);
             try {
                 Files.deleteIfExists(file);
             } catch (IOException ignored) {

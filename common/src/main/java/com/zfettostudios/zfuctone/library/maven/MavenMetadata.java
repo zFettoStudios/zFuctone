@@ -1,18 +1,19 @@
 package com.zfettostudios.zfuctone.library.maven;
 
-import lombok.experimental.UtilityClass;
-
 import org.w3c.dom.Element;
 
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.util.Optional;
 
-@UtilityClass
-public class MavenMetadata {
-    private final String SNAPSHOT_SUFFIX = "-SNAPSHOT";
+public final class MavenMetadata {
+    private static final String SNAPSHOT_SUFFIX = "-SNAPSHOT";
 
-    public Optional<String> snapshotVersion(byte[] metadata, String version) throws IOException {
+    private MavenMetadata() {
+        throw new UnsupportedOperationException("Utility class");
+    }
+
+    public static Optional<String> snapshotVersion(byte[] metadata, String version) throws IOException {
         Element root = MavenXml.parse(new ByteArrayInputStream(metadata));
         Optional<Element> snapshot = MavenXml.child(root, "versioning").flatMap(versioning -> MavenXml.child(versioning, "snapshot"));
         if (snapshot.isEmpty()) return Optional.empty();

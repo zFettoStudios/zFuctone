@@ -18,7 +18,7 @@ public enum PlatformType {
     NEOFORGE("Neoforge", false, true, false),
     FORGE("Forge", false, true, false),;
 
-    private final String name;
+    private final String platformName;
     private final boolean isProxy;
     private final boolean isModLoader;
     private final boolean isBackand;

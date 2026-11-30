@@ -14,7 +14,7 @@ import java.nio.file.Path;
 import java.util.Collection;
 import java.util.stream.Stream;
 
-public class InstrumentationProvider {
+final class InstrumentationProvider {
     private static final String AGENT_CLASS = "net.bytebuddy.agent.ByteBuddyAgent";
     private static final Library AGENT = Library.builder()
         .groupId("net{}bytebuddy")
@@ -30,13 +30,13 @@ public class InstrumentationProvider {
     private final ReflectionResolver reflection;
     private Instrumentation instrumentation;
 
-    public InstrumentationProvider(Path saveDirectory, LibraryDownloader downloader, ReflectionResolver reflection) {
+    InstrumentationProvider(Path saveDirectory, LibraryDownloader downloader, ReflectionResolver reflection) {
         this.saveDirectory = saveDirectory;
         this.downloader = downloader;
         this.reflection = reflection;
     }
 
-    public synchronized Instrumentation instrumentation() {
+    synchronized Instrumentation instrumentation() {
         if (instrumentation == null) {
             instrumentation = attach(agentJar());
         }

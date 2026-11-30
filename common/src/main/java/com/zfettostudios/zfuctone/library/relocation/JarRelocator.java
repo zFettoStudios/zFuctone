@@ -1,7 +1,5 @@
 package com.zfettostudios.zfuctone.library.relocation;
 
-import lombok.experimental.UtilityClass;
-
 import com.alessiodp.libby.relocation.Relocation;
 import org.objectweb.asm.ClassReader;
 import org.objectweb.asm.ClassWriter;
@@ -27,18 +25,21 @@ import java.util.jar.JarOutputStream;
 import java.util.jar.Manifest;
 import java.util.regex.Pattern;
 
-@UtilityClass
-public class JarRelocator {
-    private final String MANIFEST = "META-INF/MANIFEST.MF";
-    private final String SERVICES = "META-INF/services/";
-    private final Pattern SKIPPED_ENTRY = Pattern.compile(
+public final class JarRelocator {
+    private static final String MANIFEST = "META-INF/MANIFEST.MF";
+    private static final String SERVICES = "META-INF/services/";
+    private static final Pattern SKIPPED_ENTRY = Pattern.compile(
         "META-INF/INDEX\\.LIST"
             + "|META-INF/(?:[^/]+\\.(?:SF|DSA|RSA|EC)|SIG-[^/]+)"
             + "|(?:META-INF/versions/\\d+/)?module-info\\.class"
     );
-    private final Pattern DIGEST_ATTRIBUTE = Pattern.compile(".+-Digest(?:-Manifest)?");
+    private static final Pattern DIGEST_ATTRIBUTE = Pattern.compile(".+-Digest(?:-Manifest)?");
 
-    public void relocate(Path input, Path output, Collection<Relocation> relocations) throws IOException {
+    private JarRelocator() {
+        throw new UnsupportedOperationException("Utility class");
+    }
+
+    public static void relocate(Path input, Path output, Collection<Relocation> relocations) throws IOException {
         RelocationRules rules = new RelocationRules(relocations);
         RelocatingRemapper remapper = new RelocatingRemapper(rules);
         Map<String, Set<String>> services = new LinkedHashMap<>();
@@ -73,7 +74,7 @@ public class JarRelocator {
         }
     }
 
-    private JarOutputStream createOutput(OutputStream stream, JarFile jar) throws IOException {
+    private static JarOutputStream createOutput(OutputStream stream, JarFile jar) throws IOException {
         Manifest manifest = jar.getManifest();
         if (manifest == null) return new JarOutputStream(stream);
 
@@ -88,7 +89,7 @@ public class JarRelocator {
         return new JarOutputStream(stream, sanitized);
     }
 
-    private void writeClass(JarOutputStream out, RelocatingRemapper remapper, String name, byte[] bytes, Set<String> written) throws IOException {
+    private static void writeClass(JarOutputStream out, RelocatingRemapper remapper, String name, byte[] bytes, Set<String> written) throws IOException {
         ClassReader reader;
         try {
             reader = new ClassReader(bytes);
@@ -104,7 +105,7 @@ public class JarRelocator {
         writeEntry(out, prefix + relocated, writer.toByteArray(), written);
     }
 
-    private void collectService(RelocationRules rules, String name, byte[] bytes, Map<String, Set<String>> services) {
+    private static void collectService(RelocationRules rules, String name, byte[] bytes, Map<String, Set<String>> services) {
         String service = name.substring(SERVICES.length());
         String relocatedService = rules.relocatePath(service.replace('.', '/')).replace('/', '.');
 
@@ -119,7 +120,7 @@ public class JarRelocator {
         }
     }
 
-    private void writeEntry(JarOutputStream out, String name, byte[] bytes, Set<String> written) throws IOException {
+    private static void writeEntry(JarOutputStream out, String name, byte[] bytes, Set<String> written) throws IOException {
         if (!written.add(name)) return;
 
         out.putNextEntry(new JarEntry(name));

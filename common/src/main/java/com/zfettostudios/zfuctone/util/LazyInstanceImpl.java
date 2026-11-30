@@ -14,22 +14,27 @@ public class LazyInstanceImpl<T> implements LazyInstance<T> {
     private final Supplier<T> supplierGet;
     private final Function<ZFuctone, T> functionGet;
     private final boolean update;
-    private int updateId = ZFuctoneProvider.updateId();
-    private T instance;
+    private volatile int updateId = ZFuctoneProvider.updateId();
+    private volatile T instance;
 
     @Override
     public @NonNull T get() {
         int latestUpdateId = ZFuctoneProvider.updateId();
+        T current = instance;
+        if (current != null && (!update || updateId == latestUpdateId)) return current;
 
-        if (instance == null || (update && updateId != latestUpdateId)) {
-            if (supplierGet != null) instance = supplierGet.get();
-            else if (functionGet != null) instance = functionGet.apply(ZFuctoneProvider.get());
-            else throw new IllegalStateException("Cannot resolve instance: both supplierGet and functionGet are null");
+        synchronized (this) {
+            latestUpdateId = ZFuctoneProvider.updateId();
+            if (instance == null || (update && updateId != latestUpdateId)) {
+                if (supplierGet != null) instance = supplierGet.get();
+                else if (functionGet != null) instance = functionGet.apply(ZFuctoneProvider.get());
+                else throw new IllegalStateException("Cannot resolve instance: both supplierGet and functionGet are null");
 
-            updateId = latestUpdateId;
+                updateId = latestUpdateId;
+            }
+
+            return instance;
         }
-
-        return instance;
     }
 
     public static class BuilderImpl<T> implements Builder<T> {

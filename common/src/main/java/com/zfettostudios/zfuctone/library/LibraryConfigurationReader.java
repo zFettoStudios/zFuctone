@@ -13,14 +13,14 @@ import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-public class LibraryConfigurationReader {
+final class LibraryConfigurationReader {
     private static final int SUPPORTED_VERSION = 0;
 
     private LibraryConfigurationReader() {
         throw new UnsupportedOperationException("Utility class");
     }
 
-    public static LibraryConfiguration read(InputStream input) {
+    static LibraryConfiguration read(InputStream input) {
         JsonObject root;
         try {
             root = JsonParser.object().from(input);

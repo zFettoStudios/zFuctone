@@ -2,11 +2,9 @@ package com.zfettostudios.zfuctone.library;
 
 import com.alessiodp.libby.Library;
 import com.alessiodp.libby.Util;
-import com.zfettostudios.zfuctone.ZFuctone;
 import com.zfettostudios.zfuctone.exception.LibraryLoadException;
 import com.zfettostudios.zfuctone.library.maven.MavenMetadata;
 import com.zfettostudios.zfuctone.logging.ZLogger;
-import com.zfettostudios.zfuctone.logging.ZLoggerImpl;
 import com.zfettostudios.zfuctone.model.constant.BuildConstant;
 import com.zfettostudios.zfuctone.util.LazyInstance;
 import org.jspecify.annotations.Nullable;
@@ -33,13 +31,13 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.Semaphore;
 
-public class LibraryDownloader {
+final class LibraryDownloader {
     private static final String USER_AGENT = BuildConstant.PROJECT_NAME + '/' + BuildConstant.PROJECT_VERSION;
     private static final Duration CONNECT_TIMEOUT = Duration.ofSeconds(10);
     private static final Duration REQUEST_TIMEOUT = Duration.ofMinutes(1);
-    private static final Duration SNAPSHOT_CACHE_TTL = Duration.ofMinutes(5);
     private static final int MAX_CONCURRENT_REQUESTS = 6;
     private static final String SNAPSHOT_SUFFIX = "-SNAPSHOT";
+    private static final Duration SNAPSHOT_CACHE_TTL = Duration.ofMinutes(5);
 
     private final HttpClient httpClient = HttpClient.newBuilder()
         .connectTimeout(CONNECT_TIMEOUT)
@@ -47,9 +45,13 @@ public class LibraryDownloader {
         .build();
     private final Semaphore requestPermits = new Semaphore(MAX_CONCURRENT_REQUESTS);
     private final Map<String, CachedSnapshotVersion> snapshotCache = new ConcurrentHashMap<>();
-    private final LazyInstance<ZLogger> logger = LazyInstance.builder(ZLogger.class).get(ZFuctone::logger).instance(new ZLoggerImpl()).build();
+    private final LazyInstance<ZLogger> logger;
 
-    public static void moveAtomically(Path source, Path target) throws IOException {
+    LibraryDownloader(LazyInstance<ZLogger> logger) {
+        this.logger = logger;
+    }
+
+    static void moveAtomically(Path source, Path target) throws IOException {
         try {
             Files.move(source, target, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
         } catch (AtomicMoveNotSupportedException e) {
@@ -57,20 +59,16 @@ public class LibraryDownloader {
         }
     }
 
-    public static Path temporary(Path destination) {
+    static Path temporary(Path destination) {
         return destination.resolveSibling(destination.getFileName() + "." + UUID.randomUUID() + ".tmp");
     }
 
-    public void clearCaches() {
-        snapshotCache.clear();
-    }
-
-    public Path download(Library library, Collection<String> urls, Path destination) {
+    Path download(Library library, Collection<String> urls, Path destination) {
         return tryDownload(library.toString(), urls, destination, library.getChecksum())
             .orElseThrow(() -> new LibraryLoadException("Library " + library + " could not be downloaded from any repository"));
     }
 
-    public Optional<Path> tryDownload(String description, Collection<String> urls, Path destination, byte @Nullable [] checksum) {
+    Optional<Path> tryDownload(String description, Collection<String> urls, Path destination, byte @Nullable [] checksum) {
         for (String url : urls) {
             Path temporary = temporary(destination);
             try {
@@ -83,16 +81,20 @@ public class LibraryDownloader {
                 }
 
                 moveAtomically(temporary, destination);
-                logger.get().warn("Downloaded {} from {}", description, url);
+                logger.get().info("Downloaded {} from {}", description, url);
                 return Optional.of(destination);
             } catch (IOException e) {
-                logger.get().warn("Could not download {} from {}: {}", description, url, e);
+                logger.get().info("Could not download {} from {}", description, url, e);
             } finally {
                 deleteQuietly(temporary);
             }
         }
 
         return Optional.empty();
+    }
+
+    void clearCaches() {
+        snapshotCache.clear();
     }
 
     Optional<byte[]> fetch(String url) {
@@ -104,14 +106,11 @@ public class LibraryDownloader {
 
             return execute(url, HttpResponse.BodyHandlers.ofByteArray()).map(HttpResponse::body);
         } catch (IOException | IllegalArgumentException e) {
-            logger.get().warn("Could not fetch {}: {}", url, e);
+            logger.get().info("Could not fetch {}", url, e);
             return Optional.empty();
         }
     }
 
-    /**
-     * Builds the URL of an artifact file. Snapshot versions are replaced with the timestamped version from the repository.
-     */
     Optional<String> resolveFileUrl(String repository, String groupId, String artifactId, String version,
                                     @Nullable String classifier, String extension) {
         String partialPath = Util.craftPartialPath(artifactId, groupId, version);
@@ -149,7 +148,7 @@ public class LibraryDownloader {
         try {
             return MavenMetadata.snapshotVersion(metadata, version);
         } catch (IOException e) {
-            logger.get().warn("Invalid maven-metadata.xml for {}: {}", version, e);
+            logger.get().info("Invalid maven-metadata.xml for {}", version, e);
             return Optional.empty();
         }
     }
@@ -190,7 +189,7 @@ public class LibraryDownloader {
         if (status == 200) return Optional.of(response);
 
         if (status == 404 || status == 410) {
-            logger.get().warn("Not found: {}", url);
+            logger.get().info("Not found: {}", url);
         } else {
             logger.get().warn("Unexpected HTTP {} from {}", status, url);
         }
@@ -218,7 +217,7 @@ public class LibraryDownloader {
         try {
             Files.deleteIfExists(file);
         } catch (IOException e) {
-            logger.get().warn("Could not delete temporary file {}: {}", file, e);
+            logger.get().info("Could not delete temporary file {}", file, e);
         }
     }
 

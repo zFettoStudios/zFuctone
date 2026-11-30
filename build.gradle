@@ -45,7 +45,7 @@ subprojects {
         maven { url = helpch_repository }
         maven { url = viaversion_repository }
         maven { url = opencollab_repository }
-        maven { url = codemc_repository }
+        //maven { url = codemc_repository }
         maven { url = minecraft_repository }
     }
 

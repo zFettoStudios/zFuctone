@@ -1,7 +1,5 @@
 package com.zfettostudios.zfuctone.library.maven;
 
-import lombok.experimental.UtilityClass;
-
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 import org.w3c.dom.Node;
@@ -19,14 +17,17 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-@UtilityClass
-public class MavenXml {
-    private final String DISALLOW_DOCTYPE = "http://apache.org/xml/features/disallow-doctype-decl";
-    private final String EXTERNAL_GENERAL_ENTITIES = "http://xml.org/sax/features/external-general-entities";
-    private final String EXTERNAL_PARAMETER_ENTITIES = "http://xml.org/sax/features/external-parameter-entities";
-    private final String LOAD_EXTERNAL_DTD = "http://apache.org/xml/features/nonvalidating/load-external-dtd";
+final class MavenXml {
+    private static final String DISALLOW_DOCTYPE = "http://apache.org/xml/features/disallow-doctype-decl";
+    private static final String EXTERNAL_GENERAL_ENTITIES = "http://xml.org/sax/features/external-general-entities";
+    private static final String EXTERNAL_PARAMETER_ENTITIES = "http://xml.org/sax/features/external-parameter-entities";
+    private static final String LOAD_EXTERNAL_DTD = "http://apache.org/xml/features/nonvalidating/load-external-dtd";
 
-    public Element parse(InputStream input) throws IOException {
+    private MavenXml() {
+        throw new UnsupportedOperationException("Utility class");
+    }
+
+    static Element parse(InputStream input) throws IOException {
         try {
             DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
             factory.setFeature(XMLConstants.FEATURE_SECURE_PROCESSING, true);
@@ -44,11 +45,11 @@ public class MavenXml {
         }
     }
 
-    public Optional<Element> child(Element parent, String name) {
+    static Optional<Element> child(Element parent, String name) {
         return children(parent, name).stream().findFirst();
     }
 
-    public List<Element> children(Element parent, String name) {
+    static List<Element> children(Element parent, String name) {
         List<Element> result = new ArrayList<>();
         NodeList nodes = parent.getChildNodes();
         for (int i = 0; i < nodes.getLength(); i++) {
@@ -59,13 +60,13 @@ public class MavenXml {
         return result;
     }
 
-    public Optional<String> text(Element parent, String name) {
+    static Optional<String> text(Element parent, String name) {
         return child(parent, name)
             .map(element -> element.getTextContent().strip())
             .filter(text -> !text.isEmpty());
     }
 
-    public Map<String, String> properties(Element properties) {
+    static Map<String, String> properties(Element properties) {
         Map<String, String> result = new LinkedHashMap<>();
         NodeList nodes = properties.getChildNodes();
         for (int i = 0; i < nodes.getLength(); i++) {
