@@ -12,9 +12,9 @@ import com.zfettostudios.zfuctone.util.LazyInstance;
 import java.util.UUID;
 
 public class PlatformListener {
-    protected final LazyInstance<ListenerRegistry> listenerRegistry = LazyInstance.build(ZFuctone::listenerRegistry);
-    protected final LazyInstance<PlatformPlayerAdapter> playerAdapter = LazyInstance.build(ZFuctone::playerAdapter);
-    protected final LazyInstance<PlatformPlayerService> playerService = LazyInstance.build(ZFuctone::playerService);
+    protected final LazyInstance<ListenerRegistry> listenerRegistry = LazyInstance.builder(ListenerRegistry.class).get(ZFuctone::listenerRegistry).build();
+    protected final LazyInstance<PlatformPlayerAdapter> playerAdapter = LazyInstance.builder(PlatformPlayerAdapter.class).get(ZFuctone::playerAdapter).build();
+    protected final LazyInstance<PlatformPlayerService> playerService = LazyInstance.builder(PlatformPlayerService.class).get(ZFuctone::playerService).build();
 
     protected void executePlayerJoin(Object rawPlayer, Runnable removeJoinMessage) {
         PlatformPlayer player = PlatformPlayer.build(rawPlayer);

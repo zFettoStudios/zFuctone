@@ -19,8 +19,8 @@ import org.jspecify.annotations.Nullable;
 import java.util.UUID;
 
 public class FloodgateModuleImpl extends IntegrationModuleImpl<FloodgateModule> implements FloodgateModule {
-    private final LazyInstance<GeyserModule> geyser = LazyInstance.build(zfuctone -> zfuctone.moduleController().get(GeyserModule.class));
-    private final LazyInstance<FileFacade> fileFacade = LazyInstance.build(ZFuctone::fileFacade);
+    private final LazyInstance<GeyserModule> geyser = LazyInstance.builder(GeyserModule.class).get(zfuctone -> zfuctone.moduleController().get(GeyserModule.class)).build();
+    private final LazyInstance<FileFacade> fileFacade = LazyInstance.builder(FileFacade.class).get(ZFuctone::fileFacade).build();
 
     @Override
     public @NonNull String getName() {

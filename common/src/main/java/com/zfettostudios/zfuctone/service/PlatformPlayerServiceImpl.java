@@ -17,8 +17,8 @@ import java.util.concurrent.ConcurrentHashMap;
 
 public class PlatformPlayerServiceImpl implements PlatformPlayerService {
     private final Map<UUID, PlatformPlayer> platformPlayers = new ConcurrentHashMap<>();
-    private final LazyInstance<PlatformPlayerAdapter> playerAdapter = LazyInstance.build(ZFuctone::playerAdapter);
-    private final LazyInstance<ListenerRegistry> listenerRegistry = LazyInstance.build(ZFuctone::listenerRegistry);
+    private final LazyInstance<PlatformPlayerAdapter> playerAdapter = LazyInstance.builder(PlatformPlayerAdapter.class).get(ZFuctone::playerAdapter).build();
+    private final LazyInstance<ListenerRegistry> listenerRegistry = LazyInstance.builder(ListenerRegistry.class).get(ZFuctone::listenerRegistry).build();
 
     private final PlatformPlayerServiceListener listener = new PlatformPlayerServiceListener(this);
 

@@ -4,14 +4,10 @@ import lombok.RequiredArgsConstructor;
 
 import com.alessiodp.libby.Library;
 import com.alessiodp.libby.Util;
-import com.zfettostudios.zfuctone.ZFuctone;
 import com.zfettostudios.zfuctone.library.maven.MavenCoordinates;
 import com.zfettostudios.zfuctone.library.maven.MavenDependency;
 import com.zfettostudios.zfuctone.library.maven.MavenExclusion;
 import com.zfettostudios.zfuctone.library.maven.MavenPom;
-import com.zfettostudios.zfuctone.logging.ZLogger;
-import com.zfettostudios.zfuctone.logging.ZLoggerImpl;
-import com.zfettostudios.zfuctone.util.LazyInstance;
 import org.jspecify.annotations.Nullable;
 
 import java.io.IOException;
@@ -41,7 +37,6 @@ public class LibraryDependencyResolver {
 
     private final Path saveDirectory;
     private final LibraryDownloader downloader;
-    private final LazyInstance<ZLogger> logger = LazyInstance.build(ZFuctone::logger, new ZLoggerImpl());
     private final Executor executor;
 
     List<Library> resolve(Library root, Collection<String> repositories) {

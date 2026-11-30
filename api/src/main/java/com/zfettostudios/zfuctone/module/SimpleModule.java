@@ -10,7 +10,11 @@ import com.zfettostudios.zfuctone.util.LazyInstance;
 import org.jspecify.annotations.NonNull;
 
 public abstract class SimpleModule<T> implements Module<T> {
-    protected static final LazyInstance<ListenerRegistry> listenerRegistry = LazyInstance.build(ZFuctone::listenerRegistry);
+    protected static final LazyInstance<ListenerRegistry> listenerRegistry;
+
+    static {
+        listenerRegistry = LazyInstance.builder(ListenerRegistry.class).get(ZFuctone::listenerRegistry).build();
+    }
 
     @Override
     public boolean isEnable() {

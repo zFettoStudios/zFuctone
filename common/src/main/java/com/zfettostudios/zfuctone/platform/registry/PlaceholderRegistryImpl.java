@@ -19,7 +19,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.Function;
 
 public class PlaceholderRegistryImpl implements PlaceholderRegistry {
-    private final LazyInstance<FileFacade> fileFacade = LazyInstance.build(ZFuctone::fileFacade);
+    private final LazyInstance<FileFacade> fileFacade = LazyInstance.builder(FileFacade.class).get(ZFuctone::fileFacade).build();
 
     @Getter
     private final Map<Class<?>, Map<String, Function<PlaceholderContext, String>>> placeholders = new ConcurrentHashMap<>();

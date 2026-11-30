@@ -14,7 +14,7 @@ import java.util.function.Function;
 
 @RequiredArgsConstructor
 public class GetMessageImpl implements GetMessage {
-    private final static LazyInstance<FileFacade> fileFacade = LazyInstance.build(ZFuctone::fileFacade);
+    private final static LazyInstance<FileFacade> fileFacade = LazyInstance.builder(FileFacade.class).get(ZFuctone::fileFacade).build();
 
     private final Function<PlatformPlayer, String> playerFunction;
     private final Function<Localization, String> localizationFunction;

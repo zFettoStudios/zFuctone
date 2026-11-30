@@ -23,7 +23,7 @@ import java.util.function.Consumer;
 @Accessors(fluent = true)
 public class ModuleControllerImpl implements ModuleController {
     @Getter(AccessLevel.NONE)
-    private final LazyInstance<TaskScheduler> taskScheduler = LazyInstance.build(ZFuctone::taskScheduler);
+    private final LazyInstance<TaskScheduler> taskScheduler = LazyInstance.builder(TaskScheduler.class).get(ZFuctone::taskScheduler).build();
 
     private final Map<Class<? extends Module<?>>, Module<?>> modules = new ConcurrentHashMap<>();
     private final List<Class<? extends Module<?>>> registrationOrder = new CopyOnWriteArrayList<>();

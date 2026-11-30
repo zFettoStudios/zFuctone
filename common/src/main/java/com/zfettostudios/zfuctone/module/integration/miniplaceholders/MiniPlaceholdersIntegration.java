@@ -25,9 +25,9 @@ import java.util.UUID;
 import java.util.function.Function;
 
 public class MiniPlaceholdersIntegration implements IntegrationHook<MiniPlaceholdersIntegration> {
-    private final LazyInstance<PlaceholderRegistry> placeholderRegistry = LazyInstance.build(ZFuctone::placeholderRegistry);
-    private final LazyInstance<PlatformPlayerService> playerService = LazyInstance.build(ZFuctone::playerService);
-    private final LazyInstance<TaskScheduler> taskScheduler = LazyInstance.build(ZFuctone::taskScheduler);
+    private final LazyInstance<PlaceholderRegistry> placeholderRegistry = LazyInstance.builder(PlaceholderRegistry.class).get(ZFuctone::placeholderRegistry).build();
+    private final LazyInstance<PlatformPlayerService> playerService = LazyInstance.builder(PlatformPlayerService.class).get(ZFuctone::playerService).build();
+    private final LazyInstance<TaskScheduler> taskScheduler = LazyInstance.builder(TaskScheduler.class).get(ZFuctone::taskScheduler).build();
 
     private final IntegrationConfig.MiniPlaceholders config = ZFuctoneProvider.get().fileFacade().integration().miniplaceholders();
     private final Expansion expansion = createExpansion();

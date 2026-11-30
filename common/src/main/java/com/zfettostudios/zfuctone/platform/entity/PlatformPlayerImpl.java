@@ -9,7 +9,6 @@ import com.github.retrooper.packetevents.PacketEvents;
 import com.github.retrooper.packetevents.protocol.player.User;
 import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerDisconnect;
 import com.zfettostudios.zfuctone.ZFuctone;
-import com.zfettostudios.zfuctone.provider.ZFuctoneProvider;
 import com.zfettostudios.zfuctone.exception.InvalidTypeException;
 import com.zfettostudios.zfuctone.file.FileFacade;
 import com.zfettostudios.zfuctone.model.constant.type.LocalizationType;
@@ -28,12 +27,12 @@ import java.util.UUID;
 
 @RequiredArgsConstructor
 public class PlatformPlayerImpl implements PlatformPlayer {
-    private static final LazyInstance<PlatformPlayerAdapter> playerAdapter = LazyInstance.build(ZFuctone::playerAdapter);
-    private static final LazyInstance<FileFacade> fileFacade = LazyInstance.build(ZFuctone::fileFacade);
-    private static final LazyInstance<FloodgateModule> floodgateModule = LazyInstance.build(zfuctone -> zfuctone.moduleController().get(FloodgateModule.class));
-    private static final LazyInstance<ViaVersionModule> viaVersionModule = LazyInstance.build(zfuctone -> zfuctone.moduleController().get(ViaVersionModule.class));
-    private static final LazyInstance<LuckPermsModule> luckPermsModule = LazyInstance.build(zfuctone -> zfuctone.moduleController().get(LuckPermsModule.class));
-    private static final LazyInstance<GeyserModule> geyserModule = LazyInstance.build(zfuctone -> zfuctone.moduleController().get(GeyserModule.class));
+    private static final LazyInstance<PlatformPlayerAdapter> playerAdapter = LazyInstance.builder(PlatformPlayerAdapter.class).get(ZFuctone::playerAdapter).build();
+    private static final LazyInstance<FileFacade> fileFacade = LazyInstance.builder(FileFacade.class).get(ZFuctone::fileFacade).build();
+    private static final LazyInstance<FloodgateModule> floodgateModule = LazyInstance.builder(FloodgateModule.class).get(zfuctone -> zfuctone.moduleController().get(FloodgateModule.class)).build();
+    private static final LazyInstance<ViaVersionModule> viaVersionModule = LazyInstance.builder(ViaVersionModule.class).get(zfuctone -> zfuctone.moduleController().get(ViaVersionModule.class)).build();
+    private static final LazyInstance<LuckPermsModule> luckPermsModule = LazyInstance.builder(LuckPermsModule.class).get(zfuctone -> zfuctone.moduleController().get(LuckPermsModule.class)).build();
+    private static final LazyInstance<GeyserModule> geyserModule = LazyInstance.builder(GeyserModule.class).get(zfuctone -> zfuctone.moduleController().get(GeyserModule.class)).build();
 
     @Getter
     @Accessors(fluent = true)

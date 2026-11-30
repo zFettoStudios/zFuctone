@@ -33,9 +33,6 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.Semaphore;
 
-import static java.lang.System.Logger.Level.DEBUG;
-import static java.lang.System.Logger.Level.WARNING;
-
 public class LibraryDownloader {
     private static final String USER_AGENT = BuildConstant.PROJECT_NAME + '/' + BuildConstant.PROJECT_VERSION;
     private static final Duration CONNECT_TIMEOUT = Duration.ofSeconds(10);
@@ -50,7 +47,7 @@ public class LibraryDownloader {
         .build();
     private final Semaphore requestPermits = new Semaphore(MAX_CONCURRENT_REQUESTS);
     private final Map<String, CachedSnapshotVersion> snapshotCache = new ConcurrentHashMap<>();
-    private final LazyInstance<ZLogger> logger = LazyInstance.build(ZFuctone::logger, new ZLoggerImpl());
+    private final LazyInstance<ZLogger> logger = LazyInstance.builder(ZLogger.class).get(ZFuctone::logger).instance(new ZLoggerImpl()).build();
 
     public static void moveAtomically(Path source, Path target) throws IOException {
         try {

@@ -17,13 +17,6 @@ public class LazyInstanceImpl<T> implements LazyInstance<T> {
     private int updateId = ZFuctoneProvider.updateId();
     private T instance;
 
-    public LazyInstanceImpl(Supplier<T> supplierGet, Function<ZFuctone, T> functionGet, boolean update, T init) {
-        this.supplierGet = supplierGet;
-        this.functionGet = functionGet;
-        this.update = update;
-        this.instance = init;
-    }
-
     @Override
     public @NonNull T get() {
         int latestUpdateId = ZFuctoneProvider.updateId();
@@ -37,5 +30,45 @@ public class LazyInstanceImpl<T> implements LazyInstance<T> {
         }
 
         return instance;
+    }
+
+    public static class BuilderImpl<T> implements Builder<T> {
+        private Supplier<T> supplierGet;
+        private Function<ZFuctone, T> functionGet;
+        private boolean update = true;
+        private T instance;
+
+        @Override
+        public @NonNull Builder<T> get(@NonNull Supplier<T> supplierGet) {
+            this.supplierGet = supplierGet;
+            return this;
+        }
+
+        @Override
+        public @NonNull Builder<T> get(@NonNull Function<@NonNull ZFuctone, T> functionGet) {
+            this.functionGet = functionGet;
+            return this;
+        }
+
+        @Override
+        public @NonNull Builder<T> update(boolean update) {
+            this.update = update;
+            return this;
+        }
+
+        @Override
+        public @NonNull Builder<T> instance(@NonNull T instance) {
+            this.instance = instance;
+            return this;
+        }
+
+        @Override
+        public @NonNull LazyInstance<T> build() {
+            LazyInstanceImpl<T> lazyInstance = new LazyInstanceImpl<>(supplierGet, functionGet, update);
+
+            lazyInstance.instance = instance;
+
+            return lazyInstance;
+        }
     }
 }

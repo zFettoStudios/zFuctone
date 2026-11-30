@@ -27,9 +27,9 @@ public class CustomPlaceholderModuleImpl extends ExtendedModule<CustomPlaceholde
     private static final ThreadLocal<Set<String>> RESOLVING = ThreadLocal.withInitial(LinkedHashSet::new);
     private static final Set<String> REPORTED_CYCLES = ConcurrentHashMap.newKeySet();
 
-    private final LazyInstance<FileFacade> fileFacade = LazyInstance.build(ZFuctone::fileFacade);
-    private final LazyInstance<ZLogger> logger = LazyInstance.build(ZFuctone::logger);
-    private final LazyInstance<PlaceholderAPIModule> placeholderAPIModule = LazyInstance.build(zfuctone -> zfuctone.moduleController().get(PlaceholderAPIModule.class));
+    private final LazyInstance<FileFacade> fileFacade = LazyInstance.builder(FileFacade.class).get(ZFuctone::fileFacade).build();
+    private final LazyInstance<ZLogger> logger = LazyInstance.builder(ZLogger.class).get(ZFuctone::logger).build();
+    private final LazyInstance<PlaceholderAPIModule> placeholderAPIModule = LazyInstance.builder(PlaceholderAPIModule.class).get(zfuctone -> zfuctone.moduleController().get(PlaceholderAPIModule.class)).build();
 
     @Override
     protected void onEnable() {

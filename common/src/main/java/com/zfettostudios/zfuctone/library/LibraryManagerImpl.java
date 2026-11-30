@@ -68,7 +68,7 @@ public class LibraryManagerImpl implements LibraryManager {
     protected final String cloudPlatformArtifact;
     protected final String packetEventsPlatformArtifact;
 
-    protected final LazyInstance<ZLogger> logger = LazyInstance.build(ZFuctone::logger, new ZLoggerImpl());
+    protected final LazyInstance<ZLogger> logger = LazyInstance.builder(ZLogger.class).get(ZFuctone::logger).instance(new ZLoggerImpl()).build();
     protected final LibraryDownloader downloader = new LibraryDownloader();
     protected final ReflectionResolver reflection = new ReflectionResolverImpl();
     protected final InstrumentationProvider instrumentation;
@@ -443,7 +443,6 @@ public class LibraryManagerImpl implements LibraryManager {
 
     private Path downloadRaw(Library library, Path raw) {
         Path downloaded = downloader.download(library, resolveLibrary(library), raw);
-        logger.get().info("Download complete for library {}", library.getPath());
         return downloaded;
     }
 

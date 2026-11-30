@@ -18,7 +18,7 @@ import java.util.Optional;
 
 @UtilityClass
 public class ZFuctoneModuleCommand extends ModuleCommand {
-    private final LazyInstance<ZFuctoneModule> module = LazyInstance.build(zfuctone -> zfuctone.moduleController().get(ZFuctoneModule.class));
+    private final LazyInstance<ZFuctoneModule> module = LazyInstance.builder(ZFuctoneModule.class).get(zfuctone -> zfuctone.moduleController().get(ZFuctoneModule.class)).build();
 
     public void register() {
         commandRegistry.get().register(module.get().moduleClass(), manager ->

@@ -3,13 +3,8 @@ package com.zfettostudios.zfuctone.module.placeholder;
 import com.github.retrooper.packetevents.PacketEvents;
 import com.zfettostudios.zfuctone.module.Module;
 import com.zfettostudios.zfuctone.provider.ZFuctoneProvider;
-import com.zfettostudios.zfuctone.model.config.setting.PermissionSetting;
-import com.zfettostudios.zfuctone.model.config.setting.PlaceholderSetting;
-import com.zfettostudios.zfuctone.model.value.PlaceholderContext;
 import com.zfettostudios.zfuctone.platform.adapter.PlatformServerAdapter;
 import org.jspecify.annotations.NonNull;
-
-import java.util.function.Function;
 
 public class ServerPlaceholderModuleImpl extends StandardPlaceholderModuleImpl<ServerPlaceholderModule> implements ServerPlaceholderModule {
     private final PlatformServerAdapter serverAdapter = ZFuctoneProvider.get().serverAdapter();

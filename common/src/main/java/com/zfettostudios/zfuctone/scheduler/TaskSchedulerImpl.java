@@ -29,9 +29,9 @@ import java.util.function.Supplier;
 public class TaskSchedulerImpl implements TaskScheduler {
     private final static Duration DEFAULT_AWAIT_TIMEOUT = Duration.ofSeconds(3);
 
-    private final LazyInstance<PlatformServerAdapter> serverAdapter = LazyInstance.build(ZFuctone::serverAdapter);
-    private final LazyInstance<FileFacade> fileFacade = LazyInstance.build(ZFuctone::fileFacade);
-    private final LazyInstance<ZLogger> logger = LazyInstance.build(ZFuctone::logger);
+    private final LazyInstance<PlatformServerAdapter> serverAdapter = LazyInstance.builder(PlatformServerAdapter.class).get(ZFuctone::serverAdapter).build();
+    private final LazyInstance<FileFacade> fileFacade = LazyInstance.builder(FileFacade.class).get(ZFuctone::fileFacade).build();
+    private final LazyInstance<ZLogger> logger = LazyInstance.builder(ZLogger.class).get(ZFuctone::logger).build();
 
     private final AtomicLong currentTick = new AtomicLong(0L);
     private final ConcurrentNavigableMap<Long, Queue<TaskEntry>> scheduledTasks = new ConcurrentSkipListMap<>();

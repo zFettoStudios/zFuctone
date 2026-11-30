@@ -24,7 +24,7 @@ public class ZLoggerImpl implements ZLogger {
     @Getter
     private final UUID uuid = UUID.randomUUID();
     private final ComponentLogger logger = ComponentLogger.logger("");
-    private final LazyInstance<Config.Logger> config = LazyInstance.build(zfuctone -> zfuctone.fileFacade().config().logger());
+    private final LazyInstance<Config.Logger> config = LazyInstance.builder(Config.Logger.class).get(zfuctone -> zfuctone.fileFacade().config().logger()).build();
 
     @Override
     public @NonNull ZLogger logEnabling() {

@@ -12,7 +12,7 @@ import com.zfettostudios.zfuctone.util.LazyInstance;
 
 @RequiredArgsConstructor
 public class QuitModuleListener {
-    private final LazyInstance<MessageDispatcher> messageDispatcher = LazyInstance.build(ZFuctone::messageDispatcher);
+    private final LazyInstance<MessageDispatcher> messageDispatcher = LazyInstance.builder(MessageDispatcher.class).get(ZFuctone::messageDispatcher).build();
     private final QuitModule quitModule;
 
     @EventHandler

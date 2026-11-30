@@ -14,11 +14,11 @@ import org.jspecify.annotations.NonNull;
 import java.util.List;
 
 public class MessageDispatcherImpl implements MessageDispatcher {
-    private final LazyInstance<TaskScheduler> taskScheduler = LazyInstance.build(ZFuctone::taskScheduler);
-    private final LazyInstance<ZLogger> logger = LazyInstance.build(ZFuctone::logger);
-    private final LazyInstance<PlatformPlayerService> playerService = LazyInstance.build(ZFuctone::playerService);
-    private final LazyInstance<MiniPlaceholdersModule> miniPlaceholders = LazyInstance.build(zfuctone -> zfuctone.moduleController().get(MiniPlaceholdersModule.class));
-    private final LazyInstance<PlaceholderAPIModule> placeholderAPI = LazyInstance.build(zfuctone -> zfuctone.moduleController().get(PlaceholderAPIModule.class));
+    private final LazyInstance<TaskScheduler> taskScheduler = LazyInstance.builder(TaskScheduler.class).get(ZFuctone::taskScheduler).build();
+    private final LazyInstance<ZLogger> logger = LazyInstance.builder(ZLogger.class).get(ZFuctone::logger).build();
+    private final LazyInstance<PlatformPlayerService> playerService = LazyInstance.builder(PlatformPlayerService.class).get(ZFuctone::playerService).build();
+    private final LazyInstance<MiniPlaceholdersModule> miniPlaceholders = LazyInstance.builder(MiniPlaceholdersModule.class).get(zfuctone -> zfuctone.moduleController().get(MiniPlaceholdersModule.class)).build();
+    private final LazyInstance<PlaceholderAPIModule> placeholderAPI = LazyInstance.builder(PlaceholderAPIModule.class).get(zfuctone -> zfuctone.moduleController().get(PlaceholderAPIModule.class)).build();
 
     @Override
     public @NonNull MessageDispatcher dispatch(@NonNull PlatformPlayer sender, @NonNull GetMessage getMessage,

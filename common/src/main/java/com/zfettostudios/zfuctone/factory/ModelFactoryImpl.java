@@ -32,7 +32,7 @@ import org.jspecify.annotations.NonNull;
 import java.util.List;
 
 public class ModelFactoryImpl implements ModelFactory {
-    private final LazyInstance<IntegrationHook<?>> emptyIntegrationHook = LazyInstance.build(IntegrationHookEmpty::new);
+    private final LazyInstance<IntegrationHookEmpty> emptyIntegrationHook = LazyInstance.builder(IntegrationHookEmpty.class).instance(new IntegrationHookEmpty()).build();
 
     @Override
     public @NonNull PlaceholderContext buildPlaceholderContext() {

@@ -13,7 +13,7 @@ import org.jspecify.annotations.Nullable;
 import java.util.UUID;
 
 public class PlatformPlayerFactoryImpl implements PlatformPlayerFactory {
-    private final LazyInstance<PlatformPlayerAdapter> playerAdapter = LazyInstance.build(ZFuctone::playerAdapter);
+    private final LazyInstance<PlatformPlayerAdapter> playerAdapter = LazyInstance.builder(PlatformPlayerAdapter.class).get(ZFuctone::playerAdapter).build();
 
     @Override
     public @Nullable PlatformPlayer build(@NonNull UUID uuid) {

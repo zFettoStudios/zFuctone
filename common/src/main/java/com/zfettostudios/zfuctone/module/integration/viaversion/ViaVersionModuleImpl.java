@@ -1,6 +1,7 @@
 package com.zfettostudios.zfuctone.module.integration.viaversion;
 
 import com.viaversion.viaversion.api.Via;
+import com.zfettostudios.zfuctone.ZFuctone;
 import com.zfettostudios.zfuctone.model.config.setting.PermissionSetting;
 import com.zfettostudios.zfuctone.module.Module;
 import com.zfettostudios.zfuctone.provider.ZFuctoneProvider;
@@ -9,13 +10,14 @@ import com.zfettostudios.zfuctone.model.config.IntegrationConfig;
 import com.zfettostudios.zfuctone.model.constant.type.LocalizationType;
 import com.zfettostudios.zfuctone.module.integration.IntegrationModuleImpl;
 import com.zfettostudios.zfuctone.platform.entity.PlatformPlayer;
+import com.zfettostudios.zfuctone.util.LazyInstance;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import java.util.UUID;
 
 public class ViaVersionModuleImpl extends IntegrationModuleImpl<ViaVersionModule> implements ViaVersionModule {
-    private final FileFacade fileFacade = ZFuctoneProvider.get().fileFacade();
+    private final LazyInstance<FileFacade> fileFacade = LazyInstance.builder(FileFacade.class).get(ZFuctone::fileFacade).build();
 
     public boolean isEnable() {
         return isEnable(config().enable());
@@ -23,12 +25,12 @@ public class ViaVersionModuleImpl extends IntegrationModuleImpl<ViaVersionModule
 
     @Override
     public IntegrationConfig.@NonNull ViaVersion config() {
-        return fileFacade.integration().viaversion();
+        return fileFacade.get().integration().viaversion();
     }
 
     @Override
     public @NonNull PermissionSetting permission() {
-        return fileFacade.permission().integration().viaversion();
+        return fileFacade.get().permission().integration().viaversion();
     }
 
     @Override
@@ -71,7 +73,7 @@ public class ViaVersionModuleImpl extends IntegrationModuleImpl<ViaVersionModule
     public @Nullable String getDisplayVersion(@NonNull PlatformPlayer player) {
         if (!isEnable()) return null;
 
-        return fileFacade.localizationOrDefault(player.getLocale(), LocalizationType.PLAYER)
+        return fileFacade.get().localizationOrDefault(player.getLocale(), LocalizationType.PLAYER)
             .message().player().version().java().get(getProtocolVersion(player.uuid())).asString();
     }
 }
