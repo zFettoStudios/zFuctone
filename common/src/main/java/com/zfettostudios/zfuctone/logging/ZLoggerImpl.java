@@ -3,13 +3,13 @@ package com.zfettostudios.zfuctone.logging;
 import lombok.Getter;
 import lombok.experimental.Accessors;
 
-import com.zfettostudios.zfuctone.ZFuctone;
 import com.zfettostudios.zfuctone.model.constant.minecraft.player.PlayerEdition;
 import com.zfettostudios.zfuctone.model.constant.minecraft.player.PlayerGameMode;
 import com.zfettostudios.zfuctone.platform.entity.PlatformPlayer;
 import com.zfettostudios.zfuctone.provider.ZFuctoneProvider;
 import com.zfettostudios.zfuctone.model.config.Config;
 import com.zfettostudios.zfuctone.model.constant.BuildConstant;
+import com.zfettostudios.zfuctone.util.lazy.LazyInstance;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.logger.slf4j.ComponentLogger;
 import net.kyori.adventure.text.minimessage.MiniMessage;
@@ -24,18 +24,7 @@ public class ZLoggerImpl implements ZLogger {
     @Getter
     private final UUID uuid = UUID.randomUUID();
     private final ComponentLogger logger = ComponentLogger.logger("");
-    private final Config.Logger bootstrapConfig = new Config.Logger();
-
-    private Config.Logger config() {
-        ZFuctone zfuctone = ZFuctoneProvider.get();
-        if (zfuctone == null) return bootstrapConfig;
-
-        var fileFacade = zfuctone.fileFacade();
-        if (fileFacade == null) return bootstrapConfig;
-
-        Config config = fileFacade.config();
-        return config == null ? bootstrapConfig : config.logger();
-    }
+    private final LazyInstance<Config.Logger> config = LazyInstance.builder(Config.Logger.class).get(zfuctone -> zfuctone.fileFacade().config().logger()).build();
 
     @Override
     public @NonNull ZLogger logEnabling() {
@@ -69,7 +58,7 @@ public class ZLoggerImpl implements ZLogger {
 
     @Override
     public @NonNull ZLogger logDescription() {
-        config().description().forEach(string ->
+        config.get().description().forEach(string ->
             info(string.replace("<version>", BuildConstant.PROJECT_VERSION)));
 
         return this;
@@ -77,37 +66,37 @@ public class ZLoggerImpl implements ZLogger {
 
     @Override
     public @NonNull ZLogger warn(@NonNull String format, Object... arguments) {
-        logger.warn(mm.deserialize(config().prefix() + config().warn() + format), arguments);
+        logger.warn(mm.deserialize(config.get().prefix() + config.get().warn() + format), arguments);
         return this;
     }
 
     @Override
     public @NonNull ZLogger warn(@NonNull String message) {
-        logger.warn(mm.deserialize(config().prefix() + config().warn() + message));
+        logger.warn(mm.deserialize(config.get().prefix() + config.get().warn() + message));
         return this;
     }
 
     @Override
     public @NonNull ZLogger warn(@NonNull Component message) {
-        logger.warn(mm.deserialize(config().prefix() + config().warn()).append(message));
+        logger.warn(mm.deserialize(config.get().prefix() + config.get().warn()).append(message));
         return this;
     }
 
     @Override
     public @NonNull ZLogger info(@NonNull String format, Object... arguments) {
-        logger.info(mm.deserialize(config().prefix() + config().info() + format), arguments);
+        logger.info(mm.deserialize(config.get().prefix() + config.get().info() + format), arguments);
         return this;
     }
 
     @Override
     public @NonNull ZLogger info(@NonNull String message) {
-        logger.info(mm.deserialize(config().prefix() + config().info() + message));
+        logger.info(mm.deserialize(config.get().prefix() + config.get().info() + message));
         return this;
     }
 
     @Override
     public @NonNull ZLogger info(@NonNull Component message) {
-        logger.info(mm.deserialize(config().prefix() + config().info()).append(message));
+        logger.info(mm.deserialize(config.get().prefix() + config.get().info()).append(message));
         return this;
     }
 

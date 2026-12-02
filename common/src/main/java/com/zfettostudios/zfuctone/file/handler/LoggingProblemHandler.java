@@ -11,7 +11,7 @@ import tools.jackson.databind.ValueDeserializer;
 import tools.jackson.databind.deser.DeserializationProblemHandler;
 
 public class LoggingProblemHandler extends DeserializationProblemHandler {
-    private final LazyInstance<ZLogger> logger = LazyInstance.build(ZFuctone::logger);
+    private final LazyInstance<ZLogger> logger = LazyInstance.builder(ZLogger.class).get(ZFuctone::logger).build();
 
     @Override
     public Object handleWeirdStringValue(DeserializationContext context, Class<?> type, String value, String failureMessage) {

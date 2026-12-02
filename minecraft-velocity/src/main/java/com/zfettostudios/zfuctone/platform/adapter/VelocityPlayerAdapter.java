@@ -12,7 +12,7 @@ import java.util.Locale;
 import java.util.UUID;
 
 public class VelocityPlayerAdapter implements PlatformPlayerAdapter {
-    private final LazyInstance<ProxyServer> server = LazyInstance.build(zfuctone -> zfuctone.getLoader(VelocityLoader.class).getServer());
+    private final LazyInstance<ProxyServer> server = LazyInstance.builder(ProxyServer.class).get(zfuctone -> zfuctone.getLoader(VelocityLoader.class).getServer()).build();
 
     @Override
     public @Nullable <T> T getPlatformPlayer(@NonNull UUID uuid, @NonNull Class<T> target) {

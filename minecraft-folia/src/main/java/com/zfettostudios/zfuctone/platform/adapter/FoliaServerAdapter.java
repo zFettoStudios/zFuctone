@@ -8,7 +8,7 @@ import org.bukkit.plugin.java.JavaPlugin;
 
 @UtilityClass
 public class FoliaServerAdapter {
-    private final LazyInstance<JavaPlugin> plugin = LazyInstance.build(zfuctone -> zfuctone.getLoader(JavaPlugin.class));
+    private final LazyInstance<JavaPlugin> plugin = LazyInstance.builder(JavaPlugin.class).get(zfuctone -> zfuctone.getLoader(JavaPlugin.class)).build();
 
     public void runTask(Runnable task) {
         Bukkit.getGlobalRegionScheduler().run(plugin.get(), _ -> task.run());

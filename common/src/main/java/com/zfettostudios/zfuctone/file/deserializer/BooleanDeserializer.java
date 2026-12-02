@@ -9,7 +9,7 @@ import tools.jackson.databind.DeserializationContext;
 import tools.jackson.databind.ValueDeserializer;
 
 public class BooleanDeserializer extends ValueDeserializer<Boolean> {
-    private final LazyInstance<ZLogger> logger = LazyInstance.build(ZFuctone::logger);
+    private final LazyInstance<ZLogger> logger = LazyInstance.builder(ZLogger.class).get(ZFuctone::logger).build();
 
     @Override
     public Boolean deserialize(JsonParser parser, DeserializationContext context) {

@@ -69,7 +69,7 @@ public class FileFacadeImpl implements FileFacade {
     private final FileWriter writer;
     private final YAMLMapper mapper = createMapper();
     private final ExecutorService executor = Executors.newVirtualThreadPerTaskExecutor();
-    private final LazyInstance<ReflectionResolver> reflectionResolver = LazyInstance.build(ZFuctone::reflectionResolver);
+    private final LazyInstance<ReflectionResolver> reflectionResolver = LazyInstance.builder(ReflectionResolver.class).get(ZFuctone::reflectionResolver).build();
     private final FilePack files = new FilePack();
 
     private Localization localizationPlayerDefault;

@@ -14,8 +14,8 @@ import org.jspecify.annotations.Nullable;
 import java.util.UUID;
 
 public class BukkitPlayerAdapter implements PlatformPlayerAdapter {
-    private final LazyInstance<TaskScheduler> taskScheduler = LazyInstance.build(ZFuctone::taskScheduler);
-    private final LazyInstance<PlatformType> platformType = LazyInstance.build(ZFuctone::getPlatformType);
+    private final LazyInstance<TaskScheduler> taskScheduler = LazyInstance.builder(TaskScheduler.class).get(ZFuctone::taskScheduler).build();
+    private final LazyInstance<PlatformType> platformType = LazyInstance.builder(PlatformType.class).get(ZFuctone::getPlatformType).build();
 
     @Override
     public @Nullable <T> T getPlatformPlayer(@NonNull UUID uuid, @NonNull Class<T> target) {

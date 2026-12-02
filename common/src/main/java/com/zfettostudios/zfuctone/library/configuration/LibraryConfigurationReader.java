@@ -20,7 +20,7 @@ public final class LibraryConfigurationReader {
         throw new UnsupportedOperationException("Utility class");
     }
 
-    static LibraryConfiguration read(InputStream input) {
+    public static LibraryConfiguration read(InputStream input) {
         JsonObject root;
         try {
             root = JsonParser.object().from(input);

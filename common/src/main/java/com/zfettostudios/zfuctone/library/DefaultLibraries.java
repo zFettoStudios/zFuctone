@@ -152,7 +152,7 @@ final class DefaultLibraries {
             rule("org{}snakeyaml{}engine", relocated("snakeyaml")),
             rule("com{}zfettostudios{}zjtime", relocated("zjtime")),
             rule("org{}incendo{}cloud", relocated("cloud")),
-            rule("io{}leangen{}geantyref", relocated("geantyref")),
+            rule("io{}leangen{}geantyref", relocated("cloud")),
             rule("com{}google{}gson", relocated("gson")),
             rule("com{}github{}retrooper{}packetevents", relocated("packetevents")),
             rule("io{}github{}retrooper{}packetevents", relocated("packetevents.impl")),

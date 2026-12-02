@@ -1,10 +1,7 @@
 package com.zfettostudios.zfuctone.platform.registry.cloud.mapper;
 
-import com.zfettostudios.zfuctone.ZFuctone;
 import com.zfettostudios.zfuctone.platform.entity.PlatformPlayer;
 import com.zfettostudios.zfuctone.provider.ZFuctoneProvider;
-import com.zfettostudios.zfuctone.service.PlatformPlayerService;
-import com.zfettostudios.zfuctone.util.lazy.LazyInstance;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import net.minecraft.server.MinecraftServer;
 import org.bukkit.craftbukkit.entity.CraftPlayer;
@@ -13,13 +10,11 @@ import org.incendo.cloud.SenderMapper;
 import org.jspecify.annotations.NonNull;
 
 public class PaperSenderMapper implements SenderMapper<CommandSourceStack, PlatformPlayer> {
-    private final LazyInstance<PlatformPlayerService> playerService = LazyInstance.build(ZFuctone::playerService);
-
     @Override
     public @NonNull PlatformPlayer map(@NonNull CommandSourceStack base) {
         if (!(base.getSender() instanceof Player player)) return ZFuctoneProvider.get().logger();
 
-        PlatformPlayer platformPlayer = playerService.get().getPlatformPlayer(player.getUniqueId());
+        PlatformPlayer platformPlayer = ZFuctoneProvider.get().playerService().getPlatformPlayer(player.getUniqueId());
         if (platformPlayer == null) return ZFuctoneProvider.get().logger();
 
         return platformPlayer;
