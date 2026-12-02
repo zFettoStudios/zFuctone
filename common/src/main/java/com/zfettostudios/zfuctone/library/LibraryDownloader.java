@@ -6,6 +6,7 @@ import com.zfettostudios.zfuctone.exception.LibraryLoadException;
 import com.zfettostudios.zfuctone.library.maven.MavenMetadata;
 import com.zfettostudios.zfuctone.logging.ZLogger;
 import com.zfettostudios.zfuctone.model.constant.BuildConstant;
+import com.zfettostudios.zfuctone.model.constant.ValueConstant;
 import com.zfettostudios.zfuctone.util.lazy.LazyInstance;
 import org.jspecify.annotations.Nullable;
 
@@ -32,7 +33,6 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.Semaphore;
 
 final class LibraryDownloader {
-    private static final String USER_AGENT = BuildConstant.PROJECT_NAME + '/' + BuildConstant.PROJECT_VERSION;
     private static final Duration CONNECT_TIMEOUT = Duration.ofSeconds(10);
     private static final Duration REQUEST_TIMEOUT = Duration.ofMinutes(1);
     private static final int MAX_CONCURRENT_REQUESTS = 6;
@@ -205,7 +205,7 @@ final class LibraryDownloader {
     private <T> Optional<HttpResponse<T>> execute(String url, HttpResponse.BodyHandler<T> handler) throws IOException {
         HttpRequest request = HttpRequest.newBuilder(URI.create(url))
             .timeout(REQUEST_TIMEOUT)
-            .header("User-Agent", USER_AGENT)
+            .header("User-Agent", ValueConstant.HTTP_USER_AGENT)
             .GET()
             .build();
 

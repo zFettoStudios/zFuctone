@@ -15,11 +15,6 @@ import java.util.List;
  * (see {@link #relocations(PlatformType)}), otherwise the plugin and the libraries would not see each other.
  */
 final class DefaultLibraries {
-    private static final String LIBRARIES = BuildConstant.PROJECT_PATH_LIBRARIES;
-    private static final String MAVEN = BuildConstant.MAVEN_REPOSITORY;
-    private static final String CODEMC = BuildConstant.CODEMC_REPOSITORY;
-    private static final String JITPACK = BuildConstant.JITPACK_REPOSITORY;
-
     private DefaultLibraries() {
         throw new UnsupportedOperationException("Utility class");
     }
@@ -37,24 +32,24 @@ final class DefaultLibraries {
         List<Library> optional = new ArrayList<>();
 
         // zJTime
-        required.add(library(relocations, "com{}github{}zfettostudios", "zjtime", BuildConstant.ZJTIME_VERSION, JITPACK, null));
+        required.add(library(relocations, "com{}github{}zfettostudios", "zjtime", BuildConstant.ZJTIME_VERSION, BuildConstant.JITPACK_REPOSITORY, null));
 
         // Jackson 3 (core, databind, yaml) with its annotations (Jackson 2 group) and the YAML engine
-        required.add(library(relocations, "tools{}jackson{}core", "jackson-core", BuildConstant.JACKSON_VERSION, MAVEN, null));
-        required.add(library(relocations, "tools{}jackson{}core", "jackson-databind", BuildConstant.JACKSON_VERSION, MAVEN, null));
-        required.add(library(relocations, "com{}fasterxml{}jackson{}core", "jackson-annotations", BuildConstant.JACKSON_ANNOTATIONS_VERSION, MAVEN, null));
-        required.add(library(relocations, "tools{}jackson{}dataformat", "jackson-dataformat-yaml", BuildConstant.JACKSON_VERSION, MAVEN, null));
-        required.add(library(relocations, "org{}snakeyaml", "snakeyaml-engine", BuildConstant.SNAKEYAML_VERSION, MAVEN, null));
+        required.add(library(relocations, "tools{}jackson{}core", "jackson-core", BuildConstant.JACKSON_VERSION, BuildConstant.MAVEN_REPOSITORY, null));
+        required.add(library(relocations, "tools{}jackson{}core", "jackson-databind", BuildConstant.JACKSON_VERSION, BuildConstant.MAVEN_REPOSITORY, null));
+        required.add(library(relocations, "com{}fasterxml{}jackson{}core", "jackson-annotations", BuildConstant.JACKSON_ANNOTATIONS_VERSION, BuildConstant.MAVEN_REPOSITORY, null));
+        required.add(library(relocations, "tools{}jackson{}dataformat", "jackson-dataformat-yaml", BuildConstant.JACKSON_VERSION, BuildConstant.MAVEN_REPOSITORY, null));
+        required.add(library(relocations, "org{}snakeyaml", "snakeyaml-engine", BuildConstant.SNAKEYAML_VERSION, BuildConstant.MAVEN_REPOSITORY, null));
 
         // used by the plugin (MessageFormatter) and by PacketEvents
-        required.add(library(relocations, "org{}slf4j", "slf4j-api", BuildConstant.SLF4J_VERSION, MAVEN, null));
-        required.add(library(relocations, "com{}google{}code{}gson", "gson", BuildConstant.GSON_VERSION, MAVEN, null));
+        required.add(library(relocations, "org{}slf4j", "slf4j-api", BuildConstant.SLF4J_VERSION, BuildConstant.MAVEN_REPOSITORY, null));
+        required.add(library(relocations, "com{}google{}code{}gson", "gson", BuildConstant.GSON_VERSION, BuildConstant.MAVEN_REPOSITORY, null));
 
         addCloud(required, relocations, platform, cloudPlatformArtifact);
 
         // PacketEvents
         for (String artifact : List.of("packeteventsmodern-api", "packeteventsmodern-netty-common", packetEventsPlatformArtifact)) {
-            required.add(library(relocations, "net{}flectone", artifact, BuildConstant.PACKETEVENTSMODERN_VERSION, MAVEN, CODEMC));
+            required.add(library(relocations, "net{}flectone", artifact, BuildConstant.PACKETEVENTSMODERN_VERSION, BuildConstant.MAVEN_REPOSITORY, BuildConstant.CODEMC_REPOSITORY));
         }
 
         // PacketEvents needs Adventure NBT, which no platform contains
@@ -66,9 +61,9 @@ final class DefaultLibraries {
     }
 
     private static void addCloud(List<Library> required, List<String[]> relocations, PlatformType platform, String platformArtifact) {
-        required.add(library(relocations, "org{}incendo", "cloud-core", BuildConstant.CLOUD_CORE_VERSION, MAVEN, null));
-        required.add(library(relocations, "org{}incendo", "cloud-services", BuildConstant.CLOUD_CORE_VERSION, MAVEN, null));
-        required.add(library(relocations, "io{}leangen{}geantyref", "geantyref", BuildConstant.GEANTYREF_VERSION, MAVEN, null));
+        required.add(library(relocations, "org{}incendo", "cloud-core", BuildConstant.CLOUD_CORE_VERSION, BuildConstant.MAVEN_REPOSITORY, null));
+        required.add(library(relocations, "org{}incendo", "cloud-services", BuildConstant.CLOUD_CORE_VERSION, BuildConstant.MAVEN_REPOSITORY, null));
+        required.add(library(relocations, "io{}leangen{}geantyref", "geantyref", BuildConstant.GEANTYREF_VERSION, BuildConstant.MAVEN_REPOSITORY, null));
 
         // Brigadier support of the cloud platform modules (BungeeCord has no Brigadier)
         if (platform != PlatformType.BUNGEECORD) {
@@ -84,7 +79,7 @@ final class DefaultLibraries {
     }
 
     private static Library cloudMinecraft(List<String[]> relocations, String artifact) {
-        return library(relocations, "org{}incendo", artifact, BuildConstant.CLOUD_MINECRAFT_VERSION, MAVEN, null);
+        return library(relocations, "org{}incendo", artifact, BuildConstant.CLOUD_MINECRAFT_VERSION, BuildConstant.MAVEN_REPOSITORY, null);
     }
 
     /**
@@ -115,14 +110,14 @@ final class DefaultLibraries {
             optional.add(adventure(relocations, artifact));
         }
 
-        optional.add(library(relocations, "net{}kyori", "ansi", BuildConstant.ANSI_VERSION, MAVEN, null));
-        optional.add(library(relocations, "net{}kyori", "examination-api", BuildConstant.EXAMINATION_VERSION, MAVEN, null));
-        optional.add(library(relocations, "net{}kyori", "examination-string", BuildConstant.EXAMINATION_VERSION, MAVEN, null));
-        optional.add(library(relocations, "net{}kyori", "option", BuildConstant.OPTION_VERSION, MAVEN, null));
+        optional.add(library(relocations, "net{}kyori", "ansi", BuildConstant.ANSI_VERSION, BuildConstant.MAVEN_REPOSITORY, null));
+        optional.add(library(relocations, "net{}kyori", "examination-api", BuildConstant.EXAMINATION_VERSION, BuildConstant.MAVEN_REPOSITORY, null));
+        optional.add(library(relocations, "net{}kyori", "examination-string", BuildConstant.EXAMINATION_VERSION, BuildConstant.MAVEN_REPOSITORY, null));
+        optional.add(library(relocations, "net{}kyori", "option", BuildConstant.OPTION_VERSION, BuildConstant.MAVEN_REPOSITORY, null));
     }
 
     private static Library adventure(List<String[]> relocations, String artifact) {
-        return library(relocations, "net{}kyori", artifact, BuildConstant.ADVENTURE_VERSION, MAVEN, null);
+        return library(relocations, "net{}kyori", artifact, BuildConstant.ADVENTURE_VERSION, BuildConstant.MAVEN_REPOSITORY, null);
     }
 
     private static Library library(List<String[]> relocations, String groupId, String artifactId, String version,
@@ -162,7 +157,7 @@ final class DefaultLibraries {
         // build.gradle does not relocate Adventure in the Bukkit and Velocity modules
         if (platform != PlatformType.BUKKIT && platform != PlatformType.PAPER
             && platform != PlatformType.FOLIA && platform != PlatformType.VELOCITY) {
-            rules.add(rule("net{}kyori", LIBRARIES));
+            rules.add(rule("net{}kyori", BuildConstant.PROJECT_PATH_LIBRARIES));
         }
 
         return rules;
@@ -173,6 +168,6 @@ final class DefaultLibraries {
     }
 
     private static String relocated(String name) {
-        return LIBRARIES + '.' + name;
+        return BuildConstant.PROJECT_PATH_LIBRARIES + '.' + name;
     }
 }

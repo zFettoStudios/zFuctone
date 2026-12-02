@@ -1,6 +1,7 @@
 package com.zfettostudios.zfuctone.library;
 
 import com.alessiodp.libby.Library;
+import com.alessiodp.libby.Util;
 import com.alessiodp.libby.classloader.IsolatedClassLoader;
 import com.zfettostudios.zfuctone.exception.LibraryLoadException;
 import com.zfettostudios.zfuctone.exception.ReflectionException;
@@ -18,7 +19,7 @@ import java.util.Collection;
 import java.util.stream.Stream;
 
 public final class InstrumentationProvider {
-    private static final String AGENT_CLASS = "net.bytebuddy.agent.ByteBuddyAgent";
+    private static final String AGENT_CLASS = Util.replaceWithDots("net{}bytebuddy{}agent{}ByteBuddyAgent");
     private static final Library AGENT = Library.builder()
         .groupId("net{}bytebuddy")
         .artifactId("byte-buddy-agent")
