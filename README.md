@@ -8,15 +8,13 @@
 
 ## Supported Platforms
 
-| Platform | Module | Status |
-| :--- | :--- | :--- |
-| **Bukkit / Spigot** | `:minecraft-bukkit` | Supported |
-| **Paper** | `:minecraft-paper` | Supported |
-| **Folia** | `:minecraft-folia` | Supported |
-| **Velocity** | `:minecraft-velocity` | Supported |
-| **BungeeCord** | `:minecraft-bungeecord` | Supported |
-| **zFuctone Core** | `:minecraft-core` | In Development |
-| **Sponge / Fabric / NeoForge / Forge** | — | Planned |
+| Platform | Version |
+| :--- | :--- |
+| **Bukkit / Spigot / Paper / Purpur / Folia** | `1.8` - `latest` |
+| **Velocity** | `latest` |
+| **BungeeCord / Waterfall** | `latest` |
+| **zFuctone Core** | - |
+| **Sponge / Fabric / NeoForge / Forge** | - |
 
 ---
 
