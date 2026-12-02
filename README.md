@@ -28,7 +28,7 @@
 
 * **Unified Cross-Platform API:** Write commands, event listeners, permissions, placeholders, and scheduled tasks once using platform-independent abstractions (`PlatformPlayer`, `CommandRegistry`, `TaskScheduler`).
 * **Modular Lifecycle (`SimpleModule` & `ExtendedModule`):** Structured module registration, enabling, disabling, and hot-reloading via `ModuleController`.
-* **Reactive Core References (`LazyInstance`):** Lightweight versioned lazy wrappers that automatically refresh references if the core instance is reloaded or replaced via `ZFuctoneProvider`.
+* **Cached & Reactive Core References (`LazyInstance`):** Lightweight versioned lazy wrappers with built-in instance caching that automatically refresh references if the core instance is reloaded or replaced via `ZFuctoneProvider`.
 * **Asynchronous YAML Configuration (`FileFacade`):** Declarative configuration mapping powered by Jackson 3 and `@FilePath`.
 * **Modern Command Framework:** Built-in integration with [Incendo Cloud](https://github.com) and Brigadier suggestions.
 * **Rich Formatting & Packet Support:** Powered by [Kyori Adventure](https://github.com) (MiniMessage) and [PacketEventsModern](https://github.com).
@@ -110,10 +110,10 @@ import org.jspecify.annotations.NonNull;
 
 public class ExampleModule extends ExtendedModule<ExampleModule> {
 
-    private final LazyInstance<ZLogger> logger = LazyInstance.build(ZFuctone::logger);
-    private final LazyInstance<FileFacade> fileFacade = LazyInstance.build(ZFuctone::fileFacade);
-    private final LazyInstance<TaskScheduler> scheduler = LazyInstance.build(ZFuctone::taskScheduler);
-    private final LazyInstance<MessageDispatcher> dispatcher = LazyInstance.build(ZFuctone::messageDispatcher);
+    private final LazyInstance<ZLogger> logger = LazyInstance.builder(ZLogger.class).get(ZFuctone::logger).build();
+    private final LazyInstance<FileFacade> fileFacade = LazyInstance.builder(FileFacade.class).get(ZFuctone::fileFacade).build();
+    private final LazyInstance<TaskScheduler> scheduler = LazyInstance.builder(TaskScheduler.class).get(ZFuctone::taskScheduler).build();
+    private final LazyInstance<MessageDispatcher> dispatcher = LazyInstance.builder(MessageDispatcher.class).get(ZFuctone::messageDispatcher).build();
 
     private AddonConfig config = new AddonConfig();
 
@@ -174,7 +174,9 @@ public class ExampleModule extends ExtendedModule<ExampleModule> {
 
 ### 3. Registering Your Module
 ```java
-LazyInstance<ModuleController> controller = LazyInstance.build(ZFuctone::moduleController);
+LazyInstance<ModuleController> controller = LazyInstance.builder(ModuleController.class)
+        .get(ZFuctone::moduleController)
+        .build();
 
 if (ZFuctoneProvider.isReady()) {
     ExampleModule module = new ExampleModule();
