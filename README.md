@@ -46,23 +46,6 @@ zFuctone/
 
 ---
 
-## Building from Source
-
-### Requirements
-* **Java 21** or higher
-* **Git**
-
-### Compile
-```bash
-git clone https://github.com
-cd zFuctone
-./gradlew build
-```
-
-Compiled JAR files for each platform will be generated in `build/compiled/`.
-
----
-
 ## Quick Start for Addon Developers
 
 ### 1. Declarative Configuration (`@FilePath`)
