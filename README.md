@@ -43,5 +43,3 @@
 - 🧙 **[PacketEvents](https://github.com/retrooper/packetevents)** – packet-level event handling
 - 🎨 **[Adventure](https://github.com/KyoriPowered/adventure)** – text component formatting
 - ⌨️ **[Cloud](https://github.com/Incendo/cloud)** – commands with tab completion
-
----
