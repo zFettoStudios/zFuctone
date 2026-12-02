@@ -29,11 +29,11 @@
 
 ## Integrations
 
-* **[LuckPerms](https://github.com/LuckPerms/LuckPerms)** - permissions manager
-* **[PlaceholderAPI](https://github.com/PlaceholderAPI/PlaceholderAPI) / [MiniPlaceholders](https://github.com/MiniPlaceholders/MiniPlaceholders)** - processes placeholders from other plugins and adds its own
-* **[Floodgate](https://github.com/GeyserMC/floodgate) / [Geyser](https://github.com/GeyserMC/Geyser)** - support for Bedrock players
-* **[FlectonePulse](https://github.com/Flectone/FlectonePulse)** - message manager
-* **[ViaVersion](https://github.com/ViaVersion/ViaVersion) / [ViaRewind](https://github.com/ViaVersion/ViaRewind) / [ViaBackwards](https://github.com/ViaVersion/ViaBackwards)** - multi-version support
+- 🛡️ **[LuckPerms](https://github.com/LuckPerms/LuckPerms)** - permissions manager
+- 🧩 **[PlaceholderAPI](https://github.com/PlaceholderAPI/PlaceholderAPI) / [MiniPlaceholders](https://github.com/MiniPlaceholders/MiniPlaceholders)** - processes placeholders from other plugins and adds its own
+- 🗣️ **[Floodgate](https://github.com/GeyserMC/floodgate) / [Geyser](https://github.com/GeyserMC/Geyser)** - support for Bedrock players
+- 💬 **[FlectonePulse](https://github.com/Flectone/FlectonePulse)** - message manager
+- 🔀 **[ViaVersion](https://github.com/ViaVersion/ViaVersion) / [ViaRewind](https://github.com/ViaVersion/ViaRewind) / [ViaBackwards](https://github.com/ViaVersion/ViaBackwards)** - multi-version support
 
 ---
 
