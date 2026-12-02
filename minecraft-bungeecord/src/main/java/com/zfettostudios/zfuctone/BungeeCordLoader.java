@@ -16,6 +16,11 @@ import java.security.CodeSource;
 import java.util.logging.Level;
 
 public class BungeeCordLoader extends Plugin {
+
+    static {
+        PlatformType.BUNGEECORD.setPlatformLoaderClass(BungeeCordLoader.class);
+    }
+
     private ZFuctone zfuctone;
     private LibraryManager libraryManager;
     private boolean loaded;

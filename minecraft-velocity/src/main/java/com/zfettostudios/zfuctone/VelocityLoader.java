@@ -31,6 +31,11 @@ import java.nio.file.Path;
 )
 @Getter
 public class VelocityLoader {
+
+    static {
+        PlatformType.VELOCITY.setPlatformLoaderClass(VelocityLoader.class);
+    }
+
     private final ProxyServer server;
     private final PluginContainer container;
     private final Path dataDirectory;

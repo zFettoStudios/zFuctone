@@ -17,6 +17,13 @@ import java.security.CodeSource;
 import java.util.logging.Level;
 
 public class BukkitLoader extends JavaPlugin {
+
+    static {
+        PlatformType.BUKKIT.setPlatformLoaderClass(BukkitLoader.class);
+        PlatformType.FOLIA.setPlatformLoaderClass(BukkitLoader.class);
+        PlatformType.PAPER.setPlatformLoaderClass(BukkitLoader.class);
+    }
+
     private ZFuctone zfuctone;
     private final ReflectionResolver reflectionResolver = new ReflectionResolverImpl();
     private final PlatformType platformType = detectPlatformType();

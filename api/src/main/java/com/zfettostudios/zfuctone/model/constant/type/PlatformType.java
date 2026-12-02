@@ -4,6 +4,8 @@ import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.Accessors;
 
+import com.zfettostudios.zfuctone.ZFuctone;
+
 @Getter
 @Accessors(fluent = true)
 @RequiredArgsConstructor
@@ -22,4 +24,10 @@ public enum PlatformType {
     private final boolean isProxy;
     private final boolean isModLoader;
     private final boolean isBackand;
+    private Class<?> platformLoaderClass = ZFuctone.class;
+
+    public PlatformType setPlatformLoaderClass(Class<?> platformLoaderClass) {
+        this.platformLoaderClass = platformLoaderClass;
+        return this;
+    }
 }
