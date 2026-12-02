@@ -30,8 +30,8 @@
 * **Modular Lifecycle (`SimpleModule` & `ExtendedModule`):** Structured module registration, enabling, disabling, and hot-reloading via `ModuleController`.
 * **Cached & Reactive Core References (`LazyInstance`):** Lightweight versioned lazy wrappers with built-in instance caching that automatically refresh references if the core instance is reloaded or replaced via `ZFuctoneProvider`.
 * **Asynchronous YAML Configuration (`FileFacade`):** Declarative configuration mapping powered by Jackson 3 and `@FilePath`.
-* **Modern Command Framework:** Built-in integration with [Incendo Cloud](https://github.com) and Brigadier suggestions.
-* **Rich Formatting & Packet Support:** Powered by [Kyori Adventure](https://github.com) (MiniMessage) and [PacketEventsModern](https://github.com).
+* **Modern Command Framework:** Built-in integration with [Incendo Cloud](https://github.com/Incendo/cloud) and Brigadier suggestions.
+* **Rich Formatting & Packet Support:** Powered by [Kyori Adventure](https://github.com/PaperMC/adventure) (MiniMessage) and [PacketEventsModern](https://github.com/Flectone/PacketEventsModern).
 * **Built-in Integrations:** Out-of-the-box support for **PlaceholderAPI**, **MiniPlaceholders**, **LuckPerms**, **ViaVersion**, **Geyser**, **Floodgate**, and **FlectonePulse**.
 
 ---
@@ -186,7 +186,3 @@ if (ZFuctoneProvider.isReady()) {
 ```
 
 ---
-
-## License
-
-This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
