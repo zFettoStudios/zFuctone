@@ -14,8 +14,8 @@ import org.jspecify.annotations.NonNull;
 @Accessors(fluent = true)
 @RequiredArgsConstructor
 public class ModuleEnableEvent implements ModuleEvent<ModuleEnableEvent> {
-    private @NonNull final Module<?> module;
-    private @NonNull final Class<? extends Module<?>> moduleClass;
-    private @NonNull final EventType type;
+    private final @NonNull Module<?> module;
+    private final @NonNull Class<? extends Module<?>> moduleClass;
+    private final @NonNull EventType type;
     private boolean cancelled = false;
 }
