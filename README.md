@@ -24,25 +24,25 @@
 * **Modular Lifecycle (`SimpleModule` & `ExtendedModule`):** Structured module registration, enabling, disabling, and hot-reloading via `ModuleController`.
 * **Cached & Reactive Core References (`LazyInstance`):** Lightweight versioned lazy wrappers with built-in instance caching that automatically refresh references if the core instance is reloaded or replaced via `ZFuctoneProvider`.
 * **Asynchronous YAML Configuration (`FileFacade`):** Declarative configuration mapping powered by Jackson 3 and `@FilePath`.
-* **Modern Command Framework:** Built-in integration with [Incendo Cloud](https://github.com/Incendo/cloud) and Brigadier suggestions.
-* **Rich Formatting & Packet Support:** Powered by [Kyori Adventure](https://github.com/PaperMC/adventure) (MiniMessage) and [PacketEventsModern](https://github.com/Flectone/PacketEventsModern).
-* **Built-in Integrations:** Out-of-the-box support for **PlaceholderAPI**, **MiniPlaceholders**, **LuckPerms**, **ViaVersion**, **Geyser**, **Floodgate**, and **FlectonePulse**.
 
 ---
 
-## Project Structure
+## Integrations
 
-```text
-zFuctone/
-├── api/                  # Public API interfaces, annotations, events, and utilities
-├── common/               # Shared core implementation, registries, and services
-├── minecraft-bukkit/     # Bukkit / Spigot platform adapter
-├── minecraft-paper/      # Paper platform adapter
-├── minecraft-folia/      # Folia regionized scheduler & platform adapter
-├── minecraft-velocity/   # Velocity proxy adapter
-├── minecraft-bungeecord/ # BungeeCord proxy adapter
-└── minecraft-core/       # Standalone core module (in development)
-```
+* **LuckPerms**
+* **PlaceholderAPI / MiniPlaceholders**
+* **Floodgate / Geyser**
+* **FlectonePulse**
+* **ViaVersion**
+
+---
+
+## zFuctone is built on these projects:
+
+- 📦 **[Jackson](https://github.com/FasterXML/jackson)** – data serialization
+- 🧙 **[PacketEvents](https://github.com/retrooper/packetevents)** – packet-level event handling
+- 🎨 **[Adventure](https://github.com/KyoriPowered/adventure)** – text component formatting
+- ⌨️ **[Cloud](https://github.com/Incendo/cloud)** – commands with tab completion
 
 ---
 
