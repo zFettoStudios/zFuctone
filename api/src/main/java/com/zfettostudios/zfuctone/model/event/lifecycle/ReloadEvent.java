@@ -1,16 +1,21 @@
 package com.zfettostudios.zfuctone.model.event.lifecycle;
 
+import lombok.Getter;
+import lombok.NonNull;
+import lombok.RequiredArgsConstructor;
+import lombok.Setter;
+import lombok.experimental.Accessors;
+
 import com.zfettostudios.zfuctone.ZFuctone;
 import com.zfettostudios.zfuctone.model.constant.type.EventType;
 import com.zfettostudios.zfuctone.model.event.Event;
-import com.zfettostudios.zfuctone.provider.FactoryProvider;
-import org.jspecify.annotations.NonNull;
 
-public interface ReloadEvent extends Event<ReloadEvent> {
-    static @NonNull ReloadEvent build(@NonNull ZFuctone zfuctone, @NonNull EventType type) {
-        return FactoryProvider.modelFactory().buildReloadEvent(zfuctone, type);
-    }
-
-    @NonNull ZFuctone zfuctone();
-    @NonNull EventType type();
+@Getter
+@Setter
+@Accessors(fluent = true)
+@RequiredArgsConstructor
+public class ReloadEvent implements Event<ReloadEvent> {
+    private final @NonNull ZFuctone zfuctone;
+    private final @NonNull EventType type;
+    private boolean cancelled = false;
 }

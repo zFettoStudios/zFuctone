@@ -46,6 +46,11 @@ public class VelocityPlayerAdapter implements PlatformPlayerAdapter {
     }
 
     @Override
+    public @NonNull PlatformPlayerAdapter executeProxyCommand(@NonNull Object platformPlayer, @NonNull String command) {
+        return this;
+    }
+
+    @Override
     public @NonNull String getNickname(@NonNull Object platformPlayer) {
         Player player = getPlayerFrom(platformPlayer);
         if (player == null) return "";

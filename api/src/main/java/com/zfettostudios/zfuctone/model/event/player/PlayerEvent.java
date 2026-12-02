@@ -6,6 +6,4 @@ import org.jspecify.annotations.NonNull;
 
 public interface PlayerEvent<T> extends Event<T> {
     @NonNull PlatformPlayer player();
-
-    @NonNull T player(@NonNull PlatformPlayer player);
 }

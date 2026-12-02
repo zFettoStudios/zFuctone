@@ -20,7 +20,7 @@ public class PlatformListener {
         PlatformPlayer player = PlatformPlayer.build(rawPlayer);
         if (player == null) return;
 
-        listenerRegistry.get().run(PlayerJoinEvent.class, PlayerJoinEvent.build(player, removeJoinMessage));
+        listenerRegistry.get().run(PlayerJoinEvent.class, new PlayerJoinEvent(player, removeJoinMessage));
     }
 
     protected void executePlayerQuit(Object rawPlayer, Runnable removeQuitMessage) {
@@ -30,6 +30,6 @@ public class PlatformListener {
         PlatformPlayer player = playerService.get().getPlatformPlayer(uuid);
         if (player == null) return;
 
-        listenerRegistry.get().run(PlayerQuitEvent.class, PlayerQuitEvent.build(player, removeQuitMessage));
+        listenerRegistry.get().run(PlayerQuitEvent.class, new PlayerQuitEvent(player, removeQuitMessage));
     }
 }

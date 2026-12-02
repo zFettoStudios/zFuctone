@@ -144,14 +144,14 @@ public abstract class ZFuctoneImpl implements ZFuctone {
 
         logger.logEnabled();
 
-        listenerRegistry.run(EnableEvent.class, EnableEvent.build(this));
+        listenerRegistry.run(EnableEvent.class, new EnableEvent(this));
 
         return this;
     }
 
     @Override
     public @NonNull ZFuctone disable() {
-        listenerRegistry.run(DisableEvent.class, DisableEvent.build(this));
+        listenerRegistry.run(DisableEvent.class, new DisableEvent(this));
 
         logger.logDisabling();
 
@@ -174,7 +174,7 @@ public abstract class ZFuctoneImpl implements ZFuctone {
 
     @Override
     public @NonNull ZFuctone reload() {
-        listenerRegistry.run(ReloadEvent.class, ReloadEvent.build(this, EventType.START));
+        listenerRegistry.run(ReloadEvent.class, new ReloadEvent(this, EventType.START));
 
         fileFacade.reload();
 
@@ -188,7 +188,7 @@ public abstract class ZFuctoneImpl implements ZFuctone {
 
         logger.logReloaded();
 
-        listenerRegistry.run(ReloadEvent.class, ReloadEvent.build(this, EventType.END));
+        listenerRegistry.run(ReloadEvent.class, new ReloadEvent(this, EventType.END));
 
         return this;
     }

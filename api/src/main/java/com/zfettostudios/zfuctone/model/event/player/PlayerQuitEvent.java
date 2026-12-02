@@ -1,13 +1,24 @@
 package com.zfettostudios.zfuctone.model.event.player;
 
+import lombok.Getter;
+import lombok.RequiredArgsConstructor;
+import lombok.Setter;
+import lombok.experimental.Accessors;
+
 import com.zfettostudios.zfuctone.platform.entity.PlatformPlayer;
-import com.zfettostudios.zfuctone.provider.FactoryProvider;
 import org.jspecify.annotations.NonNull;
 
-public interface PlayerQuitEvent extends PlayerEvent<PlayerQuitEvent> {
-    static @NonNull PlayerQuitEvent build(@NonNull PlatformPlayer player, @NonNull Runnable removeJoinMessage) {
-        return FactoryProvider.modelFactory().buildPlayerQuitEvent(player, removeJoinMessage);
-    }
+@Getter
+@Setter
+@Accessors(fluent = true)
+@RequiredArgsConstructor
+public class PlayerQuitEvent implements PlayerEvent<PlayerQuitEvent> {
+    private final @NonNull PlatformPlayer player;
+    private final @NonNull Runnable removeQuitMessage;
+    private boolean cancelled = false;
 
-    @NonNull PlayerQuitEvent removeQuitMessage();
+    public @NonNull PlayerQuitEvent removeQuitMessage() {
+        removeQuitMessage.run();
+        return this;
+    }
 }

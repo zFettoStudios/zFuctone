@@ -16,6 +16,7 @@ public interface PlatformPlayerAdapter {
     @Nullable UUID getUUIDFromNickname(@NonNull String nickname);
 
     @NonNull PlatformPlayerAdapter executeCommand(@NonNull Object platformPlayer, @NonNull String command);
+    @NonNull PlatformPlayerAdapter executeProxyCommand(@NonNull Object platformPlayer, @NonNull String command);
 
     @NonNull String getNickname(@NonNull Object platformPlayer);
 

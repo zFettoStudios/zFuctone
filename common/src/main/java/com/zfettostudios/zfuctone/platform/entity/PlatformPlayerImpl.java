@@ -184,6 +184,12 @@ public class PlatformPlayerImpl implements PlatformPlayer {
     }
 
     @Override
+    public @NonNull PlatformPlayer executeProxyCommand(@NonNull String command) {
+        playerAdapter.get().executeProxyCommand(rawPlayer, command);
+        return this;
+    }
+
+    @Override
     public @NonNull PlatformPlayer kick(@NonNull Component reason) {
         user.sendPacket(new WrapperPlayServerDisconnect(reason));
         user.closeConnection();

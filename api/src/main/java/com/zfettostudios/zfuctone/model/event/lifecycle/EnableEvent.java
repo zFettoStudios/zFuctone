@@ -1,14 +1,19 @@
 package com.zfettostudios.zfuctone.model.event.lifecycle;
 
+import lombok.Getter;
+import lombok.RequiredArgsConstructor;
+import lombok.Setter;
+import lombok.experimental.Accessors;
+
 import com.zfettostudios.zfuctone.ZFuctone;
 import com.zfettostudios.zfuctone.model.event.Event;
-import com.zfettostudios.zfuctone.provider.FactoryProvider;
 import org.jspecify.annotations.NonNull;
 
-public interface EnableEvent extends Event<EnableEvent> {
-    static @NonNull EnableEvent build(@NonNull ZFuctone zfuctone) {
-        return FactoryProvider.modelFactory().buildEnableEvent(zfuctone);
-    }
-
-    @NonNull ZFuctone zfuctone();
+@Getter
+@Setter
+@Accessors(fluent = true)
+@RequiredArgsConstructor
+public class EnableEvent implements Event<EnableEvent> {
+    private final @NonNull ZFuctone zfuctone;
+    private boolean cancelled = false;
 }

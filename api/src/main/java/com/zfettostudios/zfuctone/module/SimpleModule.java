@@ -28,33 +28,33 @@ public abstract class SimpleModule<T> implements Module<T> {
 
     @Override
     public @NonNull T enable() {
-        listenerRegistry.get().run(ModuleEnableEvent.class, ModuleEnableEvent.build(this, moduleClass(), EventType.START));
+        listenerRegistry.get().run(ModuleEnableEvent.class, new ModuleEnableEvent(this, moduleClass(), EventType.START));
 
         onEnable();
 
-        listenerRegistry.get().run(ModuleEnableEvent.class, ModuleEnableEvent.build(this, moduleClass(), EventType.END));
+        listenerRegistry.get().run(ModuleEnableEvent.class, new ModuleEnableEvent(this, moduleClass(), EventType.END));
 
         return get();
     }
 
     @Override
     public @NonNull T disable() {
-        listenerRegistry.get().run(ModuleDisableEvent.class, ModuleDisableEvent.build(this, moduleClass(), EventType.START));
+        listenerRegistry.get().run(ModuleDisableEvent.class, new ModuleDisableEvent(this, moduleClass(), EventType.START));
 
         onDisable();
 
-        listenerRegistry.get().run(ModuleDisableEvent.class, ModuleDisableEvent.build(this, moduleClass(), EventType.END));
+        listenerRegistry.get().run(ModuleDisableEvent.class, new ModuleDisableEvent(this, moduleClass(), EventType.END));
 
         return get();
     }
 
     @Override
     public @NonNull T reload() {
-        listenerRegistry.get().run(ModuleReloadEvent.class, ModuleReloadEvent.build(this, moduleClass(), EventType.START));
+        listenerRegistry.get().run(ModuleReloadEvent.class, new ModuleReloadEvent(this, moduleClass(), EventType.START));
 
         onReload();
 
-        listenerRegistry.get().run(ModuleReloadEvent.class, ModuleReloadEvent.build(this, moduleClass(), EventType.END));
+        listenerRegistry.get().run(ModuleReloadEvent.class, new ModuleReloadEvent(this, moduleClass(), EventType.END));
 
         return get();
     }

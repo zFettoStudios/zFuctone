@@ -67,6 +67,7 @@ public interface PlatformPlayer extends Audience {
     @NonNull PlatformPlayer dispatchMessage(@NonNull Component message);
 
     @NonNull PlatformPlayer executeCommand(@NonNull String command);
+    @NonNull PlatformPlayer executeProxyCommand(@NonNull String command);
 
     @NonNull PlatformPlayer kick(@NonNull Component reason);
 

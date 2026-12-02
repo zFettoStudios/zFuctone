@@ -217,6 +217,11 @@ public class ZLoggerImpl implements ZLogger {
     }
 
     @Override
+    public @NonNull PlatformPlayer executeProxyCommand(@NonNull String command) {
+        return this;
+    }
+
+    @Override
     public @NonNull PlatformPlayer kick(@NonNull Component reason) {
         return this;
     }
