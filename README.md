@@ -2,10 +2,6 @@
 
 **A powerful cross-platform core for easily creating your own Minecraft extensions.**
 
-[![License: MIT](https://shields.io)](LICENSE)
-[![Java](https://shields.io)](https://adoptium.net)
-[![Version](https://shields.io)](https://github.com)
-
 `zFuctone` provides a unified, asynchronous, and platform-agnostic API that allows developers to write modular extensions once and run them across backend servers and proxies without platform-specific boilerplate.
 
 ---
