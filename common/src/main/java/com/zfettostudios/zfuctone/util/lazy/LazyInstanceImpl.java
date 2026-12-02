@@ -1,4 +1,4 @@
-package com.zfettostudios.zfuctone.util;
+package com.zfettostudios.zfuctone.util.lazy;
 
 import lombok.RequiredArgsConstructor;
 
@@ -6,22 +6,26 @@ import com.zfettostudios.zfuctone.ZFuctone;
 import com.zfettostudios.zfuctone.provider.ZFuctoneProvider;
 import org.jspecify.annotations.NonNull;
 
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Function;
 import java.util.function.Supplier;
 
 @RequiredArgsConstructor
 public class LazyInstanceImpl<T> implements LazyInstance<T> {
+    private final static Map<Class<?>, LazyInstance<?>> lazyInstances = new ConcurrentHashMap<>();
+
     private final Supplier<T> supplierGet;
     private final Function<ZFuctone, T> functionGet;
     private final boolean update;
+    private final Class<T> type;
     private volatile int updateId = ZFuctoneProvider.updateId();
     private volatile T instance;
 
     @Override
     public @NonNull T get() {
         int latestUpdateId = ZFuctoneProvider.updateId();
-        T current = instance;
-        if (current != null && (!update || updateId == latestUpdateId)) return current;
+        if (instance != null && (!update || updateId == latestUpdateId)) return instance;
 
         synchronized (this) {
             latestUpdateId = ZFuctoneProvider.updateId();
@@ -37,7 +41,9 @@ public class LazyInstanceImpl<T> implements LazyInstance<T> {
         }
     }
 
+    @RequiredArgsConstructor
     public static class BuilderImpl<T> implements Builder<T> {
+        private final Class<T> type;
         private Supplier<T> supplierGet;
         private Function<ZFuctone, T> functionGet;
         private boolean update = true;
@@ -69,9 +75,13 @@ public class LazyInstanceImpl<T> implements LazyInstance<T> {
 
         @Override
         public @NonNull LazyInstance<T> build() {
-            LazyInstanceImpl<T> lazyInstance = new LazyInstanceImpl<>(supplierGet, functionGet, update);
+            LazyInstance<?> existing = lazyInstances.get(type);
+            if (existing instanceof LazyInstanceImpl<?> impl && impl.type == type) return (LazyInstance<T>) impl;
 
-            lazyInstance.instance = instance;
+            LazyInstanceImpl<T> lazyInstance = new LazyInstanceImpl<>(supplierGet, functionGet, update, type);
+            if (instance != null) lazyInstance.instance = instance;
+
+            lazyInstances.put(type, lazyInstance);
 
             return lazyInstance;
         }

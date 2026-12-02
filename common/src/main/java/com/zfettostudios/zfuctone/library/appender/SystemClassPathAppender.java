@@ -1,16 +1,17 @@
-package com.zfettostudios.zfuctone.library;
+package com.zfettostudios.zfuctone.library.appender;
 
 import com.zfettostudios.zfuctone.exception.LibraryLoadException;
+import com.zfettostudios.zfuctone.library.InstrumentationProvider;
 
 import java.io.IOException;
 import java.lang.instrument.Instrumentation;
 import java.nio.file.Path;
 import java.util.jar.JarFile;
 
-final class SystemClassPathAppender implements ClassPathAppender {
+public final class SystemClassPathAppender implements ClassPathAppender {
     private final InstrumentationProvider instrumentation;
 
-    SystemClassPathAppender(InstrumentationProvider instrumentation) {
+    public SystemClassPathAppender(InstrumentationProvider instrumentation) {
         this.instrumentation = instrumentation;
     }
 

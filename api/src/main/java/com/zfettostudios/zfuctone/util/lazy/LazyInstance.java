@@ -1,4 +1,4 @@
-package com.zfettostudios.zfuctone.util;
+package com.zfettostudios.zfuctone.util.lazy;
 
 import com.zfettostudios.zfuctone.ZFuctone;
 import com.zfettostudios.zfuctone.provider.FactoryProvider;
@@ -12,14 +12,6 @@ public interface LazyInstance<T> {
 
     static @NonNull <I> Builder<I> builder(@NonNull Class<I> type) {
         return FactoryProvider.utilFactory().builderLazyInstance(type);
-    }
-
-    static @NonNull <I> LazyInstance<I> build(@NonNull Supplier<@NonNull I> supplierGet) {
-        return FactoryProvider.utilFactory().buildLazyInstance(supplierGet);
-    }
-
-    static @NonNull <I> LazyInstance<I> build(@NonNull Function<@NonNull ZFuctone, @NonNull I> functionGet) {
-        return FactoryProvider.utilFactory().buildLazyInstance(functionGet);
     }
 
     interface Builder<T> {

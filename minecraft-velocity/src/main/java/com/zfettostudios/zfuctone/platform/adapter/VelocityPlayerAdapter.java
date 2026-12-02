@@ -4,7 +4,7 @@ import com.velocitypowered.api.proxy.Player;
 import com.velocitypowered.api.proxy.ProxyServer;
 import com.zfettostudios.zfuctone.VelocityLoader;
 import com.zfettostudios.zfuctone.model.constant.minecraft.player.PlayerGameMode;
-import com.zfettostudios.zfuctone.util.LazyInstance;
+import com.zfettostudios.zfuctone.util.lazy.LazyInstance;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 

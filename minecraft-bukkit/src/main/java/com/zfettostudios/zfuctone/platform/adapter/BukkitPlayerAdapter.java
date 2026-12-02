@@ -4,7 +4,7 @@ import com.zfettostudios.zfuctone.ZFuctone;
 import com.zfettostudios.zfuctone.model.constant.minecraft.player.PlayerGameMode;
 import com.zfettostudios.zfuctone.model.constant.type.PlatformType;
 import com.zfettostudios.zfuctone.scheduler.TaskScheduler;
-import com.zfettostudios.zfuctone.util.LazyInstance;
+import com.zfettostudios.zfuctone.util.lazy.LazyInstance;
 import org.bukkit.Bukkit;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;

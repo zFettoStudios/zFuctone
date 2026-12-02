@@ -4,7 +4,7 @@ import com.zfettostudios.zfuctone.ZFuctone;
 import com.zfettostudios.zfuctone.platform.entity.PlatformPlayer;
 import com.zfettostudios.zfuctone.provider.ZFuctoneProvider;
 import com.zfettostudios.zfuctone.service.PlatformPlayerService;
-import com.zfettostudios.zfuctone.util.LazyInstance;
+import com.zfettostudios.zfuctone.util.lazy.LazyInstance;
 import net.md_5.bungee.api.CommandSender;
 import net.md_5.bungee.api.ProxyServer;
 import net.md_5.bungee.api.connection.ProxiedPlayer;

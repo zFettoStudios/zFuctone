@@ -17,7 +17,7 @@ import java.nio.file.StandardCopyOption;
 import java.util.Collection;
 import java.util.stream.Stream;
 
-final class InstrumentationProvider {
+public final class InstrumentationProvider {
     private static final String AGENT_CLASS = "net.bytebuddy.agent.ByteBuddyAgent";
     private static final Library AGENT = Library.builder()
         .groupId("net{}bytebuddy")
@@ -39,7 +39,7 @@ final class InstrumentationProvider {
         this.reflection = reflection;
     }
 
-    synchronized Instrumentation instrumentation() {
+    public synchronized Instrumentation instrumentation() {
         if (instrumentation == null) {
             instrumentation = attach(asciiSafe(agentJar()));
         }

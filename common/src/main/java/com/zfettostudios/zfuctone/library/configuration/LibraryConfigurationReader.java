@@ -1,4 +1,4 @@
-package com.zfettostudios.zfuctone.library;
+package com.zfettostudios.zfuctone.library.configuration;
 
 import com.alessiodp.libby.Library;
 import com.alessiodp.libby.relocation.Relocation;
@@ -13,7 +13,7 @@ import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-final class LibraryConfigurationReader {
+public final class LibraryConfigurationReader {
     private static final int SUPPORTED_VERSION = 0;
 
     private LibraryConfigurationReader() {

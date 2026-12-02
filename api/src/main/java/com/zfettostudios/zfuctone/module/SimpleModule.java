@@ -6,7 +6,7 @@ import com.zfettostudios.zfuctone.model.event.lifecycle.module.ModuleDisableEven
 import com.zfettostudios.zfuctone.model.event.lifecycle.module.ModuleEnableEvent;
 import com.zfettostudios.zfuctone.model.event.lifecycle.module.ModuleReloadEvent;
 import com.zfettostudios.zfuctone.platform.registry.ListenerRegistry;
-import com.zfettostudios.zfuctone.util.LazyInstance;
+import com.zfettostudios.zfuctone.util.lazy.LazyInstance;
 import org.jspecify.annotations.NonNull;
 
 public abstract class SimpleModule<T> implements Module<T> {

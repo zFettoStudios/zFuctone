@@ -7,7 +7,7 @@ import com.zfettostudios.zfuctone.module.Module;
 import com.zfettostudios.zfuctone.module.integration.flectonepulse.FlectonePulseModule;
 import com.zfettostudios.zfuctone.module.message.join.listener.JoinModuleListener;
 import com.zfettostudios.zfuctone.provider.ZFuctoneProvider;
-import com.zfettostudios.zfuctone.util.LazyInstance;
+import com.zfettostudios.zfuctone.util.lazy.LazyInstance;
 import org.jspecify.annotations.NonNull;
 
 public class JoinModuleImpl extends ExtendedModule<JoinModule> implements JoinModule {

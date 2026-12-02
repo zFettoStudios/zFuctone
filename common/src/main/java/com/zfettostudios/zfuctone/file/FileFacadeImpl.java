@@ -31,7 +31,7 @@ import com.zfettostudios.zfuctone.model.constant.type.LocalizationType;
 import com.zfettostudios.zfuctone.model.file.FilePack;
 import com.zfettostudios.zfuctone.model.value.ValueString;
 import com.zfettostudios.zfuctone.resolver.ReflectionResolver;
-import com.zfettostudios.zfuctone.util.LazyInstance;
+import com.zfettostudios.zfuctone.util.lazy.LazyInstance;
 import com.zfettostudios.zjtime.TimeUnit;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;

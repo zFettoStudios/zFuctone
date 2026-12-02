@@ -1,7 +1,7 @@
 package com.zfettostudios.zfuctone.platform.registry;
 
 import com.zfettostudios.zfuctone.model.constant.minecraft.world.PermissionType;
-import com.zfettostudios.zfuctone.util.LazyInstance;
+import com.zfettostudios.zfuctone.util.lazy.LazyInstance;
 import org.bukkit.Bukkit;
 import org.bukkit.permissions.Permission;
 import org.bukkit.permissions.PermissionDefault;

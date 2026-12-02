@@ -3,7 +3,7 @@ package com.zfettostudios.zfuctone.platform.adapter;
 import com.velocitypowered.api.proxy.ProxyServer;
 import com.zfettostudios.zfuctone.VelocityLoader;
 import com.zfettostudios.zfuctone.model.constant.ValueConstant;
-import com.zfettostudios.zfuctone.util.LazyInstance;
+import com.zfettostudios.zfuctone.util.lazy.LazyInstance;
 import org.jspecify.annotations.NonNull;
 
 public class VelocityServerAdapter implements PlatformServerAdapter {

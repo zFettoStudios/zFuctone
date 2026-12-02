@@ -1,6 +1,7 @@
-package com.zfettostudios.zfuctone.library;
+package com.zfettostudios.zfuctone.library.appender;
 
 import com.zfettostudios.zfuctone.exception.LibraryLoadException;
+import com.zfettostudios.zfuctone.library.InstrumentationProvider;
 import com.zfettostudios.zfuctone.resolver.ReflectionResolver;
 
 import java.io.IOException;
@@ -25,7 +26,7 @@ import java.util.Set;
  *     <li>the ByteBuddy agent (needs a JVM that allows dynamic agent loading).</li>
  * </ol>
  */
-final class UrlClassPathAppender implements ClassPathAppender {
+public final class UrlClassPathAppender implements ClassPathAppender {
     private static final String NO_WAY_MESSAGE = "Could not add libraries to the class path. Add "
         + "--add-opens java.base/java.net=ALL-UNNAMED to the JVM arguments (before -jar in your start script)";
 
@@ -38,7 +39,7 @@ final class UrlClassPathAppender implements ClassPathAppender {
     private MethodHandle trustedAddUrl;
     private boolean trustedFailed;
 
-    UrlClassPathAppender(URLClassLoader classLoader, InstrumentationProvider instrumentation, ReflectionResolver reflection) {
+    public UrlClassPathAppender(URLClassLoader classLoader, InstrumentationProvider instrumentation, ReflectionResolver reflection) {
         this.classLoader = classLoader;
         this.instrumentation = instrumentation;
         this.reflection = reflection;

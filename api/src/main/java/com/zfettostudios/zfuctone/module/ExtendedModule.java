@@ -8,7 +8,7 @@ import com.zfettostudios.zfuctone.model.event.lifecycle.module.ModuleReloadEvent
 import com.zfettostudios.zfuctone.platform.registry.CommandRegistry;
 import com.zfettostudios.zfuctone.platform.registry.PermissionRegistry;
 import com.zfettostudios.zfuctone.platform.registry.PlaceholderRegistry;
-import com.zfettostudios.zfuctone.util.LazyInstance;
+import com.zfettostudios.zfuctone.util.lazy.LazyInstance;
 import org.jspecify.annotations.NonNull;
 
 public abstract class ExtendedModule<T> extends SimpleModule<T> {

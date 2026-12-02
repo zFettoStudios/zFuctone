@@ -8,7 +8,7 @@ import com.zfettostudios.zfuctone.dispatcher.GetMessage;
 import com.zfettostudios.zfuctone.dispatcher.MessageDispatcher;
 import com.zfettostudios.zfuctone.model.event.player.PlayerQuitEvent;
 import com.zfettostudios.zfuctone.module.message.quit.QuitModule;
-import com.zfettostudios.zfuctone.util.LazyInstance;
+import com.zfettostudios.zfuctone.util.lazy.LazyInstance;
 
 @RequiredArgsConstructor
 public class QuitModuleListener {

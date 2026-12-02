@@ -2,7 +2,7 @@ package com.zfettostudios.zfuctone.platform.adapter;
 
 import lombok.experimental.UtilityClass;
 
-import com.zfettostudios.zfuctone.util.LazyInstance;
+import com.zfettostudios.zfuctone.util.lazy.LazyInstance;
 import io.papermc.paper.threadedregions.scheduler.ScheduledTask;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
