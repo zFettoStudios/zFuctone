@@ -120,7 +120,7 @@ subprojects {
         relocate("org.objectweb.asm", "${project_path_libraries}.asm")
         relocate("com.grack.nanojson", "${project_path_libraries}.nanojson")
         relocate("org.incendo.cloud", "${project_path_libraries}.cloud")
-        relocate("io.leangen.geantyref", "${project_path_libraries}.geantyref")
+        relocate("io.leangen.geantyref", "${project_path_libraries}.cloud")
         relocate("com.google.gson", "${project_path_libraries}.gson")
         relocate("com.google.errorprone", "${project_path_libraries}.errorprone")
         relocate("com.github.retrooper.packetevents", "${project_path_libraries}.packetevents")
