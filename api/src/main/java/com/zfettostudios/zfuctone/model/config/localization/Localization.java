@@ -4,7 +4,7 @@ import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.Accessors;
 
-import com.zfettostudios.zfuctone.model.value.ValueString;
+import com.zfettostudios.zfuctone.model.value.string.ValueString;
 
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;

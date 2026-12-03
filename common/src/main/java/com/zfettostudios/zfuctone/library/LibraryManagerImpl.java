@@ -15,6 +15,7 @@ import com.zfettostudios.zfuctone.library.relocation.JarRelocator;
 import com.zfettostudios.zfuctone.logging.ZLogger;
 import com.zfettostudios.zfuctone.logging.ZLoggerImpl;
 import com.zfettostudios.zfuctone.model.constant.BuildConstant;
+import com.zfettostudios.zfuctone.model.constant.ValueConstant;
 import com.zfettostudios.zfuctone.model.constant.type.PlatformType;
 import com.zfettostudios.zfuctone.resolver.ReflectionResolver;
 import com.zfettostudios.zfuctone.resolver.ReflectionResolverImpl;
@@ -50,10 +51,9 @@ import java.util.concurrent.locks.ReentrantLock;
 import java.util.stream.Stream;
 
 public class LibraryManagerImpl implements LibraryManager {
-    private static final String GLOBAL_LOADER_NAME = "global";
-
     private final Path saveDirectory;
     private final PlatformType platformType;
+
     private final String cloudPlatformArtifact;
     private final String packetEventsPlatformArtifact;
 
@@ -477,7 +477,7 @@ public class LibraryManagerImpl implements LibraryManager {
             if (group == null) return;
 
             group.loader.close();
-            logger.get().info("Unloaded isolated class loader {}", loaderId == null ? GLOBAL_LOADER_NAME : loaderId);
+            logger.get().info("Unloaded isolated class loader {}", loaderId == null ? ValueConstant.GLOBAL_CLASS_LOADER_NAME : loaderId);
         } catch (IOException e) {
             throw new LibraryLoadException("Could not close the isolated class loader", e);
         } finally {

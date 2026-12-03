@@ -45,6 +45,9 @@ final class DefaultLibraries {
         required.add(library(relocations, "org{}slf4j", "slf4j-api", BuildConstant.SLF4J_VERSION, BuildConstant.MAVEN_REPOSITORY, null));
         required.add(library(relocations, "com{}google{}code{}gson", "gson", BuildConstant.GSON_VERSION, BuildConstant.MAVEN_REPOSITORY, null));
 
+        // Caffeine
+        required.add(library(relocations, "com{}github{}ben-manes{}caffeine", "caffeine", BuildConstant.CAFFEINE_VERSION, BuildConstant.MAVEN_REPOSITORY, null));
+
         addCloud(required, relocations, platform, cloudPlatformArtifact);
 
         // PacketEvents
@@ -110,7 +113,7 @@ final class DefaultLibraries {
             optional.add(adventure(relocations, artifact));
         }
 
-        optional.add(library(relocations, "net{}kyori", "ansi", BuildConstant.ANSI_VERSION, BuildConstant.MAVEN_REPOSITORY, null));
+        optional.add(library(relocations, "net{}kyori", "ansi", BuildConstant.ADVENTURE_ANSI_VERSION, BuildConstant.MAVEN_REPOSITORY, null));
         optional.add(library(relocations, "net{}kyori", "examination-api", BuildConstant.EXAMINATION_VERSION, BuildConstant.MAVEN_REPOSITORY, null));
         optional.add(library(relocations, "net{}kyori", "examination-string", BuildConstant.EXAMINATION_VERSION, BuildConstant.MAVEN_REPOSITORY, null));
         optional.add(library(relocations, "net{}kyori", "option", BuildConstant.OPTION_VERSION, BuildConstant.MAVEN_REPOSITORY, null));

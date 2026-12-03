@@ -1,7 +1,16 @@
 ext.libraries = [
-    rest: [
-        zjtime: "com.github.zfettostudios:zjtime:$zjtime_version",
-        slf4j: "org.slf4j:slf4j-api:$slf4j_version"
+    zjtime: "com.github.zfettostudios:zjtime:$zjtime_version",
+    slf4j: "org.slf4j:slf4j-api:$slf4j_version",
+    libby: "net.flectone:libby-core:$libby_version",
+    nanojson: "com.grack:nanojson:$nanojson_version",
+    caffeine: "com.github.ben-manes.caffeine:caffeine:$caffeine_version",
+
+    asm: [
+        core: "org.ow2.asm:asm:$asm_version",
+        commons: "org.ow2.asm:asm-commons:$asm_version"
+    ],
+    byte_buddy: [
+        agent: "net.bytebuddy:byte-buddy-agent:$bytebuddy_version"
     ],
 
     platform: [
@@ -31,10 +40,6 @@ ext.libraries = [
         bungeecord: "net.flectone:packeteventsmodern-bungeecord:$packeteventsmodern_version"
     ],
 
-    libby: [
-        core: "net.flectone:libby-core:$libby_version"
-    ],
-
     cloud: [
         core: "org.incendo:cloud-core:$cloud_core_version",
         annotations: "org.incendo:cloud-annotations:$cloud_core_version",
@@ -56,20 +61,6 @@ ext.libraries = [
         ]
     ],
 
-    byte_reflection: [
-        asm: [
-            core: "org.ow2.asm:asm:$asm_version",
-            commons: "org.ow2.asm:asm-commons:$asm_version"
-        ],
-        byte_buddy: [
-            agent: "net.bytebuddy:byte-buddy-agent:$bytebuddy_version"
-        ]
-    ],
-
-    json: [
-        nanojson: "com.grack:nanojson:$nanojson_version"
-    ],
-
     adventure: [
         api: "net.kyori:adventure-api:$adventure_version",
         key: "net.kyori:adventure-key:$adventure_version",
@@ -81,7 +72,7 @@ ext.libraries = [
             plain: "net.kyori:adventure-text-serializer-plain:$adventure_version",
             ansi: "net.kyori:adventure-text-serializer-ansi:$adventure_version",
         ],
-        ansi: "net.kyori:ansi:$ansi_version"
+        ansi: "net.kyori:ansi:$adventure_ansi_version"
     ],
 
     integration: [

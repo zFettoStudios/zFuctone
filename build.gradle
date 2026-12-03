@@ -58,9 +58,16 @@ subprojects {
         compileOnly libraries.annotation.mapstruct.core
         annotationProcessor libraries.annotation.mapstruct.processor
 
-        implementation libraries.libby.core
+        implementation libraries.libby
+
+        implementation libraries.asm.core
+        implementation libraries.asm.commons
+
+        implementation libraries.nanojson
 
         compileOnly libraries.packeteventsmodern.api
+
+        compileOnly libraries.caffeine
 
         compileOnly libraries.jackson.core
         compileOnly libraries.jackson.databind
@@ -70,7 +77,6 @@ subprojects {
 
         compileOnly libraries.cloud.core
         compileOnly libraries.cloud.annotations
-
         compileOnly libraries.cloud.brigadier
 
         compileOnly libraries.adventure.api
@@ -83,9 +89,9 @@ subprojects {
         compileOnly libraries.adventure.ansi
         compileOnly libraries.adventure.logger
 
-        compileOnly libraries.rest.slf4j
+        compileOnly libraries.slf4j
 
-        compileOnly libraries.rest.zjtime
+        compileOnly libraries.zjtime
 
         compileOnly libraries.integration.viaversion
         compileOnly libraries.integration.geyser

@@ -2,7 +2,7 @@ package com.zfettostudios.zfuctone.factory;
 
 import com.zfettostudios.zfuctone.model.value.PlaceholderContext;
 import com.zfettostudios.zfuctone.model.value.PlaceholderContextImpl;
-import com.zfettostudios.zfuctone.model.value.ValueString;
+import com.zfettostudios.zfuctone.model.value.string.ValueString;
 import com.zfettostudios.zfuctone.model.value.ValueStringImpl;
 import com.zfettostudios.zfuctone.module.integration.IntegrationHook;
 import com.zfettostudios.zfuctone.module.integration.IntegrationHookEmpty;

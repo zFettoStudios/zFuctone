@@ -1,6 +1,6 @@
 package com.zfettostudios.zfuctone.file.deserializer;
 
-import com.zfettostudios.zfuctone.model.value.ValueString;
+import com.zfettostudios.zfuctone.model.value.string.ValueString;
 import tools.jackson.core.JacksonException;
 import tools.jackson.core.JsonParser;
 import tools.jackson.core.JsonToken;

@@ -1,6 +1,8 @@
 package com.zfettostudios.zfuctone.model.value;
 
 import lombok.Getter;
+
+import com.zfettostudios.zfuctone.model.value.string.ValueString;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
@@ -23,7 +25,7 @@ public class ValueStringImpl implements ValueString {
     }
 
     @Override
-    public @NonNull String setString(String string) {
+    public @NonNull String setString(@NonNull String string) {
         this.string = string;
         this.list = null;
 
@@ -31,7 +33,7 @@ public class ValueStringImpl implements ValueString {
     }
 
     @Override
-    public @NonNull List<String> setList(List<String> list) {
+    public @NonNull List<String> setList(@NonNull List<String> list) {
         this.list = list;
         this.string = null;
 

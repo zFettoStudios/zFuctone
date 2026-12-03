@@ -1,7 +1,7 @@
 package com.zfettostudios.zfuctone.factory;
 
 import com.zfettostudios.zfuctone.model.value.PlaceholderContext;
-import com.zfettostudios.zfuctone.model.value.ValueString;
+import com.zfettostudios.zfuctone.model.value.string.ValueString;
 import com.zfettostudios.zfuctone.module.integration.IntegrationHook;
 import org.jspecify.annotations.NonNull;
 

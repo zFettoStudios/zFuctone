@@ -1,4 +1,4 @@
-package com.zfettostudios.zfuctone.model.value;
+package com.zfettostudios.zfuctone.model.value.string;
 
 import com.zfettostudios.zfuctone.provider.FactoryProvider;
 import org.jspecify.annotations.NonNull;
@@ -25,9 +25,8 @@ public interface ValueString {
     @Nullable String getString();
 
 
-    @NonNull List<String> setList(List<String> list);
-    @NonNull String setString(String string);
-
+    @NonNull List<String> setList(@NonNull List<String> list);
+    @NonNull String setString(@NonNull String input);
 
     @NonNull String asString();
     @NonNull List<String> asList();

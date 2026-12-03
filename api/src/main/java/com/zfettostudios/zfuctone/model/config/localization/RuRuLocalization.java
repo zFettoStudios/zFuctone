@@ -2,7 +2,7 @@ package com.zfettostudios.zfuctone.model.config.localization;
 
 import com.zfettostudios.zfuctone.annotation.config.FilePath;
 import com.zfettostudios.zfuctone.annotation.config.LocaleName;
-import com.zfettostudios.zfuctone.model.value.ValueString;
+import com.zfettostudios.zfuctone.model.value.string.ValueString;
 
 @FilePath(path = "ru_ru.yml", localization = true)
 @LocaleName("ru_ru")
