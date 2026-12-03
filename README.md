@@ -4,11 +4,7 @@
 
 `zFuctone` provides a unified, asynchronous, and platform-agnostic API that allows developers to write modular extensions once and run them across backend servers and proxies without platform-specific boilerplate.
 
-**Note**
----
-*The API looks fine, but the implementation is currently terrible. By the time of the 1.0 release, the implementation will be brought up to a decent standard.*
-
----
+> **Note:** The API design is taking shape, but the implementation is still rough around the edges. Expect breaking changes and rough spots until the `1.0` release.
 
 ## Supported Platforms
 
@@ -17,8 +13,8 @@
 | **Bukkit / Spigot / Paper / Purpur / Folia** | `1.8` - `latest` |
 | **Velocity** | `latest` |
 | **BungeeCord / Waterfall** | `latest` |
-| **zFuctone Core** | - |
-| **Sponge / Fabric / NeoForge / Forge** | - |
+| **zFuctone Core** | Planned |
+| **Sponge / Fabric / NeoForge / Forge** | Planned |
 
 ---
 
