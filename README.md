@@ -5,6 +5,7 @@
 `zFuctone` provides a unified, asynchronous, and platform-agnostic API that allows developers to write modular extensions once and run them across backend servers and proxies without platform-specific boilerplate.
 
 **Note**
+---
 *The API looks fine, but the implementation is currently terrible. By the time of the 1.0 release, the implementation will be brought up to a decent standard.*
 
 ---
