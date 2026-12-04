@@ -2,6 +2,7 @@ package com.zfettostudios.zfuctone.platform.render;
 
 import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerActionBar;
 import com.zfettostudios.zfuctone.ZFuctone;
+import com.zfettostudios.zfuctone.platform.entity.MinecraftPlatformPlayer;
 import com.zfettostudios.zfuctone.platform.entity.PlatformPlayer;
 import com.zfettostudios.zfuctone.scheduler.TaskScheduler;
 import com.zfettostudios.zfuctone.util.lazy.LazyInstance;
@@ -13,7 +14,9 @@ public class MinecraftActionBarRender implements ActionBarRender {
 
     @Override
     public @NonNull ActionBarRender render(@NonNull PlatformPlayer recipient, @NonNull Component component, long stay) {
-        recipient.user().sendPacket(new WrapperPlayServerActionBar(component));
+        if (recipient.isConsole()) return this;
+
+        ((MinecraftPlatformPlayer) recipient).user().sendPacket(new WrapperPlayServerActionBar(component));
 
         if (stay <= 30) return this;
 

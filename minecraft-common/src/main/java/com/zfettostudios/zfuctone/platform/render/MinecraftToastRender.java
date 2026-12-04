@@ -11,6 +11,7 @@ import com.github.retrooper.packetevents.protocol.item.type.ItemTypes;
 import com.github.retrooper.packetevents.resources.ResourceLocation;
 import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerUpdateAdvancements;
 import com.zfettostudios.zfuctone.model.value.destination.Toast;
+import com.zfettostudios.zfuctone.platform.entity.MinecraftPlatformPlayer;
 import com.zfettostudios.zfuctone.platform.entity.PlatformPlayer;
 import net.kyori.adventure.text.Component;
 import org.jspecify.annotations.NonNull;
@@ -25,6 +26,8 @@ public class MinecraftToastRender implements ToastRender {
     @Override
     public @NonNull ToastRender render(@NonNull PlatformPlayer recipient, @NonNull Component title,
                                        @NonNull Component description, @NonNull Toast toast) {
+        if (recipient.isConsole()) return this;
+
         ItemType itemType = ItemTypes.getByName(toast.icon());
         ItemStack itemStack = ItemStack.builder()
             .type(itemType == null ? ItemTypes.DIAMOND : itemType)
@@ -69,7 +72,7 @@ public class MinecraftToastRender implements ToastRender {
             true
         );
 
-        recipient.user().sendPacket(showPacket);
+        ((MinecraftPlatformPlayer) recipient).user().sendPacket(showPacket);
 
         WrapperPlayServerUpdateAdvancements removePacket = new WrapperPlayServerUpdateAdvancements(
             false,
@@ -79,7 +82,7 @@ public class MinecraftToastRender implements ToastRender {
             false
         );
 
-        recipient.user().sendPacket(removePacket);
+        ((MinecraftPlatformPlayer) recipient).user().sendPacket(removePacket);
 
         return this;
     }

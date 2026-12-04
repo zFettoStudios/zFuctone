@@ -3,6 +3,7 @@ package com.zfettostudios.zfuctone.platform.render;
 import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerBossBar;
 import com.zfettostudios.zfuctone.ZFuctone;
 import com.zfettostudios.zfuctone.model.value.destination.BossBar;
+import com.zfettostudios.zfuctone.platform.entity.MinecraftPlatformPlayer;
 import com.zfettostudios.zfuctone.platform.entity.PlatformPlayer;
 import com.zfettostudios.zfuctone.scheduler.TaskScheduler;
 import com.zfettostudios.zfuctone.util.lazy.LazyInstance;
@@ -16,6 +17,8 @@ public class MinecraftBossBarRender implements BossBarRender {
 
     @Override
     public @NonNull BossBarRender render(@NonNull PlatformPlayer recipient, @NonNull Component component, @NonNull BossBar bossBar) {
+        if (recipient.isConsole()) return this;
+
         UUID bossBarUUID = UUID.randomUUID();
 
         WrapperPlayServerBossBar addWrapper = new WrapperPlayServerBossBar(bossBarUUID, WrapperPlayServerBossBar.Action.ADD);
@@ -25,10 +28,10 @@ public class MinecraftBossBarRender implements BossBarRender {
         addWrapper.setOverlay(bossBar.overlay());
         addWrapper.setColor(bossBar.color());
 
-        recipient.user().sendPacket(addWrapper);
+        ((MinecraftPlatformPlayer) recipient).user().sendPacket(addWrapper);
 
         taskScheduler.get().runAsyncLater(() ->
-            recipient.user().sendPacket(new WrapperPlayServerBossBar(bossBarUUID, WrapperPlayServerBossBar.Action.REMOVE)), bossBar.duration());
+            ((MinecraftPlatformPlayer) recipient).user().sendPacket(new WrapperPlayServerBossBar(bossBarUUID, WrapperPlayServerBossBar.Action.REMOVE)), bossBar.duration());
 
         return this;
     }
