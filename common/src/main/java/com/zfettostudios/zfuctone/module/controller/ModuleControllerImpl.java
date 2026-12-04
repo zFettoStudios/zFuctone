@@ -35,7 +35,7 @@ public class ModuleControllerImpl implements ModuleController {
 
     @Override
     public @NonNull ModuleController disable() {
-        return executeModuleAll(Reloadable::enable);
+        return executeModuleAll(Reloadable::disable);
     }
 
     @Override
