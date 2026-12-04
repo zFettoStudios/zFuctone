@@ -14,9 +14,6 @@ public class MinecraftPacketProvider {
     public MinecraftPacketProvider(PacketEventsAPI<?> api) {
         this.api = api;
         PacketEvents.setAPI(api);
-    }
-
-    public void load() {
         api.load();
     }
 
