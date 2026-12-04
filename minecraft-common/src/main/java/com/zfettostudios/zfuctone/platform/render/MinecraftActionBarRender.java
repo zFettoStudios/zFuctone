@@ -8,7 +8,7 @@ import com.zfettostudios.zfuctone.util.lazy.LazyInstance;
 import net.kyori.adventure.text.Component;
 import org.jspecify.annotations.NonNull;
 
-public class ActionBarRenderImpl implements ActionBarRender {
+public class MinecraftActionBarRender implements ActionBarRender {
     private final LazyInstance<TaskScheduler> taskScheduler = LazyInstance.builder(TaskScheduler.class).get(ZFuctone::taskScheduler).build();
 
     @Override

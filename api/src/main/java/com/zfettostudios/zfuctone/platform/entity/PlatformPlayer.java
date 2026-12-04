@@ -1,17 +1,19 @@
 package com.zfettostudios.zfuctone.platform.entity;
 
-import com.github.retrooper.packetevents.protocol.player.User;
-import com.zfettostudios.zfuctone.model.constant.minecraft.player.PlayerGameMode;
 import com.zfettostudios.zfuctone.model.constant.minecraft.player.PlayerEdition;
+import com.zfettostudios.zfuctone.model.constant.minecraft.player.PlayerGameMode;
+import com.zfettostudios.zfuctone.model.value.destination.BossBar;
+import com.zfettostudios.zfuctone.model.value.destination.HeadText;
+import com.zfettostudios.zfuctone.model.value.destination.Times;
+import com.zfettostudios.zfuctone.model.value.destination.Toast;
 import com.zfettostudios.zfuctone.provider.FactoryProvider;
-import net.kyori.adventure.audience.Audience;
 import net.kyori.adventure.text.Component;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import java.util.UUID;
 
-public interface PlatformPlayer extends Audience {
+public interface PlatformPlayer {
 
     static @Nullable PlatformPlayer build(@NonNull UUID uuid) {
         return FactoryProvider.playerFactory().build(uuid);
@@ -29,8 +31,6 @@ public interface PlatformPlayer extends Audience {
 
     @NonNull String getNickname();
 
-    @NonNull String getDisplayNickname();
-
     @NonNull String getLocale();
 
     @NonNull String getIP();
@@ -45,29 +45,30 @@ public interface PlatformPlayer extends Audience {
 
     @NonNull String getDisplayEdition();
 
-    @NonNull User user();
-
-    boolean isOperator();
-
-    boolean isSneaking();
-
-    boolean isDead();
-
-    boolean isOnline();
-
-    int getPing();
-
-    boolean hasPermission(@NonNull String permission);
-
     @NonNull PlayerGameMode getGamemode();
 
     @NonNull String getWorldName();
 
     @NonNull String getWorldEnvironment();
 
-    @NonNull PlatformPlayer setDisplayNickname(@NonNull String displayNickname);
+    int getPing();
 
-    @NonNull PlatformPlayer dispatchMessage(@NonNull Component message);
+    boolean hasPermission(@NonNull String permission);
+
+    boolean isOperator();
+    boolean isSneaking();
+    boolean isDead();
+    boolean isOnline();
+
+    @NonNull PlatformPlayer sendMessage(@NonNull Component message);
+    @NonNull PlatformPlayer sendActionBar(@NonNull Component message, long stay);
+    @NonNull PlatformPlayer sendBossBar(@NonNull Component message, @NonNull BossBar bossBar);
+    @NonNull PlatformPlayer sendBrand(@NonNull Component message);
+    @NonNull PlatformPlayer sendTitle(@NonNull Component title, @NonNull Component subtitle, @NonNull Times times);
+    @NonNull PlatformPlayer sendTabHeader(@NonNull Component message);
+    @NonNull PlatformPlayer sendTabFooter(@NonNull Component message);
+    @NonNull PlatformPlayer sendToast(@NonNull Component title, @NonNull Component description, @NonNull Toast toast);
+    @NonNull PlatformPlayer sendHeadText(@NonNull Component message, @NonNull HeadText headText);
 
     @NonNull PlatformPlayer executeCommand(@NonNull String command);
     @NonNull PlatformPlayer executeProxyCommand(@NonNull String command);

@@ -11,7 +11,6 @@ import com.zfettostudios.zfuctone.model.value.destination.Toast;
 import com.zfettostudios.zfuctone.module.integration.miniplaceholders.MiniPlaceholdersModule;
 import com.zfettostudios.zfuctone.module.integration.placeholderapi.PlaceholderAPIModule;
 import com.zfettostudios.zfuctone.platform.entity.PlatformPlayer;
-import com.zfettostudios.zfuctone.provider.RenderProvider;
 import com.zfettostudios.zfuctone.scheduler.TaskScheduler;
 import com.zfettostudios.zfuctone.service.PlatformPlayerService;
 import com.zfettostudios.zfuctone.util.lazy.LazyInstance;
@@ -26,7 +25,6 @@ public class MessageDispatcherImpl implements MessageDispatcher {
     private final LazyInstance<PlatformPlayerService> playerService = LazyInstance.builder(PlatformPlayerService.class).get(ZFuctone::playerService).build();
     private final LazyInstance<MiniPlaceholdersModule> miniPlaceholders = LazyInstance.builder(MiniPlaceholdersModule.class).get(zfuctone -> zfuctone.moduleController().get(MiniPlaceholdersModule.class)).build();
     private final LazyInstance<PlaceholderAPIModule> placeholderAPI = LazyInstance.builder(PlaceholderAPIModule.class).get(zfuctone -> zfuctone.moduleController().get(PlaceholderAPIModule.class)).build();
-    private final LazyInstance<RenderProvider> renderProvider = LazyInstance.builder(RenderProvider.class).get(ZFuctone::renderProvider).build();
 
     @Override
     public @NonNull MessageDispatcher dispatch(@NonNull PlatformPlayer sender, @NonNull GetMessage getMessage,
@@ -74,29 +72,27 @@ public class MessageDispatcherImpl implements MessageDispatcher {
                 switch (destination.type()) {
                     case ACTION_BAR -> {
                         if (destination instanceof ActionBar(Times times))
-                            renderProvider.get().actionBarRender().render(recipient, component, times.stay());
+                            recipient.sendActionBar(component, times.stay());
                     }
                     case BOSS_BAR -> {
                         if (destination instanceof BossBar bossBar)
-                            renderProvider.get().bossBarRender().render(recipient, component, bossBar);
+                            recipient.sendBossBar(component, bossBar);
                     }
-                    case CHAT -> recipient.dispatchMessage(component);
-                    case BRAND -> renderProvider.get().brandRender().render(recipient, component);
+                    case CHAT -> recipient.sendMessage(component);
+                    case BRAND -> recipient.sendBrand(component);
                     case TITLE, SUBTITLE -> {
                         if (!(destination instanceof Title(Destination.Type type, String subtext, Times times))) return;
 
                         Component subtitle = formatPlaceholders(sender, subtext);
 
-                        if (type == Destination.Type.TITLE)
-                            renderProvider.get().titleRender().render(recipient, component, subtitle, times);
-                        else renderProvider.get().titleRender().render(recipient, subtitle, component, times);
+                        if (type == Destination.Type.TITLE) recipient.sendTitle(component, subtitle, times);
+                        else recipient.sendTitle(subtitle, component, times);
                     }
-                    case TAB_HEADER -> renderProvider.get().tabListRender().renderHeader(recipient, component);
-                    case TAB_FOOTER -> renderProvider.get().tabListRender().renderFooter(recipient, component);
+                    case TAB_HEADER -> recipient.sendTabHeader(component);
+                    case TAB_FOOTER -> recipient.sendTabFooter(component);
                     case TOAST -> {
                         if (destination instanceof Toast toast)
-                            renderProvider.get().toastRender().render(recipient, component,
-                                formatPlaceholders(sender, toast.subtext()), toast);
+                            recipient.sendToast(component, formatPlaceholders(sender, toast.subtext()), toast);
                     }
                 }
             });

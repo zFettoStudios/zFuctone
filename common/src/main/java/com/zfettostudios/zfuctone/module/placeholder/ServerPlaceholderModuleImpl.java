@@ -1,6 +1,5 @@
 package com.zfettostudios.zfuctone.module.placeholder;
 
-import com.github.retrooper.packetevents.PacketEvents;
 import com.zfettostudios.zfuctone.module.Module;
 import com.zfettostudios.zfuctone.provider.ZFuctoneProvider;
 import com.zfettostudios.zfuctone.platform.adapter.PlatformServerAdapter;
@@ -19,10 +18,8 @@ public class ServerPlaceholderModuleImpl extends StandardPlaceholderModuleImpl<S
         return ServerPlaceholderModule.class;
     }
 
-    @Override
-    protected void onEnable() {
+    protected void internalEnable() {
         register(config().serverType(), permission().serverTypeUse(), _ -> ZFuctoneProvider.get().getPlatformType().name());
-        register(config().serverVersion(), permission().serverVersionUse(), _ -> PacketEvents.getAPI().getServerManager().getVersion().getReleaseName());
         register(config().serverPlayersOnline(), permission().serverPlayersOnlineUse(), _ -> String.valueOf(serverAdapter.getPlayersOnline()));
         register(config().serverPlayersMax(), permission().serverPlayersMaxUse(), _ -> String.valueOf(serverAdapter.getPlayersMax()));
         register(config().serverTps1(), permission().serverTps1Use(), _ -> String.valueOf(serverAdapter.getTPS()[0]));

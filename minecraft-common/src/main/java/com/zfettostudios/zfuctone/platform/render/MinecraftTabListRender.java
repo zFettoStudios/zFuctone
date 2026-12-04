@@ -5,7 +5,7 @@ import com.zfettostudios.zfuctone.platform.entity.PlatformPlayer;
 import net.kyori.adventure.text.Component;
 import org.jspecify.annotations.NonNull;
 
-public class TabListRenderImpl implements TabListRender {
+public class MinecraftTabListRender implements TabListRender {
     @Override
     public @NonNull TabListRender renderHeader(@NonNull PlatformPlayer recipient, @NonNull Component component) {
         recipient.user().sendPacket(new WrapperPlayServerPlayerListHeaderAndFooter(component, Component.empty()));

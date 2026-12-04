@@ -11,7 +11,7 @@ import org.jspecify.annotations.NonNull;
 
 import java.util.UUID;
 
-public class BossBarRenderImpl implements BossBarRender {
+public class MinecraftBossBarRender implements BossBarRender {
     private final LazyInstance<TaskScheduler> taskScheduler = LazyInstance.builder(TaskScheduler.class).get(ZFuctone::taskScheduler).build();
 
     @Override

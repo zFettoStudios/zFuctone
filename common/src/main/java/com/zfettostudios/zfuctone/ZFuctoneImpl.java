@@ -4,7 +4,6 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.Accessors;
 
-import com.github.retrooper.packetevents.PacketEvents;
 import com.zfettostudios.zfuctone.dispatcher.MessageDispatcher;
 import com.zfettostudios.zfuctone.dispatcher.MessageDispatcherImpl;
 import com.zfettostudios.zfuctone.file.FileFacade;
@@ -53,10 +52,7 @@ import com.zfettostudios.zfuctone.platform.registry.ListenerRegistryImpl;
 import com.zfettostudios.zfuctone.platform.registry.PermissionRegistry;
 import com.zfettostudios.zfuctone.platform.registry.PlaceholderRegistry;
 import com.zfettostudios.zfuctone.platform.registry.PlaceholderRegistryImpl;
-import com.zfettostudios.zfuctone.platform.render.ActionBarRender;
-import com.zfettostudios.zfuctone.platform.render.ActionBarRenderImpl;
 import com.zfettostudios.zfuctone.provider.RenderProvider;
-import com.zfettostudios.zfuctone.provider.RenderProviderImpl;
 import com.zfettostudios.zfuctone.provider.ZFuctoneProvider;
 import com.zfettostudios.zfuctone.library.LibraryManager;
 import com.zfettostudios.zfuctone.resolver.ReflectionResolver;
@@ -101,12 +97,6 @@ public abstract class ZFuctoneImpl implements ZFuctone {
         this.platformType = platformType;
         this.libraryManager = libraryManager;
 
-        PacketEvents.getAPI().init();
-        PacketEvents.getAPI().getSettings()
-            .reEncodeByDefault(false)
-            .checkForUpdates(false)
-            .debug(false);
-
         builder = builder();
 
         serverAdapter = builder.buildServerAdapter();
@@ -121,7 +111,7 @@ public abstract class ZFuctoneImpl implements ZFuctone {
         listenerRegistry = new ListenerRegistryImpl();
         commandRegistry = builder.buildCommandRegistry();
 
-        renderProvider = new RenderProviderImpl();
+        renderProvider = builder().buildRenderProvider();
 
         playerService = new PlatformPlayerServiceImpl();
         messageDispatcher = new MessageDispatcherImpl();
@@ -229,7 +219,7 @@ public abstract class ZFuctoneImpl implements ZFuctone {
 
         moduleController.register(ProjectPlaceholderModule.class, new ProjectPlaceholderModuleImpl());
         moduleController.register(PlayerPlaceholderModule.class, new PlayerPlaceholderModuleImpl());
-        moduleController.register(ServerPlaceholderModule.class, new ServerPlaceholderModuleImpl());
+        moduleController.register(ServerPlaceholderModule.class, builder.buildServerPlaceholderModule());
         moduleController.register(CustomPlaceholderModule.class, new CustomPlaceholderModuleImpl());
 
         moduleController.register(JoinModule.class, new JoinModuleImpl());
@@ -249,5 +239,9 @@ public abstract class ZFuctoneImpl implements ZFuctone {
         protected abstract PlaceholderAPIModule buildPlaceholderAPIModule();
 
         protected abstract CommandRegistry buildCommandRegistry();
+
+        protected abstract RenderProvider buildRenderProvider();
+
+        protected abstract ServerPlaceholderModule buildServerPlaceholderModule();
     }
 }

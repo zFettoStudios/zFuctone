@@ -65,8 +65,6 @@ subprojects {
 
         implementation libraries.nanojson
 
-        compileOnly libraries.packeteventsmodern.api
-
         compileOnly libraries.caffeine
 
         compileOnly libraries.jackson.core

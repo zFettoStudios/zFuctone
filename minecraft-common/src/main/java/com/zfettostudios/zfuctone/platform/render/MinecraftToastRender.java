@@ -21,7 +21,7 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
-public class ToastRenderImpl implements ToastRender {
+public class MinecraftToastRender implements ToastRender {
     @Override
     public @NonNull ToastRender render(@NonNull PlatformPlayer recipient, @NonNull Component title,
                                        @NonNull Component description, @NonNull Toast toast) {

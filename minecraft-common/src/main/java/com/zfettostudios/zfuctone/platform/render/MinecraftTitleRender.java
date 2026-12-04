@@ -5,7 +5,7 @@ import com.zfettostudios.zfuctone.platform.entity.PlatformPlayer;
 import net.kyori.adventure.text.Component;
 import org.jspecify.annotations.NonNull;
 
-public class TitleRenderImpl implements TitleRender {
+public class MinecraftTitleRender implements TitleRender {
     @Override
     public @NonNull TitleRender render(@NonNull PlatformPlayer recipient, @NonNull Component title,
                                        @NonNull Component subTitle, @NonNull Times times) {

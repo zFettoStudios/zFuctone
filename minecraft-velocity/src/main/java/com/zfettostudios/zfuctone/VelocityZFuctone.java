@@ -21,7 +21,7 @@ import org.jspecify.annotations.NonNull;
 import java.nio.file.Path;
 import java.time.Duration;
 
-public class VelocityZFuctone extends ZFuctoneImpl {
+public class VelocityZFuctone extends MinecraftZFuctone {
     private final VelocityLoader loader;
     private final EventManager em;
 
@@ -73,7 +73,7 @@ public class VelocityZFuctone extends ZFuctoneImpl {
         return new BuilderImpl();
     }
 
-    private static class BuilderImpl extends Builder {
+    private static class BuilderImpl extends MinecraftBuilder {
 
         @Override
         protected PermissionRegistry buildPermissionRegistry() {

@@ -4,15 +4,15 @@ import com.github.retrooper.packetevents.PacketEvents;
 import com.github.retrooper.packetevents.protocol.player.User;
 import com.zfettostudios.zfuctone.ZFuctone;
 import com.zfettostudios.zfuctone.platform.adapter.PlatformPlayerAdapter;
+import com.zfettostudios.zfuctone.platform.entity.MinecraftPlatformPlayer;
 import com.zfettostudios.zfuctone.platform.entity.PlatformPlayer;
-import com.zfettostudios.zfuctone.platform.entity.PlatformPlayerImpl;
 import com.zfettostudios.zfuctone.util.lazy.LazyInstance;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import java.util.UUID;
 
-public class PlatformPlayerFactoryImpl implements PlatformPlayerFactory {
+public class MinecraftPlatformPlayerFactory implements PlatformPlayerFactory {
     private final LazyInstance<PlatformPlayerAdapter> playerAdapter = LazyInstance.builder(PlatformPlayerAdapter.class).get(ZFuctone::playerAdapter).build();
 
     @Override
@@ -23,7 +23,7 @@ public class PlatformPlayerFactoryImpl implements PlatformPlayerFactory {
         User receivedUser = PacketEvents.getAPI().getPlayerManager().getUser(receivedPlayer);
         if (receivedUser == null) return null;
 
-        return new PlatformPlayerImpl(uuid, receivedPlayer, receivedUser);
+        return new MinecraftPlatformPlayer(uuid, receivedPlayer, receivedUser);
     }
 
     @Override
@@ -36,6 +36,6 @@ public class PlatformPlayerFactoryImpl implements PlatformPlayerFactory {
         User receivedUser = PacketEvents.getAPI().getPlayerManager().getUser(rawPlayer);
         if (receivedUser == null) return null;
 
-        return new PlatformPlayerImpl(uuid, rawPlayer, receivedUser);
+        return new MinecraftPlatformPlayer(uuid, rawPlayer, receivedUser);
     }
 }

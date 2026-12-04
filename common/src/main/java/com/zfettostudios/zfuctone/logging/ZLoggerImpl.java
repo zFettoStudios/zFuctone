@@ -3,9 +3,12 @@ package com.zfettostudios.zfuctone.logging;
 import lombok.Getter;
 import lombok.experimental.Accessors;
 
-import com.github.retrooper.packetevents.protocol.player.User;
 import com.zfettostudios.zfuctone.model.constant.minecraft.player.PlayerEdition;
 import com.zfettostudios.zfuctone.model.constant.minecraft.player.PlayerGameMode;
+import com.zfettostudios.zfuctone.model.value.destination.BossBar;
+import com.zfettostudios.zfuctone.model.value.destination.HeadText;
+import com.zfettostudios.zfuctone.model.value.destination.Times;
+import com.zfettostudios.zfuctone.model.value.destination.Toast;
 import com.zfettostudios.zfuctone.platform.entity.PlatformPlayer;
 import com.zfettostudios.zfuctone.provider.ZFuctoneProvider;
 import com.zfettostudios.zfuctone.model.config.Config;
@@ -123,11 +126,6 @@ public class ZLoggerImpl implements ZLogger {
     }
 
     @Override
-    public @NonNull String getDisplayNickname() {
-        return "";
-    }
-
-    @Override
     public @NonNull String getLocale() {
         return ZFuctoneProvider.get().fileFacade().config().language().console().type();
     }
@@ -163,11 +161,6 @@ public class ZLoggerImpl implements ZLogger {
     }
 
     @Override
-    public @NonNull User user() {
-        return null;
-    }
-
-    @Override
     public boolean isOperator() {
         return true;
     }
@@ -185,6 +178,60 @@ public class ZLoggerImpl implements ZLogger {
     @Override
     public boolean isOnline() {
         return false;
+    }
+
+    @Override
+    public @NonNull PlatformPlayer sendMessage(@NonNull Component message) {
+        info(message);
+        return this;
+    }
+
+    @Override
+    public @NonNull PlatformPlayer sendActionBar(@NonNull Component message, long stay) {
+        info(message);
+        return this;
+    }
+
+    @Override
+    public @NonNull PlatformPlayer sendBossBar(@NonNull Component message, @NonNull BossBar bossBar) {
+        info(message);
+        return this;
+    }
+
+    @Override
+    public @NonNull PlatformPlayer sendBrand(@NonNull Component message) {
+        info(message);
+        return this;
+    }
+
+    @Override
+    public @NonNull PlatformPlayer sendTitle(@NonNull Component title, @NonNull Component subtitle, @NonNull Times times) {
+        info(title);
+        return this;
+    }
+
+    @Override
+    public @NonNull PlatformPlayer sendTabHeader(@NonNull Component message) {
+        info(message);
+        return this;
+    }
+
+    @Override
+    public @NonNull PlatformPlayer sendTabFooter(@NonNull Component message) {
+        info(message);
+        return this;
+    }
+
+    @Override
+    public @NonNull PlatformPlayer sendToast(@NonNull Component title, @NonNull Component description, @NonNull Toast toast) {
+        info(title);
+        return this;
+    }
+
+    @Override
+    public @NonNull PlatformPlayer sendHeadText(@NonNull Component message, @NonNull HeadText headText) {
+        info(message);
+        return this;
     }
 
     @Override
@@ -210,17 +257,6 @@ public class ZLoggerImpl implements ZLogger {
     @Override
     public @NonNull String getWorldEnvironment() {
         return "";
-    }
-
-    @Override
-    public @NonNull PlatformPlayer setDisplayNickname(@NonNull String displayNickname) {
-        return this;
-    }
-
-    @Override
-    public @NonNull PlatformPlayer dispatchMessage(@NonNull Component message) {
-        info(message);
-        return this;
     }
 
     @Override

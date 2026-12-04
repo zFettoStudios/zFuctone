@@ -2,23 +2,28 @@ package com.zfettostudios.zfuctone.platform.entity;
 
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
-import lombok.Setter;
 import lombok.experimental.Accessors;
 
-import com.github.retrooper.packetevents.PacketEvents;
-import com.github.retrooper.packetevents.protocol.player.User;
-import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerDisconnect;
 import com.zfettostudios.zfuctone.ZFuctone;
 import com.zfettostudios.zfuctone.exception.InvalidTypeException;
 import com.zfettostudios.zfuctone.file.FileFacade;
-import com.zfettostudios.zfuctone.model.constant.type.LocalizationType;
 import com.zfettostudios.zfuctone.model.constant.minecraft.player.PlayerGameMode;
-import com.zfettostudios.zfuctone.model.constant.minecraft.player.PlayerEdition;
+import com.zfettostudios.zfuctone.model.value.destination.BossBar;
+import com.zfettostudios.zfuctone.model.value.destination.HeadText;
+import com.zfettostudios.zfuctone.model.value.destination.Times;
+import com.zfettostudios.zfuctone.model.value.destination.Toast;
 import com.zfettostudios.zfuctone.module.integration.floodgate.FloodgateModule;
 import com.zfettostudios.zfuctone.module.integration.geyser.GeyserModule;
 import com.zfettostudios.zfuctone.module.integration.luckperms.LuckPermsModule;
 import com.zfettostudios.zfuctone.module.integration.viaversion.ViaVersionModule;
 import com.zfettostudios.zfuctone.platform.adapter.PlatformPlayerAdapter;
+import com.zfettostudios.zfuctone.platform.render.ActionBarRender;
+import com.zfettostudios.zfuctone.platform.render.BossBarRender;
+import com.zfettostudios.zfuctone.platform.render.BrandRender;
+import com.zfettostudios.zfuctone.platform.render.ChatRender;
+import com.zfettostudios.zfuctone.platform.render.TabListRender;
+import com.zfettostudios.zfuctone.platform.render.TitleRender;
+import com.zfettostudios.zfuctone.platform.render.ToastRender;
 import com.zfettostudios.zfuctone.util.lazy.LazyInstance;
 import net.kyori.adventure.text.Component;
 import org.jspecify.annotations.NonNull;
@@ -27,21 +32,25 @@ import java.util.UUID;
 
 @Getter
 @RequiredArgsConstructor
-public class PlatformPlayerImpl implements PlatformPlayer {
-    private static final LazyInstance<PlatformPlayerAdapter> playerAdapter = LazyInstance.builder(PlatformPlayerAdapter.class).get(ZFuctone::playerAdapter).build();
-    private static final LazyInstance<FileFacade> fileFacade = LazyInstance.builder(FileFacade.class).get(ZFuctone::fileFacade).build();
-    private static final LazyInstance<FloodgateModule> floodgateModule = LazyInstance.builder(FloodgateModule.class).get(zfuctone -> zfuctone.moduleController().get(FloodgateModule.class)).build();
-    private static final LazyInstance<ViaVersionModule> viaVersionModule = LazyInstance.builder(ViaVersionModule.class).get(zfuctone -> zfuctone.moduleController().get(ViaVersionModule.class)).build();
-    private static final LazyInstance<LuckPermsModule> luckPermsModule = LazyInstance.builder(LuckPermsModule.class).get(zfuctone -> zfuctone.moduleController().get(LuckPermsModule.class)).build();
-    private static final LazyInstance<GeyserModule> geyserModule = LazyInstance.builder(GeyserModule.class).get(zfuctone -> zfuctone.moduleController().get(GeyserModule.class)).build();
+public abstract class PlatformPlayerImpl implements PlatformPlayer {
+    protected static final LazyInstance<PlatformPlayerAdapter> playerAdapter = LazyInstance.builder(PlatformPlayerAdapter.class).get(ZFuctone::playerAdapter).build();
+    protected static final LazyInstance<FileFacade> fileFacade = LazyInstance.builder(FileFacade.class).get(ZFuctone::fileFacade).build();
+    protected static final LazyInstance<FloodgateModule> floodgateModule = LazyInstance.builder(FloodgateModule.class).get(zfuctone -> zfuctone.moduleController().get(FloodgateModule.class)).build();
+    protected static final LazyInstance<ViaVersionModule> viaVersionModule = LazyInstance.builder(ViaVersionModule.class).get(zfuctone -> zfuctone.moduleController().get(ViaVersionModule.class)).build();
+    protected static final LazyInstance<LuckPermsModule> luckPermsModule = LazyInstance.builder(LuckPermsModule.class).get(zfuctone -> zfuctone.moduleController().get(LuckPermsModule.class)).build();
+    protected static final LazyInstance<GeyserModule> geyserModule = LazyInstance.builder(GeyserModule.class).get(zfuctone -> zfuctone.moduleController().get(GeyserModule.class)).build();
+
+    protected static final LazyInstance<ActionBarRender> actionBarRender = LazyInstance.builder(ActionBarRender.class).get(zfuctone -> zfuctone.renderProvider().actionBarRender()).build();
+    protected static final LazyInstance<BossBarRender> bossBarRender = LazyInstance.builder(BossBarRender.class).get(zfuctone -> zfuctone.renderProvider().bossBarRender()).build();
+    protected static final LazyInstance<BrandRender> brandRender = LazyInstance.builder(BrandRender.class).get(zfuctone -> zfuctone.renderProvider().brandRender()).build();
+    protected static final LazyInstance<TitleRender> titleRender = LazyInstance.builder(TitleRender.class).get(zfuctone -> zfuctone.renderProvider().titleRender()).build();
+    protected static final LazyInstance<TabListRender> tabListRender = LazyInstance.builder(TabListRender.class).get(zfuctone -> zfuctone.renderProvider().tabListRender()).build();
+    protected static final LazyInstance<ToastRender> toastRender = LazyInstance.builder(ToastRender.class).get(zfuctone -> zfuctone.renderProvider().toastRender()).build();
+    protected static final LazyInstance<ChatRender> chatRender = LazyInstance.builder(ChatRender.class).get(zfuctone -> zfuctone.renderProvider().chatRender()).build();
 
     @Accessors(fluent = true)
-    private final UUID uuid;
-    @Setter
-    private String displayNickname;
-    private final Object rawPlayer;
-    @Accessors(fluent = true)
-    private final User user;
+    protected final UUID uuid;
+    protected final Object rawPlayer;
 
     @Override
     public <T> @NonNull T getRawPlayer(@NonNull Class<T> type) {
@@ -58,72 +67,6 @@ public class PlatformPlayerImpl implements PlatformPlayer {
     @Override
     public @NonNull String getLocale() {
         return playerAdapter.get().getLocale(rawPlayer);
-    }
-
-    @Override
-    public @NonNull String getIP() {
-        return user.getAddress().getHostString();
-    }
-
-    @Override
-    public int getProtocolVersion() {
-        int protocol = -1;
-
-        switch (getEdition()) {
-            case JAVA -> protocol = viaVersionModule.get().getProtocolVersion(uuid);
-            case BEDROCK -> protocol = geyserModule.get().getProtocolVersion(uuid);
-        }
-
-        if (protocol == -1) protocol = user.getClientVersion().getProtocolVersion();
-
-        return protocol;
-    }
-
-    @Override
-    public @NonNull String getVersion() {
-        String version = null;
-
-        switch (getEdition()) {
-            case JAVA -> version = viaVersionModule.get().getVersion(uuid);
-            case BEDROCK -> version = floodgateModule.get().getVersion(uuid);
-        }
-
-        if (version == null) version = user.getClientVersion().getReleaseName();
-
-        return version;
-    }
-
-    @Override
-    public @NonNull String getDisplayVersion() {
-        String version = null;
-
-        switch (getEdition()) {
-            case JAVA -> version = viaVersionModule.get().getDisplayVersion(this);
-            case BEDROCK -> version = floodgateModule.get().getDisplayVersion(this);
-        }
-
-        if (version == null) {
-            int protocolVersion = getProtocolVersion();
-
-            version = fileFacade.get().localizationOrDefault(getLocale(), LocalizationType.PLAYER)
-                .message().player().version().java().get(protocolVersion).asString();
-        }
-
-        return version;
-    }
-
-    @Override
-    public @NonNull PlayerEdition getEdition() {
-        return floodgateModule.get().getEdition(uuid);
-
-    }
-
-    @Override
-    public @NonNull String getDisplayEdition() {
-        String edition = floodgateModule.get().getDisplayEdition(this);
-        if (edition != null) return edition;
-
-        return fileFacade.get().localizationOrDefault(getLocale(), LocalizationType.PLAYER).message().player().edition().java().asString();
     }
 
     @Override
@@ -147,20 +90,10 @@ public class PlatformPlayerImpl implements PlatformPlayer {
     }
 
     @Override
-    public int getPing() {
-        return PacketEvents.getAPI().getPlayerManager().getPing(rawPlayer);
-    }
-
-    @Override
     public boolean hasPermission(@NonNull String permission) {
         if (luckPermsModule.get().isEnable()) return luckPermsModule.get().hasPermission(uuid, permission);
 
         return playerAdapter.get().hasPermission(rawPlayer, permission);
-    }
-
-    @Override
-    public @NonNull PlayerGameMode getGamemode() {
-        return playerAdapter.get().getGamemode(rawPlayer);
     }
 
     @Override
@@ -174,8 +107,55 @@ public class PlatformPlayerImpl implements PlatformPlayer {
     }
 
     @Override
-    public @NonNull PlatformPlayer dispatchMessage(@NonNull Component message) {
-        user.sendMessage(message);
+    public @NonNull PlatformPlayer sendMessage(@NonNull Component message) {
+        chatRender.get().render(this, message);
+        return this;
+    }
+
+    @Override
+    public @NonNull PlatformPlayer sendActionBar(@NonNull Component message, long stay) {
+        actionBarRender.get().render(this, message, stay);
+        return this;
+    }
+
+    @Override
+    public @NonNull PlatformPlayer sendBossBar(@NonNull Component message, @NonNull BossBar bossBar) {
+        bossBarRender.get().render(this, message, bossBar);
+        return this;
+    }
+
+    @Override
+    public @NonNull PlatformPlayer sendBrand(@NonNull Component message) {
+        brandRender.get().render(this, message);
+        return this;
+    }
+
+    @Override
+    public @NonNull PlatformPlayer sendTitle(@NonNull Component title, @NonNull Component subtitle, @NonNull Times times) {
+        titleRender.get().render(this, title, subtitle, times);
+        return this;
+    }
+
+    @Override
+    public @NonNull PlatformPlayer sendTabHeader(@NonNull Component message) {
+        tabListRender.get().renderHeader(this, message);
+        return this;
+    }
+
+    @Override
+    public @NonNull PlatformPlayer sendTabFooter(@NonNull Component message) {
+        tabListRender.get().renderFooter(this, message);
+        return this;
+    }
+
+    @Override
+    public @NonNull PlatformPlayer sendToast(@NonNull Component title, @NonNull Component description, @NonNull Toast toast) {
+        toastRender.get().render(this, title, description, toast);
+        return this;
+    }
+
+    @Override
+    public @NonNull PlatformPlayer sendHeadText(@NonNull Component message, @NonNull HeadText headText) {
         return this;
     }
 
@@ -192,11 +172,8 @@ public class PlatformPlayerImpl implements PlatformPlayer {
     }
 
     @Override
-    public @NonNull PlatformPlayer kick(@NonNull Component reason) {
-        user.sendPacket(new WrapperPlayServerDisconnect(reason));
-        user.closeConnection();
-
-        return this;
+    public @NonNull PlayerGameMode getGamemode() {
+        return playerAdapter.get().getGamemode(rawPlayer);
     }
 
     @Override

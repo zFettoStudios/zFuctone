@@ -42,7 +42,7 @@ public class MiniPlaceholdersModuleImpl extends IntegrationModuleImpl<MiniPlaceh
     @Override
     public @NonNull Component setPlaceholders(@NonNull PlatformPlayer sender,
                                               @NonNull String input, @NonNull TagResolver... tagResolvers) {
-        return MiniMessage.miniMessage().deserialize(input, sender,
+        return MiniMessage.miniMessage().deserialize(input,
             TagResolver.resolver(tagResolvers),
             audienceGlobalPlaceholders(),
             audiencePlaceholders(),

@@ -22,7 +22,7 @@ import org.jspecify.annotations.NonNull;
 
 import java.nio.file.Path;
 
-public class BukkitZFuctone extends ZFuctoneImpl {
+public class BukkitZFuctone extends MinecraftZFuctone {
     private final BukkitLoader loader;
     private final PluginManager pm = Bukkit.getPluginManager();
 
@@ -69,7 +69,7 @@ public class BukkitZFuctone extends ZFuctoneImpl {
         return new BuilderImpl();
     }
 
-    private static class BuilderImpl extends Builder {
+    private static class BuilderImpl extends MinecraftBuilder {
         @Override
         protected PermissionRegistry buildPermissionRegistry() {
             return new BukkitPermissionRegistry();

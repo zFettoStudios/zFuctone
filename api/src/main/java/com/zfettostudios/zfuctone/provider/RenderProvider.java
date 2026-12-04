@@ -3,6 +3,7 @@ package com.zfettostudios.zfuctone.provider;
 import com.zfettostudios.zfuctone.platform.render.ActionBarRender;
 import com.zfettostudios.zfuctone.platform.render.BossBarRender;
 import com.zfettostudios.zfuctone.platform.render.BrandRender;
+import com.zfettostudios.zfuctone.platform.render.ChatRender;
 import com.zfettostudios.zfuctone.platform.render.TabListRender;
 import com.zfettostudios.zfuctone.platform.render.TitleRender;
 import com.zfettostudios.zfuctone.platform.render.ToastRender;
@@ -15,4 +16,5 @@ public interface RenderProvider {
     @NonNull TitleRender titleRender();
     @NonNull TabListRender tabListRender();
     @NonNull ToastRender toastRender();
+    @NonNull ChatRender chatRender();
 }

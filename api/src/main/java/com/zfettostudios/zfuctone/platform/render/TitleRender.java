@@ -7,5 +7,5 @@ import com.zfettostudios.zfuctone.model.value.destination.Times;
 
 public interface TitleRender {
     @NonNull TitleRender render(@NonNull PlatformPlayer recipient, @NonNull Component title,
-                                @NonNull Component subTitle, @NonNull Times times);
+                                @NonNull Component subtitle, @NonNull Times times);
 }

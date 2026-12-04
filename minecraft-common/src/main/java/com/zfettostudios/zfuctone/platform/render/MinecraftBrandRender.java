@@ -8,7 +8,7 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import org.jspecify.annotations.NonNull;
 
-public class BrandRenderImpl implements BrandRender {
+public class MinecraftBrandRender implements BrandRender {
     @Override
     public @NonNull BrandRender render(@NonNull PlatformPlayer recipient, @NonNull Component component) {
         recipient.user().sendPacket(new WrapperPlayServerPluginMessage(ValueConstant.MINECRAFT_BRAND,

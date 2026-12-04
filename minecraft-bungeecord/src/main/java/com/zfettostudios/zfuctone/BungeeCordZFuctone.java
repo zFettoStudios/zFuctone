@@ -21,7 +21,7 @@ import org.jspecify.annotations.NonNull;
 import java.nio.file.Path;
 import java.util.concurrent.TimeUnit;
 
-public class BungeeCordZFuctone extends ZFuctoneImpl {
+public class BungeeCordZFuctone extends MinecraftZFuctone {
     private final BungeeCordLoader loader;
     private final PluginManager pm;
 
@@ -71,7 +71,7 @@ public class BungeeCordZFuctone extends ZFuctoneImpl {
         return new BuilderImpl();
     }
 
-    private static class BuilderImpl extends Builder {
+    private static class BuilderImpl extends MinecraftBuilder {
         @Override
         protected PermissionRegistry buildPermissionRegistry() {
             return new BungeeCordPermissionRegistry();
