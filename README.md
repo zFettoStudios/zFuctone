@@ -14,7 +14,7 @@
 | **Velocity** | `latest` |
 | **BungeeCord / Waterfall** | `latest` |
 | **zFuctone Core** | Planned |
-| **Sponge / Fabric / NeoForge / Forge** | Planned |
+| **Sponge / Fabric / NeoForge / Forge / Hytale** | Planned |
 
 ---
 

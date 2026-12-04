@@ -194,6 +194,7 @@ static def getModuleName(String projectName) {
     else if (projectName == "minecraft-velocity") return "Velocity"
     else if (projectName == "minecraft-bungeecord") return "BungeeCord"
     else if (projectName == "minecraft-core") return "Core"
+    else if (projectName == "hytale") return "Hytale"
 
     return projectName
 }
