@@ -3,6 +3,7 @@ package com.zfettostudios.zfuctone.module.integration.viaversion;
 import com.viaversion.viaversion.api.Via;
 import com.zfettostudios.zfuctone.ZFuctone;
 import com.zfettostudios.zfuctone.model.config.setting.PermissionSetting;
+import com.zfettostudios.zfuctone.model.value.string.ValueString;
 import com.zfettostudios.zfuctone.module.Module;
 import com.zfettostudios.zfuctone.file.FileFacade;
 import com.zfettostudios.zfuctone.model.config.IntegrationConfig;
@@ -72,7 +73,10 @@ public class ViaVersionModuleImpl extends IntegrationModuleImpl<ViaVersionModule
     public @Nullable String getDisplayVersion(@NonNull PlatformPlayer player) {
         if (!isEnable()) return null;
 
-        return fileFacade.get().localizationOrDefault(player.getLocale(), LocalizationType.PLAYER)
-            .message().player().version().java().get(getProtocolVersion(player.uuid())).asString();
+        ValueString valueString = fileFacade.get().localizationOrDefault(player.getLocale(), LocalizationType.PLAYER)
+            .message().player().version().java().get(getProtocolVersion(player.uuid()));
+        if (valueString != null) return valueString.asString();
+
+        return getVersion(player.uuid());
     }
 }

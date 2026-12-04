@@ -2,6 +2,7 @@ package com.zfettostudios.zfuctone.module.integration.floodgate;
 
 import com.zfettostudios.zfuctone.ZFuctone;
 import com.zfettostudios.zfuctone.model.config.setting.PermissionSetting;
+import com.zfettostudios.zfuctone.model.value.string.ValueString;
 import com.zfettostudios.zfuctone.module.Module;
 import com.zfettostudios.zfuctone.file.FileFacade;
 import com.zfettostudios.zfuctone.model.config.IntegrationConfig;
@@ -99,8 +100,11 @@ public class FloodgateModuleImpl extends IntegrationModuleImpl<FloodgateModule> 
         int protocol = geyser.get().getProtocolVersion(player.uuid());
         if (protocol == -1) return null;
 
-        return fileFacade.get().localizationOrDefault(player.getLocale(), LocalizationType.PLAYER)
-            .message().player().version().bedrock().get(protocol).asString();
+        ValueString valueString = fileFacade.get().localizationOrDefault(player.getLocale(), LocalizationType.PLAYER)
+            .message().player().version().bedrock().get(protocol);
+        if (valueString != null) return valueString.asString();
+
+        return getVersion(player.uuid());
     }
 
     private boolean isBedrockEdition(UUID uuid) {
