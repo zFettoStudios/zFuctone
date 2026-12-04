@@ -1,9 +1,9 @@
 package com.zfettostudios.zfuctone;
 
-import com.github.retrooper.packetevents.PacketEvents;
 import com.zfettostudios.zfuctone.model.constant.BuildConstant;
 import com.zfettostudios.zfuctone.model.constant.type.PlatformType;
-import com.zfettostudios.zfuctone.provider.FactoryProviderImpl;
+import com.zfettostudios.zfuctone.provider.MinecraftFactoryProvider;
+import com.zfettostudios.zfuctone.provider.MinecraftPacketProvider;
 import com.zfettostudios.zfuctone.resolver.ReflectionResolverImpl;
 import com.zfettostudios.zfuctone.library.BungeeCordLibraryManager;
 import com.zfettostudios.zfuctone.library.LibraryManager;
@@ -28,13 +28,12 @@ public class BungeeCordLoader extends Plugin {
     @Override
     public void onLoad() {
         try {
-            FactoryProviderImpl.init();
+            MinecraftFactoryProvider.init();
 
             libraryManager = new BungeeCordLibraryManager(getDataPathInLoad());
             libraryManager.enable();
 
-            PacketEvents.setAPI(BungeePacketEventsBuilder.build(this));
-            PacketEvents.getAPI().load();
+            MinecraftPacketProvider.set(BungeePacketEventsBuilder.build(this));
 
             loaded = true;
         } catch (RuntimeException | LinkageError e) {

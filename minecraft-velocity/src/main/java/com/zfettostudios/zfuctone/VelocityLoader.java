@@ -2,7 +2,6 @@ package com.zfettostudios.zfuctone;
 
 import lombok.Getter;
 
-import com.github.retrooper.packetevents.PacketEvents;
 import com.google.inject.Inject;
 import com.velocitypowered.api.event.Subscribe;
 import com.velocitypowered.api.event.proxy.ProxyInitializeEvent;
@@ -14,7 +13,8 @@ import com.velocitypowered.api.proxy.ProxyServer;
 import com.zfettostudios.zfuctone.model.constant.BuildConstant;
 import com.zfettostudios.zfuctone.model.constant.type.PlatformType;
 import com.zfettostudios.zfuctone.library.LibraryManager;
-import com.zfettostudios.zfuctone.provider.FactoryProviderImpl;
+import com.zfettostudios.zfuctone.provider.MinecraftFactoryProvider;
+import com.zfettostudios.zfuctone.provider.MinecraftPacketProvider;
 import com.zfettostudios.zfuctone.resolver.ReflectionResolverImpl;
 import com.zfettostudios.zfuctone.library.VelocityLibraryManager;
 import io.github.retrooper.packetevents.velocity.factory.VelocityPacketEventsBuilder;
@@ -51,13 +51,12 @@ public class VelocityLoader {
 
     @Subscribe
     public void onProxyInitialize(ProxyInitializeEvent event) {
-        FactoryProviderImpl.init();
+        MinecraftFactoryProvider.init();
 
         LibraryManager libraryManager = new VelocityLibraryManager(dataDirectory);
         libraryManager.enable();
 
-        PacketEvents.setAPI(VelocityPacketEventsBuilder.build(server, container, null, null));
-        PacketEvents.getAPI().load();
+        MinecraftPacketProvider.set(VelocityPacketEventsBuilder.build(server, container, null, null));
 
         zfuctone = new VelocityZFuctone(this, new ReflectionResolverImpl(), PlatformType.VELOCITY, libraryManager);
         zfuctone.enable();

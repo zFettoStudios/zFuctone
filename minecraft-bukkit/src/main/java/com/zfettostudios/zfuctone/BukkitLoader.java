@@ -1,11 +1,11 @@
 package com.zfettostudios.zfuctone;
 
-import com.github.retrooper.packetevents.PacketEvents;
 import com.zfettostudios.zfuctone.model.constant.BuildConstant;
 import com.zfettostudios.zfuctone.model.constant.type.PlatformType;
 import com.zfettostudios.zfuctone.library.BukkitLibraryManager;
 import com.zfettostudios.zfuctone.library.LibraryManager;
-import com.zfettostudios.zfuctone.provider.FactoryProviderImpl;
+import com.zfettostudios.zfuctone.provider.MinecraftFactoryProvider;
+import com.zfettostudios.zfuctone.provider.MinecraftPacketProvider;
 import com.zfettostudios.zfuctone.resolver.ReflectionResolver;
 import com.zfettostudios.zfuctone.resolver.ReflectionResolverImpl;
 import io.github.retrooper.packetevents.factory.spigot.SpigotPacketEventsBuilder;
@@ -33,13 +33,12 @@ public class BukkitLoader extends JavaPlugin {
     @Override
     public void onLoad() {
         try {
-            FactoryProviderImpl.init();
+            MinecraftFactoryProvider.init();
 
             libraryManager = new BukkitLibraryManager(getDataPathInLoad(), platformType);
             libraryManager.enable();
 
-            PacketEvents.setAPI(SpigotPacketEventsBuilder.build(this));
-            PacketEvents.getAPI().load();
+            MinecraftPacketProvider.set(SpigotPacketEventsBuilder.build(this));
 
             loaded = true;
         } catch (RuntimeException | LinkageError e) {
