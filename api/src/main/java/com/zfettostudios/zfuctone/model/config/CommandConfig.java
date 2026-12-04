@@ -8,6 +8,7 @@ import com.zfettostudios.zfuctone.annotation.config.FilePath;
 import com.zfettostudios.zfuctone.model.config.setting.CooldownSetting;
 import com.zfettostudios.zfuctone.model.config.setting.EnableSetting;
 import com.zfettostudios.zfuctone.model.config.setting.SoundSetting;
+import com.zfettostudios.zfuctone.model.value.destination.Destination;
 
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
@@ -38,6 +39,7 @@ public class CommandConfig implements EnableSetting {
         public static class Reload implements EnableSetting {
             private Boolean enable = true;
             private final List<String> aliases = new CopyOnWriteArrayList<>();
+            private Destination destination = Destination.DEFAULT;
             private final CooldownSetting cooldown = new CooldownSetting();
             private final SoundSetting sound = new SoundSetting();
 

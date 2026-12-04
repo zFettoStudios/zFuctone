@@ -13,6 +13,12 @@ public record HeadText(
     long lifeTime,
     @NonNull Modern modern
 ) implements Destination {
+    public static final HeadText DEFAULT = new HeadText();
+
+    public HeadText() {
+        this(false, false, false, false, 0, 1, 16.0, 0L, new Modern());
+    }
+
     @Override
     public @NonNull Type type() {
         return Type.HEAD_TEXT;
@@ -24,7 +30,7 @@ public record HeadText(
         boolean seeThrough,
         boolean disableSeeThroughWhenSneaking,
         @NonNull String background,
-        int animationTime,
+        long animationTime,
         float offsetX,
         float offsetY,
         float offsetZ,
@@ -33,6 +39,11 @@ public record HeadText(
         float space,
         @NonNull Billboard billboard
     ) {
+
+        public Modern() {
+            this(false, false, false, false, "#00000040", 0, 0f, 0f, 0f, 1f, false, 0f, Billboard.CENTER);
+        }
+
         public enum Billboard {
             FIXED,
             VERTICAL,

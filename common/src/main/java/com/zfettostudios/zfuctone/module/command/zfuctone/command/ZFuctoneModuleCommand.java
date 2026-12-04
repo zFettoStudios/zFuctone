@@ -5,8 +5,6 @@ import lombok.experimental.UtilityClass;
 import com.zfettostudios.zfuctone.dispatcher.GetMessage;
 import com.zfettostudios.zfuctone.exception.ReloadException;
 import com.zfettostudios.zfuctone.model.constant.command.CommandArgumentName;
-import com.zfettostudios.zfuctone.model.value.destination.Destination;
-import com.zfettostudios.zfuctone.model.value.destination.DestinationImpl;
 import com.zfettostudios.zfuctone.module.command.ModuleCommand;
 import com.zfettostudios.zfuctone.module.command.zfuctone.ZFuctoneModule;
 import com.zfettostudios.zfuctone.platform.entity.PlatformPlayer;
@@ -44,13 +42,13 @@ public class ZFuctoneModuleCommand extends ModuleCommand {
 
                 messageDispatcher.get().dispatch(sender, GetMessage.ofLocalization(localization ->
                     localization.command().zfuctone().reload().asString()),
-                    new DestinationImpl(Destination.Type.CHAT), sender);
+                    module.get().config().reload().destination(), sender);
             } catch (ReloadException e) {
                 ZFuctoneProvider.get().logger().warn("Reload failed: {}", e.getMessage());
 
                 messageDispatcher.get().dispatch(sender, GetMessage.ofLocalization(localization ->
                     localization.command().zfuctone().failedReload().asString()),
-                    new DestinationImpl(Destination.Type.CHAT), sender);
+                    module.get().config().reload().destination(), sender);
             }
         }
     }

@@ -7,8 +7,6 @@ import com.zfettostudios.zfuctone.annotation.event.EventHandler;
 import com.zfettostudios.zfuctone.dispatcher.GetMessage;
 import com.zfettostudios.zfuctone.dispatcher.MessageDispatcher;
 import com.zfettostudios.zfuctone.model.event.player.PlayerJoinEvent;
-import com.zfettostudios.zfuctone.model.value.destination.Destination;
-import com.zfettostudios.zfuctone.model.value.destination.DestinationImpl;
 import com.zfettostudios.zfuctone.module.message.join.JoinModule;
 import com.zfettostudios.zfuctone.util.lazy.LazyInstance;
 
@@ -23,6 +21,8 @@ public class JoinModuleListener {
 
         event.removeJoinMessage();
 
-        messageDispatcher.get().dispatchEveryone(event.player(), GetMessage.ofLocalization(localization -> localization.message().join().format().asString()), new DestinationImpl(Destination.Type.CHAT));
+        messageDispatcher.get().dispatchEveryone(event.player(),
+            GetMessage.ofLocalization(localization -> localization.message().join().format().asString()),
+            joinModule.config().destination());
     }
 }

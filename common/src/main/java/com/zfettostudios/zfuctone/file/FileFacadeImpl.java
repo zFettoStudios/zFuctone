@@ -11,6 +11,7 @@ import com.fasterxml.jackson.annotation.PropertyAccessor;
 import com.zfettostudios.zfuctone.ZFuctone;
 import com.zfettostudios.zfuctone.annotation.config.FilePath;
 import com.zfettostudios.zfuctone.file.deserializer.BooleanDeserializer;
+import com.zfettostudios.zfuctone.file.deserializer.DestinationDeserializer;
 import com.zfettostudios.zfuctone.file.deserializer.ListDeserializer;
 import com.zfettostudios.zfuctone.file.deserializer.MapDeserializer;
 import com.zfettostudios.zfuctone.file.deserializer.SetDeserializer;
@@ -18,6 +19,7 @@ import com.zfettostudios.zfuctone.file.deserializer.StringDeserializer;
 import com.zfettostudios.zfuctone.file.deserializer.TimeUnitDeserializer;
 import com.zfettostudios.zfuctone.file.deserializer.ValueStringDeserializer;
 import com.zfettostudios.zfuctone.file.handler.LoggingProblemHandler;
+import com.zfettostudios.zfuctone.file.serializer.DestinationSerializer;
 import com.zfettostudios.zfuctone.file.serializer.TimeUnitSerializer;
 import com.zfettostudios.zfuctone.file.serializer.ValueStringSerializer;
 import com.zfettostudios.zfuctone.model.config.CommandConfig;
@@ -29,6 +31,7 @@ import com.zfettostudios.zfuctone.model.config.MessageConfig;
 import com.zfettostudios.zfuctone.model.config.PermissionConfig;
 import com.zfettostudios.zfuctone.model.constant.type.LocalizationType;
 import com.zfettostudios.zfuctone.model.file.FilePack;
+import com.zfettostudios.zfuctone.model.value.destination.Destination;
 import com.zfettostudios.zfuctone.model.value.string.ValueString;
 import com.zfettostudios.zfuctone.resolver.ReflectionResolver;
 import com.zfettostudios.zfuctone.util.lazy.LazyInstance;
@@ -235,9 +238,11 @@ public class FileFacadeImpl implements FileFacade {
                 .addDeserializer(Set.class, new SetDeserializer())
                 .addDeserializer(Map.class, new MapDeserializer())
                 .addDeserializer(ValueString.class, new ValueStringDeserializer())
+                .addDeserializer(Destination.class, new DestinationDeserializer())
 
                 .addSerializer(TimeUnit.class, new TimeUnitSerializer())
                 .addSerializer(ValueString.class, new ValueStringSerializer())
+                .addSerializer(Destination.class, new DestinationSerializer())
             );
 
         Set<Class<?>> visited = new HashSet<>();

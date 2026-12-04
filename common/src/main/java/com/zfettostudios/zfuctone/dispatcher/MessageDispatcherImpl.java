@@ -92,7 +92,7 @@ public class MessageDispatcherImpl implements MessageDispatcher {
                     case TAB_FOOTER -> recipient.sendTabFooter(component);
                     case TOAST -> {
                         if (destination instanceof Toast toast)
-                            recipient.sendToast(component, formatPlaceholders(sender, toast.subtext()), toast);
+                            recipient.sendToast(component, formatPlaceholders(sender, toast.description()), toast);
                     }
                 }
             });

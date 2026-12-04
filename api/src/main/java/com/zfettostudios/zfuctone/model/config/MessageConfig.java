@@ -6,6 +6,7 @@ import lombok.experimental.Accessors;
 
 import com.zfettostudios.zfuctone.annotation.config.FilePath;
 import com.zfettostudios.zfuctone.model.config.setting.EnableSetting;
+import com.zfettostudios.zfuctone.model.value.destination.Destination;
 
 @Getter
 @Setter
@@ -28,11 +29,13 @@ public class MessageConfig implements EnableSetting {
     @Setter
     public static class Join implements EnableSetting {
         private Boolean enable = true;
+        private Destination destination = Destination.DEFAULT;
     }
 
     @Getter
     @Setter
     public static class Quit implements EnableSetting {
         private Boolean enable = true;
+        private Destination destination = Destination.DEFAULT;
     }
 }
