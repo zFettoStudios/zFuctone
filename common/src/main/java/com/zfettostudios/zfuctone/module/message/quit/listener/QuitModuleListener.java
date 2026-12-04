@@ -7,6 +7,8 @@ import com.zfettostudios.zfuctone.annotation.event.EventHandler;
 import com.zfettostudios.zfuctone.dispatcher.GetMessage;
 import com.zfettostudios.zfuctone.dispatcher.MessageDispatcher;
 import com.zfettostudios.zfuctone.model.event.player.PlayerQuitEvent;
+import com.zfettostudios.zfuctone.model.value.destination.Destination;
+import com.zfettostudios.zfuctone.model.value.destination.DestinationImpl;
 import com.zfettostudios.zfuctone.module.message.quit.QuitModule;
 import com.zfettostudios.zfuctone.util.lazy.LazyInstance;
 
@@ -21,6 +23,6 @@ public class QuitModuleListener {
 
         event.removeQuitMessage();
 
-        messageDispatcher.get().dispatchEveryone(event.player(), GetMessage.ofLocalization(localization -> localization.message().quit().format().asString()));
+        messageDispatcher.get().dispatchEveryone(event.player(), GetMessage.ofLocalization(localization -> localization.message().quit().format().asString()), new DestinationImpl(Destination.Type.CHAT));
     }
 }

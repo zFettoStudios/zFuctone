@@ -6,7 +6,6 @@ import lombok.experimental.Accessors;
 
 import com.zfettostudios.zfuctone.annotation.config.FilePath;
 import com.zfettostudios.zfuctone.model.config.setting.CooldownSetting;
-import com.zfettostudios.zfuctone.model.config.setting.DestinationSetting;
 import com.zfettostudios.zfuctone.model.config.setting.EnableSetting;
 import com.zfettostudios.zfuctone.model.config.setting.SoundSetting;
 
@@ -26,7 +25,6 @@ public class CommandConfig implements EnableSetting {
     public static class ZFuctone implements EnableSetting {
         private Boolean enable = true;
         private final List<String> aliases = new CopyOnWriteArrayList<>();
-        private final DestinationSetting destination = DestinationSetting.builder().type(DestinationSetting.Type.CHAT).build();
         private final CooldownSetting cooldown = new CooldownSetting();
         private final SoundSetting sound = new SoundSetting();
         private final Reload reload = new Reload();
@@ -40,7 +38,6 @@ public class CommandConfig implements EnableSetting {
         public static class Reload implements EnableSetting {
             private Boolean enable = true;
             private final List<String> aliases = new CopyOnWriteArrayList<>();
-            private final DestinationSetting destination = DestinationSetting.builder().type(DestinationSetting.Type.CHAT).build();
             private final CooldownSetting cooldown = new CooldownSetting();
             private final SoundSetting sound = new SoundSetting();
 

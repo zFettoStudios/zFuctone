@@ -1,8 +1,8 @@
-package com.zfettostudios.zfuctone.model.value;
+package com.zfettostudios.zfuctone.model.value.destination;
 
 import org.jspecify.annotations.NonNull;
 
-public interface DestinationValue {
+public interface Destination {
     @NonNull Type type();
 
     enum Type {

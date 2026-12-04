@@ -53,6 +53,10 @@ import com.zfettostudios.zfuctone.platform.registry.ListenerRegistryImpl;
 import com.zfettostudios.zfuctone.platform.registry.PermissionRegistry;
 import com.zfettostudios.zfuctone.platform.registry.PlaceholderRegistry;
 import com.zfettostudios.zfuctone.platform.registry.PlaceholderRegistryImpl;
+import com.zfettostudios.zfuctone.platform.render.ActionBarRender;
+import com.zfettostudios.zfuctone.platform.render.ActionBarRenderImpl;
+import com.zfettostudios.zfuctone.provider.RenderProvider;
+import com.zfettostudios.zfuctone.provider.RenderProviderImpl;
 import com.zfettostudios.zfuctone.provider.ZFuctoneProvider;
 import com.zfettostudios.zfuctone.library.LibraryManager;
 import com.zfettostudios.zfuctone.resolver.ReflectionResolver;
@@ -83,6 +87,7 @@ public abstract class ZFuctoneImpl implements ZFuctone {
     protected final PlaceholderRegistry placeholderRegistry;
     protected final ListenerRegistry listenerRegistry;
     protected final CommandRegistry commandRegistry;
+    protected final RenderProvider renderProvider;
 
     @Getter(AccessLevel.NONE)
     protected final Builder builder;
@@ -115,6 +120,8 @@ public abstract class ZFuctoneImpl implements ZFuctone {
         placeholderRegistry = new PlaceholderRegistryImpl();
         listenerRegistry = new ListenerRegistryImpl();
         commandRegistry = builder.buildCommandRegistry();
+
+        renderProvider = new RenderProviderImpl();
 
         playerService = new PlatformPlayerServiceImpl();
         messageDispatcher = new MessageDispatcherImpl();

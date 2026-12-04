@@ -25,6 +25,7 @@ import org.jspecify.annotations.NonNull;
 
 import java.util.UUID;
 
+@Getter
 @RequiredArgsConstructor
 public class PlatformPlayerImpl implements PlatformPlayer {
     private static final LazyInstance<PlatformPlayerAdapter> playerAdapter = LazyInstance.builder(PlatformPlayerAdapter.class).get(ZFuctone::playerAdapter).build();
@@ -34,11 +35,12 @@ public class PlatformPlayerImpl implements PlatformPlayer {
     private static final LazyInstance<LuckPermsModule> luckPermsModule = LazyInstance.builder(LuckPermsModule.class).get(zfuctone -> zfuctone.moduleController().get(LuckPermsModule.class)).build();
     private static final LazyInstance<GeyserModule> geyserModule = LazyInstance.builder(GeyserModule.class).get(zfuctone -> zfuctone.moduleController().get(GeyserModule.class)).build();
 
-    @Getter
     @Accessors(fluent = true)
     private final UUID uuid;
-    @Getter @Setter private String displayNickname;
-    @Getter private final Object rawPlayer;
+    @Setter
+    private String displayNickname;
+    private final Object rawPlayer;
+    @Accessors(fluent = true)
     private final User user;
 
     @Override

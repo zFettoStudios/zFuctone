@@ -100,6 +100,8 @@ subprojects {
         compileOnly libraries.integration.luckperms
         //compileOnly libraries.integration.skinsrestorer
         compileOnly libraries.integration.miniplaceholders
+
+        compileOnly libraries.netty
     }
 
     tasks.withType(JavaCompile).configureEach {

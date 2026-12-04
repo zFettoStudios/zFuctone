@@ -1,5 +1,6 @@
 package com.zfettostudios.zfuctone.factory;
 
+import com.zfettostudios.zfuctone.model.value.destination.Destination;
 import com.zfettostudios.zfuctone.model.value.PlaceholderContext;
 import com.zfettostudios.zfuctone.model.value.string.ValueString;
 import com.zfettostudios.zfuctone.module.integration.IntegrationHook;
@@ -16,4 +17,6 @@ public interface ModelFactory {
     @NonNull ValueString buildValueString(@NonNull List<String> list);
 
     @NonNull IntegrationHook<?> emptyIntegrationHook();
+
+    @NonNull Destination buildDestinationValue(Destination.@NonNull Type type);
 }

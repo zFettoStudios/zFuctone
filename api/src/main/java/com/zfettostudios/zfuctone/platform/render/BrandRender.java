@@ -1,0 +1,9 @@
+package com.zfettostudios.zfuctone.platform.render;
+
+import com.zfettostudios.zfuctone.platform.entity.PlatformPlayer;
+import net.kyori.adventure.text.Component;
+import org.jspecify.annotations.NonNull;
+
+public interface BrandRender {
+    @NonNull BrandRender render(@NonNull PlatformPlayer recipient, @NonNull Component component);
+}

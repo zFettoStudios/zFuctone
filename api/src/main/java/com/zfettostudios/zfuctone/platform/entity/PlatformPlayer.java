@@ -1,5 +1,6 @@
 package com.zfettostudios.zfuctone.platform.entity;
 
+import com.github.retrooper.packetevents.protocol.player.User;
 import com.zfettostudios.zfuctone.model.constant.minecraft.player.PlayerGameMode;
 import com.zfettostudios.zfuctone.model.constant.minecraft.player.PlayerEdition;
 import com.zfettostudios.zfuctone.provider.FactoryProvider;
@@ -43,6 +44,8 @@ public interface PlatformPlayer extends Audience {
     @NonNull PlayerEdition getEdition();
 
     @NonNull String getDisplayEdition();
+
+    @NonNull User user();
 
     boolean isOperator();
 

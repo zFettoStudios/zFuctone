@@ -3,6 +3,7 @@ package com.zfettostudios.zfuctone.logging;
 import lombok.Getter;
 import lombok.experimental.Accessors;
 
+import com.github.retrooper.packetevents.protocol.player.User;
 import com.zfettostudios.zfuctone.model.constant.minecraft.player.PlayerEdition;
 import com.zfettostudios.zfuctone.model.constant.minecraft.player.PlayerGameMode;
 import com.zfettostudios.zfuctone.platform.entity.PlatformPlayer;
@@ -24,7 +25,13 @@ public class ZLoggerImpl implements ZLogger {
     @Getter
     private final UUID uuid = UUID.randomUUID();
     private final ComponentLogger logger = ComponentLogger.logger("");
-    private final LazyInstance<Config.Logger> config = LazyInstance.builder(Config.Logger.class).get(zfuctone -> zfuctone.fileFacade().config().logger()).build();
+    private final LazyInstance<Config.Logger> config = LazyInstance.builder(Config.Logger.class)
+        .get(zfuctone -> {
+            if (zfuctone == null || zfuctone.fileFacade() == null) return new Config.Logger();
+
+            return zfuctone.fileFacade().config().logger();
+        })
+        .build();
 
     @Override
     public @NonNull ZLogger logEnabling() {
@@ -153,6 +160,11 @@ public class ZLoggerImpl implements ZLogger {
     @Override
     public @NonNull String getDisplayEdition() {
         return "";
+    }
+
+    @Override
+    public @NonNull User user() {
+        return null;
     }
 
     @Override

@@ -4,6 +4,7 @@ ext.libraries = [
     libby: "net.flectone:libby-core:$libby_version",
     nanojson: "com.grack:nanojson:$nanojson_version",
     caffeine: "com.github.ben-manes.caffeine:caffeine:$caffeine_version",
+    netty: "io.netty:netty-all:$netty_version",
 
     asm: [
         core: "org.ow2.asm:asm:$asm_version",

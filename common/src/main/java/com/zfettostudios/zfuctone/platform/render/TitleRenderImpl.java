@@ -1,0 +1,17 @@
+package com.zfettostudios.zfuctone.platform.render;
+
+import com.zfettostudios.zfuctone.model.value.destination.Times;
+import com.zfettostudios.zfuctone.platform.entity.PlatformPlayer;
+import net.kyori.adventure.text.Component;
+import org.jspecify.annotations.NonNull;
+
+public class TitleRenderImpl implements TitleRender {
+    @Override
+    public @NonNull TitleRender render(@NonNull PlatformPlayer recipient, @NonNull Component title,
+                                       @NonNull Component subTitle, @NonNull Times times) {
+        recipient.user().sendTitle(title, subTitle, Math.toIntExact(times.fadeIn()),
+            Math.toIntExact(times.stay()), Math.toIntExact(times.fadeOut()));
+
+        return this;
+    }
+}

@@ -14,6 +14,8 @@ import com.zfettostudios.zfuctone.platform.registry.ListenerRegistry;
 import com.zfettostudios.zfuctone.platform.registry.PermissionRegistry;
 import com.zfettostudios.zfuctone.platform.registry.PlaceholderRegistry;
 import com.zfettostudios.zfuctone.library.LibraryManager;
+import com.zfettostudios.zfuctone.platform.render.ActionBarRender;
+import com.zfettostudios.zfuctone.provider.RenderProvider;
 import com.zfettostudios.zfuctone.resolver.ReflectionResolver;
 import com.zfettostudios.zfuctone.scheduler.TaskScheduler;
 import com.zfettostudios.zfuctone.service.PlatformPlayerService;
@@ -57,4 +59,6 @@ public interface ZFuctone extends Toggleable<ZFuctone> {
     @NonNull CommandRegistry commandRegistry();
 
     boolean isEnable();
+
+    @NonNull RenderProvider renderProvider();
 }
