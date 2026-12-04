@@ -8,6 +8,7 @@ import com.github.retrooper.packetevents.protocol.player.User;
 import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerDisconnect;
 import com.zfettostudios.zfuctone.model.constant.minecraft.player.PlayerEdition;
 import com.zfettostudios.zfuctone.model.constant.type.LocalizationType;
+import com.zfettostudios.zfuctone.model.value.string.ValueString;
 import net.kyori.adventure.text.Component;
 import org.jspecify.annotations.NonNull;
 
@@ -74,11 +75,13 @@ public class MinecraftPlatformPlayer extends PlatformPlayerImpl {
         if (version == null) {
             int protocolVersion = getProtocolVersion();
 
-            version = fileFacade.get().localizationOrDefault(getLocale(), LocalizationType.PLAYER)
-                .message().player().version().java().get(protocolVersion).asString();
+            ValueString valueString = fileFacade.get().localizationOrDefault(getLocale(), LocalizationType.PLAYER)
+                .message().player().version().java().get(protocolVersion);
+
+            if (valueString != null) version = valueString.asString();
         }
 
-        return version;
+        return version != null ? version : getVersion();
     }
 
     @Override
@@ -92,7 +95,10 @@ public class MinecraftPlatformPlayer extends PlatformPlayerImpl {
         String edition = floodgateModule.get().getDisplayEdition(this);
         if (edition != null) return edition;
 
-        return fileFacade.get().localizationOrDefault(getLocale(), LocalizationType.PLAYER).message().player().edition().java().asString();
+        ValueString valueString = fileFacade.get().localizationOrDefault(getLocale(), LocalizationType.PLAYER).message().player().edition().java();
+        if (valueString != null) return valueString.asString();
+
+        return getEdition().name();
     }
 
     @Override
