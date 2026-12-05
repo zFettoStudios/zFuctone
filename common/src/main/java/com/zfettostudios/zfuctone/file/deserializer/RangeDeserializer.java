@@ -16,7 +16,7 @@ public class RangeDeserializer extends ValueDeserializer<Range> {
         JsonToken token = parser.currentToken();
 
         if (token == JsonToken.VALUE_STRING) {
-            Range.Type scopeType = parseScopeType(parser.getString());
+            Range.Type scopeType = parseType(parser.getString());
             if (scopeType != null) return new Range(scopeType, null, 0);
 
             return Range.DEFAULT;
@@ -29,7 +29,7 @@ public class RangeDeserializer extends ValueDeserializer<Range> {
             JsonNode node = context.readTree(parser);
             if (node == null || !node.isObject()) return null;
 
-            Range.Type type = parseType(node.path("type"), context);
+            Range.Type type = parseType(node.path("type").asString());
             if (type == null) return null;
 
             if (type == Range.Type.BLOCKS)
@@ -48,24 +48,13 @@ public class RangeDeserializer extends ValueDeserializer<Range> {
         return null;
     }
 
-    private Range.Type parseScopeType(String raw) {
+    private Range.Type parseType(String raw) {
         if (raw == null || raw.isBlank()) return null;
 
-        return switch (raw.trim().toUpperCase(Locale.ROOT)) {
-            case "PROXY" -> Range.Type.PROXY;
-            case "SERVER" -> Range.Type.SERVER;
-            case "PLAYER" -> Range.Type.PLAYER;
-            default -> null;
-        };
-    }
-
-    private Range.Type parseType(JsonNode typeNode, DeserializationContext context) {
-        if (typeNode == null || typeNode.isMissingNode() || typeNode.isNull()) return null;
-
         try {
-            return context.readTreeAsValue(typeNode, Range.Type.class);
-        } catch (JacksonException _) {
-            return parseScopeType(typeNode.asString(null));
+            return Range.Type.valueOf(raw.trim().toUpperCase(Locale.ROOT));
+        } catch (IllegalArgumentException _) {
+            return null;
         }
     }
 }
