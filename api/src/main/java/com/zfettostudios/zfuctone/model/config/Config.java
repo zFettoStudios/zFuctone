@@ -79,17 +79,17 @@ public class Config {
         public static class PoolSettings {
             private Integer maxSize = 10;
             private Integer minIdle = 10;
-            private TimeSetting maxLifetime = new TimeSetting(1800000L, TimeUnit.MILLISECONDS);
-            private TimeSetting keepaliveTime = new TimeSetting(0L, TimeUnit.MILLISECONDS);
-            private TimeSetting timeout = new TimeSetting(5000L, TimeUnit.MILLISECONDS);
+            private final TimeSetting maxLifetime = new TimeSetting(1800000L, TimeUnit.MILLISECONDS);
+            private final TimeSetting keepaliveTime = new TimeSetting(0L, TimeUnit.MILLISECONDS);
+            private final TimeSetting timeout = new TimeSetting(5000L, TimeUnit.MILLISECONDS);
         }
     }
 
     @Getter
     @Setter
     public static class Executor {
-        private Integer maxPoolSize = 50;
-        private TimeSetting shutdownTimeout = new TimeSetting(5L, TimeUnit.SECONDS);
+        private Integer maxPoolSize = 100;
+        private final TimeSetting shutdownTimeout = new TimeSetting(5L, TimeUnit.SECONDS);
     }
 
     @Getter
