@@ -29,58 +29,31 @@ public class MinecraftToastRender implements ToastRender {
         if (recipient.isConsole() || ((MinecraftPlatformPlayer) recipient).user().getChannel() == null) return this;
 
         ItemType itemType = ItemTypes.getByName(toast.icon());
-        ItemStack itemStack = ItemStack.builder()
-            .type(itemType == null ? ItemTypes.DIAMOND : itemType)
-            .build();
 
         AdvancementDisplay advancementDisplay = new AdvancementDisplay(
-            title,
-            Component.empty(),
-            itemStack,
+            title, Component.empty(),
+            ItemStack.builder().type(itemType == null ? ItemTypes.DIAMOND : itemType).build(),
             AdvancementType.valueOf(toast.style().name()),
-            null,
-            true,
-            false,
-            0.0f,
-            0.0f
-        );
+            null, true, false, 0.0f, 0.0f);
 
         String criterionName = "trigger";
         List<String> criteria = List.of(criterionName);
 
         ResourceLocation advancementId = ResourceLocation.minecraft(UUID.randomUUID().toString());
-        Advancement advancement = new Advancement(
-            null,
-            advancementDisplay,
-            criteria,
-            List.of(criteria),
-            false
-        );
-
-        List<AdvancementHolder> advancementHolders = List.of(new AdvancementHolder(advancementId, advancement));
 
         Map<String, AdvancementProgress.CriterionProgress> progressMap = new ConcurrentHashMap<>();
         progressMap.put(criterionName, new AdvancementProgress.CriterionProgress(System.currentTimeMillis()));
 
-        AdvancementProgress progress = new AdvancementProgress(progressMap);
-
-        WrapperPlayServerUpdateAdvancements showPacket = new WrapperPlayServerUpdateAdvancements(
-            false,
-            advancementHolders,
-            Set.of(),
-            Map.of(advancementId, progress),
-            true
-        );
+        WrapperPlayServerUpdateAdvancements showPacket = new WrapperPlayServerUpdateAdvancements(false,
+            List.of(new AdvancementHolder(advancementId,
+                new Advancement(null, advancementDisplay, criteria,
+                    List.of(criteria), false))),
+            Set.of(), Map.of(advancementId, new AdvancementProgress(progressMap)), true);
 
         ((MinecraftPlatformPlayer) recipient).user().sendPacket(showPacket);
 
         WrapperPlayServerUpdateAdvancements removePacket = new WrapperPlayServerUpdateAdvancements(
-            false,
-            List.of(),
-            Set.of(advancementId),
-            Map.of(),
-            false
-        );
+            false, List.of(), Set.of(advancementId), Map.of(), false);
 
         ((MinecraftPlatformPlayer) recipient).user().sendPacket(removePacket);
 

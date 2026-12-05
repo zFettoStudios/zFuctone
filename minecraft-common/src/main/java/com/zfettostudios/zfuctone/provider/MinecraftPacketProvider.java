@@ -25,6 +25,10 @@ public class MinecraftPacketProvider {
             .debug(false);
     }
 
+    public void terminate() {
+        PacketEvents.getAPI().terminate();
+    }
+
     public static MinecraftPacketProvider get() {
         return instance;
     }

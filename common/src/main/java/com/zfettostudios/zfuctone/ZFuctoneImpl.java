@@ -165,6 +165,8 @@ public abstract class ZFuctoneImpl implements ZFuctone {
 
         logger.logDisabled();
 
+        minecraftDisable();
+
         isEnable = false;
         return this;
     }
@@ -207,6 +209,8 @@ public abstract class ZFuctoneImpl implements ZFuctone {
     protected abstract void unregisterListeners();
 
     protected abstract void registerTaskScheduler();
+
+    protected abstract void minecraftDisable();
 
     protected void registerModules() {
         moduleController.register(ViaVersionModule.class, new ViaVersionModuleImpl());

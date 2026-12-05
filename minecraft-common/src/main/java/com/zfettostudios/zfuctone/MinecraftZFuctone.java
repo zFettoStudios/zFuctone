@@ -16,6 +16,11 @@ public abstract class MinecraftZFuctone extends ZFuctoneImpl {
         super(reflectionResolver, platformType, libraryManager);
     }
 
+    @Override
+    protected void minecraftDisable() {
+        MinecraftPacketProvider.get().terminate();
+    }
+
     public abstract static class MinecraftBuilder extends ZFuctoneImpl.Builder {
         @Override
         protected RenderProvider buildRenderProvider() {
