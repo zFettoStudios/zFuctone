@@ -6,6 +6,7 @@ import com.zfettostudios.zfuctone.model.value.Range;
 import com.zfettostudios.zfuctone.platform.registry.ListenerRegistry;
 import com.zfettostudios.zfuctone.platform.adapter.PlatformPlayerAdapter;
 import com.zfettostudios.zfuctone.platform.entity.PlatformPlayer;
+import com.zfettostudios.zfuctone.provider.ZFuctoneProvider;
 import com.zfettostudios.zfuctone.service.listener.PlatformPlayerServiceListener;
 import com.zfettostudios.zfuctone.util.lazy.LazyInstance;
 import org.jspecify.annotations.NonNull;
@@ -80,13 +81,13 @@ public class PlatformPlayerServiceImpl implements PlatformPlayerService {
     @Override
     public @NonNull PlatformPlayer[] getPlayers(@NonNull PlatformPlayer sender, @NonNull Range range) {
         return switch (range.type()) {
-            case PROXY, SERVER -> platformPlayers.values().toArray(ValueConstant.ARRAY_PLAYER_EMPTY);
-            case PLAYER -> new PlatformPlayer[]{sender};
+            case PROXY, SERVER -> platformPlayers.values().toArray(new PlatformPlayer[]{ZFuctoneProvider.get().logger()});
+            case PLAYER -> new PlatformPlayer[]{sender, ZFuctoneProvider.get().logger()};
 
             case PERMISSION -> {
                 String permission = range.value();
                 if (permission == null || permission.isEmpty())
-                    yield platformPlayers.values().toArray(ValueConstant.ARRAY_PLAYER_EMPTY);
+                    yield platformPlayers.values().toArray(new PlatformPlayer[]{ZFuctoneProvider.get().logger()});
 
                 yield filterPlayers(player -> player.hasPermission(permission));
             }
@@ -94,7 +95,7 @@ public class PlatformPlayerServiceImpl implements PlatformPlayerService {
             case WORLD_NAME -> {
                 String worldName = range.value();
                 if (worldName == null || worldName.isEmpty())
-                    yield platformPlayers.values().toArray(ValueConstant.ARRAY_PLAYER_EMPTY);
+                    yield platformPlayers.values().toArray(new PlatformPlayer[]{ZFuctoneProvider.get().logger()});
 
                 yield filterPlayers(player -> worldName.equals(player.getWorldName()));
             }
@@ -102,14 +103,14 @@ public class PlatformPlayerServiceImpl implements PlatformPlayerService {
             case WORLD_TYPE -> {
                 String worldType = range.value();
                 if (worldType == null || worldType.isEmpty())
-                    yield platformPlayers.values().toArray(ValueConstant.ARRAY_PLAYER_EMPTY);
+                    yield platformPlayers.values().toArray(new PlatformPlayer[]{ZFuctoneProvider.get().logger()});
 
                 yield filterPlayers(player -> worldType.equals(player.getWorldEnvironment()));
             }
 
             case BLOCKS -> {
                 int blocks = range.blocks();
-                if (blocks <= 0) yield ValueConstant.ARRAY_PLAYER_EMPTY;
+                if (blocks <= 0) yield new PlatformPlayer[]{ZFuctoneProvider.get().logger()};
 
                 yield filterPlayers(player -> checkDistance(sender, player, blocks));
             }
@@ -122,8 +123,8 @@ public class PlatformPlayerServiceImpl implements PlatformPlayerService {
         for (PlatformPlayer player : platformPlayers.values())
             if (predicate.test(player)) matched.add(player);
 
-        return matched.isEmpty() ? ValueConstant.ARRAY_PLAYER_EMPTY :
-            matched.toArray(ValueConstant.ARRAY_PLAYER_EMPTY);
+        return matched.isEmpty() ? new PlatformPlayer[]{ZFuctoneProvider.get().logger()} :
+            matched.toArray(new PlatformPlayer[]{ZFuctoneProvider.get().logger()});
     }
 
     private boolean checkDistance(@NonNull PlatformPlayer first, @NonNull PlatformPlayer second, int range) {
