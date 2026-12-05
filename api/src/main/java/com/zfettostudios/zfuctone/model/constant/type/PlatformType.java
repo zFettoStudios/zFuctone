@@ -1,7 +1,7 @@
 package com.zfettostudios.zfuctone.model.constant.type;
 
 import lombok.Getter;
-import lombok.NonNull;
+import org.jspecify.annotations.NonNull;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.Accessors;
 

@@ -1,6 +1,6 @@
 package com.zfettostudios.zfuctone.provider;
 
-import lombok.NonNull;
+import org.jspecify.annotations.NonNull;
 import lombok.experimental.UtilityClass;
 
 import com.zfettostudios.zfuctone.ZFuctone;
