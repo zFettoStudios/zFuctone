@@ -31,10 +31,10 @@ public class MessageDispatcherImpl implements MessageDispatcher {
     public @NonNull MessageDispatcher dispatch(@NonNull PlatformPlayer sender, @NonNull GetMessage getMessage,
                                                @NonNull Destination destination, @NonNull Range range,
                                                @NonNull PlatformPlayer... recipients) {
-        for (PlatformPlayer recipient : recipients) {
-            if (recipient.isPlayer()) dispatchAsyncToPlayer(sender, recipient, getMessage, destination);
-            else logger.get().info(formatPlaceholders(sender, getMessage.apply(logger.get())));
-        }
+        taskScheduler.get().runAsync(() -> {
+            for (PlatformPlayer recipient : recipients)
+                dispatchAsyncToPlayer(sender, recipient, getMessage, destination, range);
+        });
 
         return this;
     }
@@ -42,28 +42,32 @@ public class MessageDispatcherImpl implements MessageDispatcher {
     @Override
     public @NonNull MessageDispatcher dispatchEveryone(@NonNull PlatformPlayer sender, @NonNull GetMessage getMessage,
                                                        @NonNull Destination destination, @NonNull Range range) {
-        List<PlatformPlayer> recipients = playerService.get().getOnlinePlayers();
-
         taskScheduler.get().runAsync(() -> {
-            Component component = formatPlaceholders(sender, getMessage.apply(logger.get()));
-            if (component == null) {
-                logger.get().warn("The message component is null for the Console (check the localization configuration)");
-                return;
-            }
+            List<PlatformPlayer> recipients = playerService.get().getOnlinePlayers();
 
-            logger.get().info(component);
+            taskScheduler.get().runAsync(() -> {
+                Component component = formatPlaceholders(sender, getMessage.apply(logger.get()));
+                if (component == null) {
+                    logger.get().warn("The message component is null for the Console (check the localization configuration)");
+                    return;
+                }
+
+                logger.get().info(component);
+            });
+
+            for (PlatformPlayer recipient : recipients)
+                dispatchAsyncToPlayer(sender, recipient, getMessage, destination, range);
         });
-
-        for (PlatformPlayer recipient : recipients) dispatchAsyncToPlayer(sender, recipient, getMessage, destination);
 
         return this;
     }
 
-    private void dispatchAsyncToPlayer(PlatformPlayer sender, PlatformPlayer recipient, GetMessage getMessage, Destination destination) {
+    private void dispatchAsyncToPlayer(PlatformPlayer sender, PlatformPlayer recipient, GetMessage getMessage,
+                                       Destination destination, Range range) {
         taskScheduler.get().runAsync(() -> {
             String message = getMessage.apply(sender);
 
-            Component component = taskScheduler.get().runSync(() -> formatPlaceholders(sender, message)).join();
+            Component component = formatPlaceholders(sender, message);
 
             if (component == null) {
                 logger.get().warn("The message component is null for the recipient \"{}\" (check the localization configuration)",
@@ -103,6 +107,8 @@ public class MessageDispatcherImpl implements MessageDispatcher {
     private Component formatPlaceholders(PlatformPlayer sender, String message) {
         if (message == null || message.isEmpty()) return null;
 
-        return miniPlaceholders.get().setPlaceholders(sender, placeholderAPI.get().setPlaceholders(sender, message));
+        return taskScheduler.get().runSync(() ->
+            miniPlaceholders.get().setPlaceholders(sender,
+                placeholderAPI.get().setPlaceholders(sender, message))).join();
     }
 }
