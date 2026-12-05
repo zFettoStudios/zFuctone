@@ -120,6 +120,11 @@ public class VelocityPlayerAdapter implements PlatformPlayerAdapter {
         return "";
     }
 
+    @Override
+    public double distance(@NonNull Object first, @NonNull Object second) {
+        return -1;
+    }
+
     private @Nullable Player getPlayerFrom(Object object) {
         if (object instanceof Player player) return player;
         return null;

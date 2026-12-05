@@ -1,6 +1,7 @@
 package com.zfettostudios.zfuctone.platform.adapter;
 
 import com.zfettostudios.zfuctone.model.constant.minecraft.player.PlayerGameMode;
+import com.zfettostudios.zfuctone.platform.entity.PlatformPlayer;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
@@ -39,4 +40,6 @@ public interface PlatformPlayerAdapter {
     @NonNull String getWorldName(@NonNull Object platformPlayer);
 
     @NonNull String getWorldEnvironment(@NonNull Object platformPlayer);
+
+    double distance(@NonNull Object first, @NonNull Object second);
 }

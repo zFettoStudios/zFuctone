@@ -1,6 +1,8 @@
 package com.zfettostudios.zfuctone.service;
 
 import com.zfettostudios.zfuctone.ZFuctone;
+import com.zfettostudios.zfuctone.model.constant.ValueConstant;
+import com.zfettostudios.zfuctone.model.value.Range;
 import com.zfettostudios.zfuctone.platform.registry.ListenerRegistry;
 import com.zfettostudios.zfuctone.platform.adapter.PlatformPlayerAdapter;
 import com.zfettostudios.zfuctone.platform.entity.PlatformPlayer;
@@ -12,14 +14,17 @@ import org.jspecify.annotations.Nullable;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.concurrent.CopyOnWriteArraySet;
+import java.util.function.Predicate;
 
 public class PlatformPlayerServiceImpl implements PlatformPlayerService {
     private final Map<UUID, PlatformPlayer> platformPlayers = new ConcurrentHashMap<>();
     private final LazyInstance<PlatformPlayerAdapter> playerAdapter = LazyInstance.builder(PlatformPlayerAdapter.class).get(ZFuctone::playerAdapter).build();
     private final LazyInstance<ListenerRegistry> listenerRegistry = LazyInstance.builder(ListenerRegistry.class).get(ZFuctone::listenerRegistry).build();
-
     private final PlatformPlayerServiceListener listener = new PlatformPlayerServiceListener(this);
 
     @Override
@@ -70,6 +75,60 @@ public class PlatformPlayerServiceImpl implements PlatformPlayerService {
     @Override
     public @NonNull List<PlatformPlayer> getOnlinePlayers() {
         return List.copyOf(platformPlayers.values());
+    }
+
+    @Override
+    public @NonNull PlatformPlayer[] getPlayers(@NonNull PlatformPlayer sender, @NonNull Range range) {
+        return switch (range.type()) {
+            case PROXY, SERVER -> platformPlayers.values().toArray(ValueConstant.ARRAY_PLAYER_EMPTY);
+            case PLAYER -> new PlatformPlayer[]{sender};
+
+            case PERMISSION -> {
+                String permission = range.value();
+                if (permission == null || permission.isEmpty())
+                    yield platformPlayers.values().toArray(ValueConstant.ARRAY_PLAYER_EMPTY);
+
+                yield filterPlayers(player -> player.hasPermission(permission));
+            }
+
+            case WORLD_NAME -> {
+                String worldName = range.value();
+                if (worldName == null || worldName.isEmpty())
+                    yield platformPlayers.values().toArray(ValueConstant.ARRAY_PLAYER_EMPTY);
+
+                yield filterPlayers(player -> worldName.equals(player.getWorldName()));
+            }
+
+            case WORLD_TYPE -> {
+                String worldType = range.value();
+                if (worldType == null || worldType.isEmpty())
+                    yield platformPlayers.values().toArray(ValueConstant.ARRAY_PLAYER_EMPTY);
+
+                yield filterPlayers(player -> worldType.equals(player.getWorldEnvironment()));
+            }
+
+            case BLOCKS -> {
+                int blocks = range.blocks();
+                if (blocks <= 0) yield ValueConstant.ARRAY_PLAYER_EMPTY;
+
+                yield filterPlayers(player -> checkDistance(sender, player, blocks));
+            }
+        };
+    }
+
+    private @NonNull PlatformPlayer[] filterPlayers(Predicate<PlatformPlayer> predicate) {
+        List<PlatformPlayer> matched = new CopyOnWriteArrayList<>();
+
+        for (PlatformPlayer player : platformPlayers.values())
+            if (predicate.test(player)) matched.add(player);
+
+        return matched.isEmpty() ? ValueConstant.ARRAY_PLAYER_EMPTY :
+            matched.toArray(ValueConstant.ARRAY_PLAYER_EMPTY);
+    }
+
+    private boolean checkDistance(@NonNull PlatformPlayer first, @NonNull PlatformPlayer second, int range) {
+        double distance = playerAdapter.get().distance(first.getRawPlayer(), second.getRawPlayer());
+        return distance != -1.0 && distance <= range;
     }
 
     @Override

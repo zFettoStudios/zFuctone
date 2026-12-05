@@ -1,6 +1,7 @@
 package com.zfettostudios.zfuctone.service;
 
 import com.zfettostudios.zfuctone.model.lifecycle.Reloadable;
+import com.zfettostudios.zfuctone.model.value.Range;
 import com.zfettostudios.zfuctone.platform.entity.PlatformPlayer;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
@@ -22,4 +23,6 @@ public interface PlatformPlayerService extends Reloadable<PlatformPlayerService>
     @NonNull PlatformPlayerService removePlatformPlayer(@NonNull String nickname);
 
     @NonNull List<PlatformPlayer> getOnlinePlayers();
+
+    @NonNull PlatformPlayer[] getPlayers(@NonNull PlatformPlayer sender, @NonNull Range range);
 }

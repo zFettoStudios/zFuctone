@@ -112,6 +112,11 @@ public class BungeeCordPlayerAdapter implements PlatformPlayerAdapter {
         return "";
     }
 
+    @Override
+    public double distance(@NonNull Object first, @NonNull Object second) {
+        return -1;
+    }
+
     private ProxiedPlayer getPlayerFrom(Object object) {
         if (object instanceof ProxiedPlayer player) return player;
         return null;

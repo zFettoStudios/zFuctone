@@ -2,7 +2,6 @@ package com.zfettostudios.zfuctone.dispatcher;
 
 import com.zfettostudios.zfuctone.ZFuctone;
 import com.zfettostudios.zfuctone.logging.ZLogger;
-import com.zfettostudios.zfuctone.model.value.Range;
 import com.zfettostudios.zfuctone.model.value.destination.ActionBar;
 import com.zfettostudios.zfuctone.model.value.destination.BossBar;
 import com.zfettostudios.zfuctone.model.value.destination.Destination;
@@ -29,11 +28,10 @@ public class MessageDispatcherImpl implements MessageDispatcher {
 
     @Override
     public @NonNull MessageDispatcher dispatch(@NonNull PlatformPlayer sender, @NonNull GetMessage getMessage,
-                                               @NonNull Destination destination, @NonNull Range range,
-                                               @NonNull PlatformPlayer... recipients) {
+                                               @NonNull Destination destination, @NonNull PlatformPlayer... recipients) {
         taskScheduler.get().runAsync(() -> {
             for (PlatformPlayer recipient : recipients)
-                dispatchAsyncToPlayer(sender, recipient, getMessage, destination, range);
+                dispatchAsyncToPlayer(sender, recipient, getMessage, destination);
         });
 
         return this;
@@ -41,7 +39,7 @@ public class MessageDispatcherImpl implements MessageDispatcher {
 
     @Override
     public @NonNull MessageDispatcher dispatchEveryone(@NonNull PlatformPlayer sender, @NonNull GetMessage getMessage,
-                                                       @NonNull Destination destination, @NonNull Range range) {
+                                                       @NonNull Destination destination) {
         taskScheduler.get().runAsync(() -> {
             List<PlatformPlayer> recipients = playerService.get().getOnlinePlayers();
 
@@ -56,14 +54,14 @@ public class MessageDispatcherImpl implements MessageDispatcher {
             });
 
             for (PlatformPlayer recipient : recipients)
-                dispatchAsyncToPlayer(sender, recipient, getMessage, destination, range);
+                dispatchAsyncToPlayer(sender, recipient, getMessage, destination);
         });
 
         return this;
     }
 
     private void dispatchAsyncToPlayer(PlatformPlayer sender, PlatformPlayer recipient, GetMessage getMessage,
-                                       Destination destination, Range range) {
+                                       Destination destination) {
         taskScheduler.get().runAsync(() -> {
             String message = getMessage.apply(sender);
 

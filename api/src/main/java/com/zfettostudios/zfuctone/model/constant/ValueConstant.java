@@ -2,6 +2,7 @@ package com.zfettostudios.zfuctone.model.constant;
 
 import lombok.experimental.UtilityClass;
 
+import com.zfettostudios.zfuctone.platform.entity.PlatformPlayer;
 import com.zfettostudios.zfuctone.util.StringUtil;
 
 @UtilityClass
@@ -11,4 +12,5 @@ public class ValueConstant {
     public final String GLOBAL_CLASS_LOADER_NAME = "global";
     public final String MINECRAFT_BRAND = "minecraft:brand";
     public final String LEGACY_RESET_STYLE = "§r";
+    public final PlatformPlayer[] ARRAY_PLAYER_EMPTY = new PlatformPlayer[0];
 }

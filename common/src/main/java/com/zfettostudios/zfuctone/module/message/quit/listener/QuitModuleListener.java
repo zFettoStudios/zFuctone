@@ -8,11 +8,13 @@ import com.zfettostudios.zfuctone.dispatcher.GetMessage;
 import com.zfettostudios.zfuctone.dispatcher.MessageDispatcher;
 import com.zfettostudios.zfuctone.model.event.player.PlayerQuitEvent;
 import com.zfettostudios.zfuctone.module.message.quit.QuitModule;
+import com.zfettostudios.zfuctone.service.PlatformPlayerService;
 import com.zfettostudios.zfuctone.util.lazy.LazyInstance;
 
 @RequiredArgsConstructor
 public class QuitModuleListener {
     private final LazyInstance<MessageDispatcher> messageDispatcher = LazyInstance.builder(MessageDispatcher.class).get(ZFuctone::messageDispatcher).build();
+    private final LazyInstance<PlatformPlayerService> playerService = LazyInstance.builder(PlatformPlayerService.class).get(ZFuctone::playerService).build();
     private final QuitModule quitModule;
 
     @EventHandler
@@ -21,8 +23,9 @@ public class QuitModuleListener {
 
         event.removeQuitMessage();
 
-        messageDispatcher.get().dispatchEveryone(event.player(),
+        messageDispatcher.get().dispatch(event.player(),
             GetMessage.ofLocalization(localization -> localization.message().quit().format().asString()),
-            quitModule.config().destination());
+            quitModule.config().destination(),
+            playerService.get().getPlayers(event.player(), quitModule.config().range()));
     }
 }

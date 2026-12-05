@@ -3,10 +3,12 @@ package com.zfettostudios.zfuctone.platform.adapter;
 import com.zfettostudios.zfuctone.ZFuctone;
 import com.zfettostudios.zfuctone.model.constant.minecraft.player.PlayerGameMode;
 import com.zfettostudios.zfuctone.model.constant.type.PlatformType;
+import com.zfettostudios.zfuctone.platform.entity.PlatformPlayer;
 import com.zfettostudios.zfuctone.scheduler.TaskScheduler;
 import com.zfettostudios.zfuctone.util.lazy.LazyInstance;
 import org.bukkit.Bukkit;
 import org.bukkit.OfflinePlayer;
+import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
@@ -147,6 +149,25 @@ public class BukkitPlayerAdapter implements PlatformPlayerAdapter {
 
         if (platformType.get() == PlatformType.FOLIA) return FoliaPlayerAdapter.getWorldEnvironment(player);
         return taskScheduler.get().runSync(() -> player.getWorld().getEnvironment().name()).join();
+    }
+
+    @Override
+    public double distance(@NonNull Object first, @NonNull Object second) {
+        if (first.equals(second)) return 0.0;
+
+        Player firstPlayer = getPlayerFrom(first);
+        if (firstPlayer == null) return -1.0;
+
+        Player secondPlayer = getPlayerFrom(second);
+        if (secondPlayer == null) return -1.0;
+
+        return taskScheduler.get().runSync(() -> {
+            World world = firstPlayer.getLocation().getWorld();
+            if (world == null) return -1.0;
+            if (!world.equals(secondPlayer.getLocation().getWorld())) return -1.0;
+
+            return firstPlayer.getLocation().distance(secondPlayer.getLocation());
+        }).join();
     }
 
     private @Nullable Player getPlayerFrom(Object object) {
