@@ -12,6 +12,7 @@ import com.zfettostudios.zfuctone.util.lazy.LazyInstance;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import java.util.Collection;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
@@ -80,54 +81,68 @@ public class PlatformPlayerServiceImpl implements PlatformPlayerService {
 
     @Override
     public @NonNull PlatformPlayer[] getPlayers(@NonNull PlatformPlayer sender, @NonNull Range range) {
+        PlatformPlayer console = ZFuctoneProvider.get().logger();
+
         return switch (range.type()) {
-            case PROXY, SERVER -> platformPlayers.values().toArray(new PlatformPlayer[]{ZFuctoneProvider.get().logger()});
-            case PLAYER -> new PlatformPlayer[]{sender, ZFuctoneProvider.get().logger()};
+            case PROXY, SERVER -> withConsoleFirst(console, platformPlayers.values());
+
+            case PLAYER -> sender.equals(console)
+                ? new PlatformPlayer[]{console}
+                : new PlatformPlayer[]{console, sender};
 
             case PERMISSION -> {
                 String permission = range.value();
                 if (permission == null || permission.isEmpty())
-                    yield platformPlayers.values().toArray(new PlatformPlayer[]{ZFuctoneProvider.get().logger()});
+                    yield withConsoleFirst(console, platformPlayers.values());
 
-                yield filterPlayers(player -> player.hasPermission(permission));
+                yield filterPlayers(console, player -> player.hasPermission(permission));
             }
 
             case WORLD_NAME -> {
                 String worldName = range.value();
                 if (worldName == null || worldName.isEmpty())
-                    yield platformPlayers.values().toArray(new PlatformPlayer[]{ZFuctoneProvider.get().logger()});
+                    yield withConsoleFirst(console, platformPlayers.values());
 
-                yield filterPlayers(player -> worldName.equals(player.getWorldName()));
+                yield filterPlayers(console, player -> worldName.equals(player.getWorldName()));
             }
 
             case WORLD_TYPE -> {
                 String worldType = range.value();
                 if (worldType == null || worldType.isEmpty())
-                    yield platformPlayers.values().toArray(new PlatformPlayer[]{ZFuctoneProvider.get().logger()});
+                    yield withConsoleFirst(console, platformPlayers.values());
 
-                yield filterPlayers(player -> worldType.equals(player.getWorldEnvironment()));
+                yield filterPlayers(console, player -> worldType.equals(player.getWorldEnvironment()));
             }
 
             case BLOCKS -> {
                 int blocks = range.blocks();
-                if (blocks <= 0) yield new PlatformPlayer[]{ZFuctoneProvider.get().logger()};
+                if (blocks <= 0) yield new PlatformPlayer[]{console};
 
-                yield filterPlayers(player -> checkDistance(sender, player, blocks));
+                yield filterPlayers(console, player -> checkDistance(sender, player, blocks));
             }
         };
     }
 
-    private @NonNull PlatformPlayer[] filterPlayers(Predicate<PlatformPlayer> predicate) {
+    private PlatformPlayer[] filterPlayers(PlatformPlayer console, Predicate<PlatformPlayer> predicate) {
         List<PlatformPlayer> matched = new CopyOnWriteArrayList<>();
 
         for (PlatformPlayer player : platformPlayers.values())
             if (predicate.test(player)) matched.add(player);
 
-        return matched.isEmpty() ? new PlatformPlayer[]{ZFuctoneProvider.get().logger()} :
-            matched.toArray(new PlatformPlayer[]{ZFuctoneProvider.get().logger()});
+        return withConsoleFirst(console, matched);
     }
 
-    private boolean checkDistance(@NonNull PlatformPlayer first, @NonNull PlatformPlayer second, int range) {
+    private PlatformPlayer[] withConsoleFirst(PlatformPlayer console, Collection<PlatformPlayer> players) {
+        PlatformPlayer[] result = new PlatformPlayer[players.size() + 1];
+        result[0] = console;
+
+        int index = 1;
+        for (PlatformPlayer player : players) result[index++] = player;
+
+        return result;
+    }
+
+    private boolean checkDistance(PlatformPlayer first, PlatformPlayer second, int range) {
         double distance = playerAdapter.get().distance(first.getRawPlayer(), second.getRawPlayer());
         return distance != -1.0 && distance <= range;
     }
