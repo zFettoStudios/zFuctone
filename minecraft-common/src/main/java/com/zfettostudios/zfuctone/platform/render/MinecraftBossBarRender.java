@@ -17,7 +17,7 @@ public class MinecraftBossBarRender implements BossBarRender {
 
     @Override
     public @NonNull BossBarRender render(@NonNull PlatformPlayer recipient, @NonNull Component component, @NonNull BossBar bossBar) {
-        if (recipient.isConsole()) return this;
+        if (recipient.isConsole() || ((MinecraftPlatformPlayer) recipient).user().getChannel() == null) return this;
 
         UUID bossBarUUID = UUID.randomUUID();
 

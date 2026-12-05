@@ -14,7 +14,7 @@ public class MinecraftActionBarRender implements ActionBarRender {
 
     @Override
     public @NonNull ActionBarRender render(@NonNull PlatformPlayer recipient, @NonNull Component component, long stay) {
-        if (recipient.isConsole()) return this;
+        if (recipient.isConsole() || ((MinecraftPlatformPlayer) recipient).user().getChannel() == null) return this;
 
         ((MinecraftPlatformPlayer) recipient).user().sendPacket(new WrapperPlayServerActionBar(component));
 

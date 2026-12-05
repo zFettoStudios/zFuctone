@@ -26,7 +26,7 @@ public class MinecraftToastRender implements ToastRender {
     @Override
     public @NonNull ToastRender render(@NonNull PlatformPlayer recipient, @NonNull Component title,
                                        @NonNull Component description, @NonNull Toast toast) {
-        if (recipient.isConsole()) return this;
+        if (recipient.isConsole() || ((MinecraftPlatformPlayer) recipient).user().getChannel() == null) return this;
 
         ItemType itemType = ItemTypes.getByName(toast.icon());
         ItemStack itemStack = ItemStack.builder()

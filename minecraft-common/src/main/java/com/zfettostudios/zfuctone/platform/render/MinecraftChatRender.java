@@ -8,7 +8,7 @@ import org.jspecify.annotations.NonNull;
 public class MinecraftChatRender implements ChatRender {
     @Override
     public @NonNull ChatRender render(@NonNull PlatformPlayer recipient, @NonNull Component message) {
-        if (recipient.isConsole()) return this;
+        if (recipient.isConsole() || ((MinecraftPlatformPlayer) recipient).user().getChannel() == null) return this;
 
         ((MinecraftPlatformPlayer) recipient).user().sendMessage(message);
         return this;

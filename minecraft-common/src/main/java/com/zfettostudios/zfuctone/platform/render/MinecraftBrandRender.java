@@ -12,7 +12,7 @@ import org.jspecify.annotations.NonNull;
 public class MinecraftBrandRender implements BrandRender {
     @Override
     public @NonNull BrandRender render(@NonNull PlatformPlayer recipient, @NonNull Component component) {
-        if (recipient.isConsole()) return this;
+        if (recipient.isConsole() || ((MinecraftPlatformPlayer) recipient).user().getChannel() == null) return this;
 
         ((MinecraftPlatformPlayer) recipient).user().sendPacket(new WrapperPlayServerPluginMessage(ValueConstant.MINECRAFT_BRAND,
             BrandPacketSerializer.serialize(LegacyComponentSerializer.legacySection()

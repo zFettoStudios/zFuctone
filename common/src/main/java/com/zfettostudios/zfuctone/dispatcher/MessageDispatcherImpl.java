@@ -2,6 +2,7 @@ package com.zfettostudios.zfuctone.dispatcher;
 
 import com.zfettostudios.zfuctone.ZFuctone;
 import com.zfettostudios.zfuctone.logging.ZLogger;
+import com.zfettostudios.zfuctone.model.value.Range;
 import com.zfettostudios.zfuctone.model.value.destination.ActionBar;
 import com.zfettostudios.zfuctone.model.value.destination.BossBar;
 import com.zfettostudios.zfuctone.model.value.destination.Destination;
@@ -28,7 +29,8 @@ public class MessageDispatcherImpl implements MessageDispatcher {
 
     @Override
     public @NonNull MessageDispatcher dispatch(@NonNull PlatformPlayer sender, @NonNull GetMessage getMessage,
-                                               @NonNull Destination destination, @NonNull PlatformPlayer... recipients) {
+                                               @NonNull Destination destination, @NonNull Range range,
+                                               @NonNull PlatformPlayer... recipients) {
         for (PlatformPlayer recipient : recipients) {
             if (recipient.isPlayer()) dispatchAsyncToPlayer(sender, recipient, getMessage, destination);
             else logger.get().info(formatPlaceholders(sender, getMessage.apply(logger.get())));
@@ -39,7 +41,7 @@ public class MessageDispatcherImpl implements MessageDispatcher {
 
     @Override
     public @NonNull MessageDispatcher dispatchEveryone(@NonNull PlatformPlayer sender, @NonNull GetMessage getMessage,
-                                                       @NonNull Destination destination) {
+                                                       @NonNull Destination destination, @NonNull Range range) {
         List<PlatformPlayer> recipients = playerService.get().getOnlinePlayers();
 
         taskScheduler.get().runAsync(() -> {
@@ -61,41 +63,40 @@ public class MessageDispatcherImpl implements MessageDispatcher {
         taskScheduler.get().runAsync(() -> {
             String message = getMessage.apply(sender);
 
-            taskScheduler.get().runSync(() -> {
-                Component component = formatPlaceholders(sender, message);
-                if (component == null) {
-                    logger.get().warn("The message component is null for the recipient \"{}\" (check the localization configuration)",
-                        recipient.getNickname());
-                    return;
+            Component component = taskScheduler.get().runSync(() -> formatPlaceholders(sender, message)).join();
+
+            if (component == null) {
+                logger.get().warn("The message component is null for the recipient \"{}\" (check the localization configuration)",
+                    recipient.getNickname());
+                return;
+            }
+
+            switch (destination.type()) {
+                case ACTION_BAR -> {
+                    if (destination instanceof ActionBar(Times times))
+                        recipient.sendActionBar(component, times.stay());
                 }
-
-                switch (destination.type()) {
-                    case ACTION_BAR -> {
-                        if (destination instanceof ActionBar(Times times))
-                            recipient.sendActionBar(component, times.stay());
-                    }
-                    case BOSS_BAR -> {
-                        if (destination instanceof BossBar bossBar)
-                            recipient.sendBossBar(component, bossBar);
-                    }
-                    case CHAT -> recipient.sendMessage(component);
-                    case BRAND -> recipient.sendBrand(component);
-                    case TITLE, SUBTITLE -> {
-                        if (!(destination instanceof Title(Destination.Type type, String subtext, Times times))) return;
-
-                        Component subtitle = formatPlaceholders(sender, subtext);
-
-                        if (type == Destination.Type.TITLE) recipient.sendTitle(component, subtitle, times);
-                        else recipient.sendTitle(subtitle, component, times);
-                    }
-                    case TAB_HEADER -> recipient.sendTabHeader(component);
-                    case TAB_FOOTER -> recipient.sendTabFooter(component);
-                    case TOAST -> {
-                        if (destination instanceof Toast toast)
-                            recipient.sendToast(component, formatPlaceholders(sender, toast.description()), toast);
-                    }
+                case BOSS_BAR -> {
+                    if (destination instanceof BossBar bossBar)
+                        recipient.sendBossBar(component, bossBar);
                 }
-            });
+                case CHAT -> recipient.sendMessage(component);
+                case BRAND -> recipient.sendBrand(component);
+                case TITLE, SUBTITLE -> {
+                    if (!(destination instanceof Title(Destination.Type type, String subtext, Times times))) return;
+
+                    Component subtitle = formatPlaceholders(sender, subtext);
+
+                    if (type == Destination.Type.TITLE) recipient.sendTitle(component, subtitle, times);
+                    else recipient.sendTitle(subtitle, component, times);
+                }
+                case TAB_HEADER -> recipient.sendTabHeader(component);
+                case TAB_FOOTER -> recipient.sendTabFooter(component);
+                case TOAST -> {
+                    if (destination instanceof Toast toast)
+                        recipient.sendToast(component, formatPlaceholders(sender, toast.description()), toast);
+                }
+            }
         });
     }
 
