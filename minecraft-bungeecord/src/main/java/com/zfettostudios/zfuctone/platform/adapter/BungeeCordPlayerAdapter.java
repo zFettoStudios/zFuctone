@@ -20,6 +20,11 @@ public class BungeeCordPlayerAdapter implements PlatformPlayerAdapter {
     }
 
     @Override
+    public @Nullable Object getOfflinePlayer(@NonNull UUID uuid) {
+        return null;
+    }
+
+    @Override
     public boolean isPlatformPlayer(Object platformPlayer) {
         return platformPlayer instanceof ProxiedPlayer;
     }

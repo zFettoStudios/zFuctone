@@ -1,7 +1,6 @@
 package com.zfettostudios.zfuctone.platform.adapter;
 
 import com.zfettostudios.zfuctone.model.constant.minecraft.player.PlayerGameMode;
-import com.zfettostudios.zfuctone.platform.entity.PlatformPlayer;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
@@ -11,6 +10,8 @@ public interface PlatformPlayerAdapter {
     @Nullable <T> T getPlatformPlayer(@NonNull UUID uuid, @NonNull Class<T> target);
 
     @Nullable Object getPlatformPlayer(@NonNull UUID uuid);
+
+    @Nullable Object getOfflinePlayer(@NonNull UUID uuid);
 
     boolean isPlatformPlayer(Object platformPlayer);
 

@@ -3,10 +3,10 @@ package com.zfettostudios.zfuctone.platform.adapter;
 import com.zfettostudios.zfuctone.ZFuctone;
 import com.zfettostudios.zfuctone.model.constant.minecraft.player.PlayerGameMode;
 import com.zfettostudios.zfuctone.model.constant.type.PlatformType;
-import com.zfettostudios.zfuctone.platform.entity.PlatformPlayer;
 import com.zfettostudios.zfuctone.scheduler.TaskScheduler;
 import com.zfettostudios.zfuctone.util.lazy.LazyInstance;
 import org.bukkit.Bukkit;
+import org.bukkit.Location;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
@@ -27,6 +27,11 @@ public class BukkitPlayerAdapter implements PlatformPlayerAdapter {
     @Override
     public @Nullable Object getPlatformPlayer(@NonNull UUID uuid) {
         return Bukkit.getPlayer(uuid);
+    }
+
+    @Override
+    public @Nullable Object getOfflinePlayer(@NonNull UUID uuid) {
+        return Bukkit.getOfflinePlayer(uuid);
     }
 
     @Override
@@ -56,9 +61,15 @@ public class BukkitPlayerAdapter implements PlatformPlayerAdapter {
     @Override
     public @NonNull String getNickname(@NonNull Object platformPlayer) {
         Player player = getPlayerFrom(platformPlayer);
-        if (player == null) return "";
+        if (player != null) return player.getName();
 
-        return player.getName();
+        OfflinePlayer offlinePlayer = getOfflinePlayerFrom(platformPlayer);
+        if (offlinePlayer == null) return "";
+
+        String name = offlinePlayer.getName();
+        if (name != null) return name;
+
+        return "";
     }
 
     @Override
@@ -107,9 +118,12 @@ public class BukkitPlayerAdapter implements PlatformPlayerAdapter {
     @Override
     public boolean isOnline(@NonNull Object platformPlayer) {
         Player player = getPlayerFrom(platformPlayer);
-        if (player == null) return false;
+        if (player != null) return player.isOnline();
 
-        return player.isOnline();
+        OfflinePlayer offlinePlayer =  getOfflinePlayerFrom(platformPlayer);
+        if (offlinePlayer != null) return offlinePlayer.isOnline();
+
+        return false;
     }
 
     @Override
@@ -136,7 +150,14 @@ public class BukkitPlayerAdapter implements PlatformPlayerAdapter {
     @Override
     public @NonNull String getWorldName(@NonNull Object platformPlayer) {
         Player player = getPlayerFrom(platformPlayer);
-        if (player == null) return "";
+        if (player == null) {
+            return taskScheduler.get().runSync(() -> {
+                World world = getWorldFromOfflinePlayer(platformPlayer);
+                if (world == null) return "";
+
+                return world.getName();
+            }).join();
+        }
 
         if (platformType.get() == PlatformType.FOLIA) return FoliaPlayerAdapter.getWorldName(player);
         return taskScheduler.get().runSync(() -> player.getWorld().getName()).join();
@@ -145,10 +166,27 @@ public class BukkitPlayerAdapter implements PlatformPlayerAdapter {
     @Override
     public @NonNull String getWorldEnvironment(@NonNull Object platformPlayer) {
         Player player = getPlayerFrom(platformPlayer);
-        if (player == null) return "";
+        if (player == null) {
+            return taskScheduler.get().runSync(() -> {
+                World world = getWorldFromOfflinePlayer(platformPlayer);
+                if (world == null) return "";
+
+                return world.getEnvironment().name();
+            }).join();
+        }
 
         if (platformType.get() == PlatformType.FOLIA) return FoliaPlayerAdapter.getWorldEnvironment(player);
         return taskScheduler.get().runSync(() -> player.getWorld().getEnvironment().name()).join();
+    }
+
+    private World getWorldFromOfflinePlayer(Object platformPlayer) {
+        OfflinePlayer offlinePlayer = getOfflinePlayerFrom(platformPlayer);
+        if (offlinePlayer == null) return null;
+
+        Location location = offlinePlayer.getLocation();
+        if (location == null) return null;
+
+        return location.getWorld();
     }
 
     @Override

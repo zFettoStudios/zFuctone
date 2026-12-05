@@ -25,15 +25,15 @@ public enum PlatformType {
     private final String platformName;
     private final boolean isProxy;
     private final boolean isModLoader;
-    private final boolean isBackand;
+    private final boolean isBackend;
     private final boolean isHytale;
     private Class<?> platformLoaderClass = ZFuctone.class;
 
-    PlatformType(@NonNull String platformName, boolean isProxy, boolean isModLoader, boolean isBackand) {
+    PlatformType(@NonNull String platformName, boolean isProxy, boolean isModLoader, boolean isBackend) {
         this.platformName = platformName;
         this.isProxy = isProxy;
         this.isModLoader = isModLoader;
-        this.isBackand = isBackand;
+        this.isBackend = isBackend;
         this.isHytale = false;
     }
 

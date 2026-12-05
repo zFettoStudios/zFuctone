@@ -1,7 +1,6 @@
 package com.zfettostudios.zfuctone.service;
 
 import com.zfettostudios.zfuctone.ZFuctone;
-import com.zfettostudios.zfuctone.model.constant.ValueConstant;
 import com.zfettostudios.zfuctone.model.value.Range;
 import com.zfettostudios.zfuctone.platform.registry.ListenerRegistry;
 import com.zfettostudios.zfuctone.platform.adapter.PlatformPlayerAdapter;
@@ -16,15 +15,13 @@ import java.util.Collection;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
-import java.util.concurrent.CopyOnWriteArraySet;
 import java.util.function.Predicate;
 
 public class PlatformPlayerServiceImpl implements PlatformPlayerService {
-    private final Map<UUID, PlatformPlayer> platformPlayers = new ConcurrentHashMap<>();
+    private final Map<UUID, PlatformPlayer> onlinePlayers = new ConcurrentHashMap<>();
     private final LazyInstance<PlatformPlayerAdapter> playerAdapter = LazyInstance.builder(PlatformPlayerAdapter.class).get(ZFuctone::playerAdapter).build();
     private final LazyInstance<ListenerRegistry> listenerRegistry = LazyInstance.builder(ListenerRegistry.class).get(ZFuctone::listenerRegistry).build();
     private final PlatformPlayerServiceListener listener = new PlatformPlayerServiceListener(this);
@@ -43,40 +40,40 @@ public class PlatformPlayerServiceImpl implements PlatformPlayerService {
 
     @Override
     public @Nullable PlatformPlayer getPlatformPlayer(@NonNull UUID uuid) {
-        return platformPlayers.get(uuid);
+        return onlinePlayers.get(uuid);
     }
 
     @Override
     public @Nullable PlatformPlayer getPlatformPlayer(@NonNull String nickname) {
-        return platformPlayers.get(playerAdapter.get().getUUIDFromNickname(nickname));
+        return onlinePlayers.get(playerAdapter.get().getUUIDFromNickname(nickname));
     }
 
     @Override
     public @NonNull List<PlatformPlayer> getPlatformPlayers() {
-        return new LinkedList<>(platformPlayers.values());
+        return new LinkedList<>(onlinePlayers.values());
     }
 
     @Override
     public @NonNull PlatformPlayerService addPlatformPlayer(@NonNull PlatformPlayer platformPlayer) {
-        platformPlayers.put(platformPlayer.uuid(), platformPlayer);
+        onlinePlayers.put(platformPlayer.uuid(), platformPlayer);
         return this;
     }
 
     @Override
     public @NonNull PlatformPlayerService removePlatformPlayer(@NonNull UUID uuid) {
-        platformPlayers.remove(uuid);
+        onlinePlayers.remove(uuid);
         return this;
     }
 
     @Override
     public @NonNull PlatformPlayerService removePlatformPlayer(@NonNull String nickname) {
-        platformPlayers.remove(playerAdapter.get().getUUIDFromNickname(nickname));
+        onlinePlayers.remove(playerAdapter.get().getUUIDFromNickname(nickname));
         return this;
     }
 
     @Override
     public @NonNull List<PlatformPlayer> getOnlinePlayers() {
-        return List.copyOf(platformPlayers.values());
+        return List.copyOf(onlinePlayers.values());
     }
 
     @Override
@@ -84,7 +81,7 @@ public class PlatformPlayerServiceImpl implements PlatformPlayerService {
         PlatformPlayer console = ZFuctoneProvider.get().logger();
 
         return switch (range.type()) {
-            case PROXY, SERVER -> withConsoleFirst(console, platformPlayers.values());
+            case PROXY, SERVER -> withConsoleFirst(console, onlinePlayers.values());
 
             case PLAYER -> sender.equals(console)
                 ? new PlatformPlayer[]{console}
@@ -93,7 +90,7 @@ public class PlatformPlayerServiceImpl implements PlatformPlayerService {
             case PERMISSION -> {
                 String permission = range.value();
                 if (permission == null || permission.isEmpty())
-                    yield withConsoleFirst(console, platformPlayers.values());
+                    yield withConsoleFirst(console, onlinePlayers.values());
 
                 yield filterPlayers(console, player -> player.hasPermission(permission));
             }
@@ -101,7 +98,7 @@ public class PlatformPlayerServiceImpl implements PlatformPlayerService {
             case WORLD_NAME -> {
                 String worldName = range.value();
                 if (worldName == null || worldName.isEmpty())
-                    yield withConsoleFirst(console, platformPlayers.values());
+                    yield withConsoleFirst(console, onlinePlayers.values());
 
                 yield filterPlayers(console, player -> worldName.equals(player.getWorldName()));
             }
@@ -109,7 +106,7 @@ public class PlatformPlayerServiceImpl implements PlatformPlayerService {
             case WORLD_TYPE -> {
                 String worldType = range.value();
                 if (worldType == null || worldType.isEmpty())
-                    yield withConsoleFirst(console, platformPlayers.values());
+                    yield withConsoleFirst(console, onlinePlayers.values());
 
                 yield filterPlayers(console, player -> worldType.equals(player.getWorldEnvironment()));
             }
@@ -126,7 +123,7 @@ public class PlatformPlayerServiceImpl implements PlatformPlayerService {
     private PlatformPlayer[] filterPlayers(PlatformPlayer console, Predicate<PlatformPlayer> predicate) {
         List<PlatformPlayer> matched = new CopyOnWriteArrayList<>();
 
-        for (PlatformPlayer player : platformPlayers.values())
+        for (PlatformPlayer player : onlinePlayers.values())
             if (predicate.test(player)) matched.add(player);
 
         return withConsoleFirst(console, matched);

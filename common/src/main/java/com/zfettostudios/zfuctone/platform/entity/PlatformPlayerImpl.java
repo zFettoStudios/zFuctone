@@ -2,6 +2,7 @@ package com.zfettostudios.zfuctone.platform.entity;
 
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
+import lombok.Setter;
 import lombok.experimental.Accessors;
 
 import com.zfettostudios.zfuctone.ZFuctone;
@@ -50,7 +51,8 @@ public abstract class PlatformPlayerImpl implements PlatformPlayer {
 
     @Accessors(fluent = true)
     protected final UUID uuid;
-    protected final Object rawPlayer;
+    @Setter
+    protected Object rawPlayer;
 
     @Override
     public <T> @NonNull T getRawPlayer(@NonNull Class<T> type) {
@@ -66,6 +68,7 @@ public abstract class PlatformPlayerImpl implements PlatformPlayer {
 
     @Override
     public @NonNull String getLocale() {
+        if (!isOnline()) return "";
         return playerAdapter.get().getLocale(rawPlayer);
     }
 
@@ -76,11 +79,13 @@ public abstract class PlatformPlayerImpl implements PlatformPlayer {
 
     @Override
     public boolean isSneaking() {
+        if (!isOnline()) return false;
         return playerAdapter.get().isSneaking(rawPlayer);
     }
 
     @Override
     public boolean isDead() {
+        if (!isOnline()) return false;
         return playerAdapter.get().isDead(rawPlayer);
     }
 
@@ -91,6 +96,7 @@ public abstract class PlatformPlayerImpl implements PlatformPlayer {
 
     @Override
     public boolean hasPermission(@NonNull String permission) {
+        if (!isOnline()) return false;
         if (luckPermsModule.get().isEnable()) return luckPermsModule.get().hasPermission(uuid, permission);
 
         return playerAdapter.get().hasPermission(rawPlayer, permission);
@@ -108,49 +114,49 @@ public abstract class PlatformPlayerImpl implements PlatformPlayer {
 
     @Override
     public @NonNull PlatformPlayer sendMessage(@NonNull Component message) {
-        chatRender.get().render(this, message);
+        if (isOnline()) chatRender.get().render(this, message);
         return this;
     }
 
     @Override
     public @NonNull PlatformPlayer sendActionBar(@NonNull Component message, long stay) {
-        actionBarRender.get().render(this, message, stay);
+        if (isOnline()) actionBarRender.get().render(this, message, stay);
         return this;
     }
 
     @Override
     public @NonNull PlatformPlayer sendBossBar(@NonNull Component message, @NonNull BossBar bossBar) {
-        bossBarRender.get().render(this, message, bossBar);
+        if (isOnline()) bossBarRender.get().render(this, message, bossBar);
         return this;
     }
 
     @Override
     public @NonNull PlatformPlayer sendBrand(@NonNull Component message) {
-        brandRender.get().render(this, message);
+        if (isOnline()) brandRender.get().render(this, message);
         return this;
     }
 
     @Override
     public @NonNull PlatformPlayer sendTitle(@NonNull Component title, @NonNull Component subtitle, @NonNull Times times) {
-        titleRender.get().render(this, title, subtitle, times);
+        if (isOnline()) titleRender.get().render(this, title, subtitle, times);
         return this;
     }
 
     @Override
     public @NonNull PlatformPlayer sendTabHeader(@NonNull Component message) {
-        tabListRender.get().renderHeader(this, message);
+        if (isOnline()) tabListRender.get().renderHeader(this, message);
         return this;
     }
 
     @Override
     public @NonNull PlatformPlayer sendTabFooter(@NonNull Component message) {
-        tabListRender.get().renderFooter(this, message);
+        if (isOnline()) tabListRender.get().renderFooter(this, message);
         return this;
     }
 
     @Override
     public @NonNull PlatformPlayer sendToast(@NonNull Component title, @NonNull Component description, @NonNull Toast toast) {
-        toastRender.get().render(this, title, description, toast);
+        if (isOnline()) toastRender.get().render(this, title, description, toast);
         return this;
     }
 
@@ -161,18 +167,19 @@ public abstract class PlatformPlayerImpl implements PlatformPlayer {
 
     @Override
     public @NonNull PlatformPlayer executeCommand(@NonNull String command) {
-        playerAdapter.get().executeCommand(rawPlayer, command);
+        if (isOnline()) playerAdapter.get().executeCommand(rawPlayer, command);
         return this;
     }
 
     @Override
     public @NonNull PlatformPlayer executeProxyCommand(@NonNull String command) {
-        playerAdapter.get().executeProxyCommand(rawPlayer, command);
+        if (isOnline()) playerAdapter.get().executeProxyCommand(rawPlayer, command);
         return this;
     }
 
     @Override
     public @NonNull PlayerGameMode getGamemode() {
+        if (!isOnline()) return PlayerGameMode.UNKNOWN;
         return playerAdapter.get().getGamemode(rawPlayer);
     }
 

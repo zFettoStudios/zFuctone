@@ -4,6 +4,8 @@
 
 `zFuctone` provides a unified, asynchronous, and platform-agnostic API that allows developers to write modular extensions once and run them across backend servers and proxies without platform-specific boilerplate.
 
+Inspired by the **[FlectonePulse](https://github.com/Flectone/FlectonePulse)** project.
+
 > **Note:** The API design is taking shape, but the implementation is still rough around the edges. Expect breaking changes and rough spots until the `1.0` release.
 
 ## Supported Platforms
