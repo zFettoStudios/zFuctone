@@ -52,7 +52,7 @@ final class DefaultLibraries {
 
         // PacketEvents
         for (String artifact : List.of("packeteventsmodern-api", "packeteventsmodern-netty-common", packetEventsPlatformArtifact)) {
-            required.add(library(relocations, "net{}flectone", artifact, BuildConstant.PACKETEVENTSMODERN_VERSION, BuildConstant.MAVEN_REPOSITORY, ""));
+            required.add(library(relocations, "net{}flectone", artifact, BuildConstant.PACKETEVENTSMODERN_VERSION, BuildConstant.MAVEN_REPOSITORY, BuildConstant.MAVEN_REPOSITORY));
         }
 
         // PacketEvents needs Adventure NBT, which no platform contains

@@ -1,8 +1,8 @@
 package com.zfettostudios.zfuctone.model.file;
 
+import com.zfettostudios.zfuctone.model.value.command.Command;
 import com.zfettostudios.zfuctone.provider.ZFuctoneProvider;
 import com.zfettostudios.zfuctone.annotation.config.LocaleName;
-import com.zfettostudios.zfuctone.model.config.CommandConfig;
 import com.zfettostudios.zfuctone.model.config.Config;
 import com.zfettostudios.zfuctone.model.config.IntegrationConfig;
 import com.zfettostudios.zfuctone.model.config.PlaceholderConfig;
@@ -25,7 +25,7 @@ public class FilePack {
     private final static ReflectionResolver reflectionResolver = ZFuctoneProvider.get().reflectionResolver();
 
     private final Config config = new Config();
-    private final CommandConfig command = new CommandConfig();
+    private final Map<String, Command> commands = new ConcurrentHashMap<>();
     private final IntegrationConfig integration = new IntegrationConfig();
     private final MessageConfig message = new MessageConfig();
     private final PermissionConfig permission = new PermissionConfig();

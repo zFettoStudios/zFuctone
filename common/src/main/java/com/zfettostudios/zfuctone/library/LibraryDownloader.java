@@ -5,7 +5,6 @@ import com.alessiodp.libby.Util;
 import com.zfettostudios.zfuctone.exception.LibraryLoadException;
 import com.zfettostudios.zfuctone.library.maven.MavenMetadata;
 import com.zfettostudios.zfuctone.logging.ZLogger;
-import com.zfettostudios.zfuctone.model.constant.BuildConstant;
 import com.zfettostudios.zfuctone.model.constant.ValueConstant;
 import com.zfettostudios.zfuctone.util.lazy.LazyInstance;
 import org.jspecify.annotations.Nullable;
@@ -35,7 +34,7 @@ import java.util.concurrent.Semaphore;
 final class LibraryDownloader {
     private static final Duration CONNECT_TIMEOUT = Duration.ofSeconds(10);
     private static final Duration REQUEST_TIMEOUT = Duration.ofMinutes(1);
-    private static final int MAX_CONCURRENT_REQUESTS = 6;
+    private static final int MAX_CONCURRENT_REQUESTS = 100;
     private static final String SNAPSHOT_SUFFIX = "-SNAPSHOT";
     private static final Duration SNAPSHOT_CACHE_TTL = Duration.ofMinutes(5);
 

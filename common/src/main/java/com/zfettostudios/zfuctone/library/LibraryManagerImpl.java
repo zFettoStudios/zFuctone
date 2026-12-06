@@ -162,6 +162,8 @@ public class LibraryManagerImpl implements LibraryManager {
             addRepository(BuildConstant.OPENCOLLAB_REPOSITORY);
             addRepository(BuildConstant.SPIGOTMC_REPOSITORY);
             addRepository(BuildConstant.PAPERMC_REPOSITORY);
+            addRepository(BuildConstant.SONATYPE_REPOSITORY);
+            addRepository(BuildConstant.MINECRAFT_REPOSITORY);
 
             DefaultLibraries.Plan plan = DefaultLibraries.create(platformType, cloudPlatformArtifact, packetEventsPlatformArtifact);
             load(plan.required());

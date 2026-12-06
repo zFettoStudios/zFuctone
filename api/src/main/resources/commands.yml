@@ -1,0 +1,176 @@
+test:
+  enable: true
+  aliases:
+    - "test"
+  display_in_tab: true
+  description: "description"
+  permission:
+    enable: true
+    name: "permission"
+    description: "description"
+    type: "OP"
+    actions_in_absence: # actions
+  actions: # actions
+  subcommands:
+    enable: true
+    values:
+    - subcommand:
+        enable: true
+        aliases:
+          - "subcommand"
+        display_in_tab: true
+        permission:
+          enable: true
+          name: "permission"
+          description: "description"
+          type: "OP"
+          actions_in_absence: # actions
+        actions: # actions
+        subcommands:
+          enable: false
+          values: []
+
+
+
+actions:
+  enable: true
+  values:
+    name:
+      enable: true
+      type: "TYPE"
+      # rest configuration
+
+# type actions
+
+send_message:
+  type: "SEND_MESSAGE"
+  recipient: "player" # ValueString, if all_players_is_recipients: true, this not recipient
+  all_players_is_recipients: false
+  console_is_recipient: false
+  message: "message"
+  destination:
+
+    # action_bar
+    type: "ACTION_BAR"
+    times:
+      stay: 20
+
+    # boss_bar
+    type: "BOSS_BAR"
+    times:
+      stay: 20
+    health: 1.0
+    overlay: "OVERLAY"
+    color: "COLOR"
+    play_boos_music: false
+    create_world_fog: false
+    darken_screen: false
+
+    # brand / chat / tab_header / tab_footer
+    type: "TYPE"
+
+    # title
+    type: "TITLE"
+    subtitle: "message"
+    times:
+      fade_in: 5
+      stay: 20
+      fade_out: 5
+
+    # toast
+    type: "TOAST"
+    icon: "minecraft:diamond"
+    style: "STYLE"
+
+    # head_text
+    type: "HEAD_TEXT"
+    visible_to_self: false
+    hide_when_sneaking: false
+    filter_ignores: false
+    movable: false
+    row: 0
+    max_count: 1
+    distance: 16.0
+    times:
+      fade_in: 0
+      stay: 0
+      fade_out: 0
+    modern:
+      enable: false
+      has_shadow: false
+      see_through: false
+      disable_see_through_when_sneaking: false
+      background: "#00000040"
+      offset_x: 0.0
+      offset_y: 0.0
+      offset_z: 0.0
+      scale: 1.0
+      scale_with_player: false
+      space: 0.0
+      billboard: "CENTER"
+
+    # screen_text
+    type: "SCREEN_TEXT"
+    times:
+      fade_in: 0
+      stay: 0
+      fade_out: 0
+    has_shadow: false
+    see_through: false
+    disable_see_through_when_sneaking: false
+    background: "#00000040"
+    offset_x: 0.0
+    offset_y: 0.0
+    offset_z: 0.0
+    scale: 1.0
+    scale_with_player: false
+    space: 0.0
+    billboard: "CENTER"
+play_sound:
+  type: "PLAY_SOUND"
+  recipient: "player" # ValueString, if all_players_is_recipients: true, this not recipient
+  all_players_is_recipients: false
+  volume: 1.0
+  pitch: 1.0
+  category: "MASTER"
+  name: "minecraft:diamond"
+execute_command:
+  type: "EXECUTE_COMMAND"
+  sender: "player" # ValueString, if all_players_is_senders: true, this not sender
+  all_players_is_senders: false
+  console_is_sender: false
+  as_op: false
+  command: "" # ValueString
+send_to_server:
+  type: "SEND_TO_SERVER"
+  server: "server_name"
+  target: "player" # ValueString, if all_players_is_targets: true, this not target
+  all_players_is_targets: false
+grant_permission:
+  type: "GRANT_PERMISSION"
+  target: "player" # ValueString, if all_players_is_targets: true, this not target
+  all_players_is_targets: false
+  permission: ""
+take_permission:
+  type: "TAKE_PERMISSION"
+  target: "player" # ValueString, if all_players_is_targets: true, this not target
+  all_players_is_targets: false
+  permission: ""
+sudo_message:
+  type: "SUDO_MESSAGE"
+  sender: "player" # ValueString, if all_players_is_senders: true, this not sender
+  all_players_is_senders: false
+  message: "message"
+core:
+  type: "CORE"
+  actions:
+    name:
+      enable: true
+      type: "TYPE"
+
+# type core actions
+
+reload:
+  type: "RELOAD"
+  module: "MODULE_NAME"
+  arguments: "" # sometimes it’s needed

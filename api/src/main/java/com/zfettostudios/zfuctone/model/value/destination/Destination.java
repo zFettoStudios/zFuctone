@@ -22,10 +22,10 @@ public interface Destination {
         BRAND,
         CHAT,
         TITLE,
-        SUBTITLE,
         TAB_HEADER,
         TAB_FOOTER,
         TOAST,
-        HEAD_TEXT
+        HEAD_TEXT,
+        SCREEN_TEXT
     }
 }
