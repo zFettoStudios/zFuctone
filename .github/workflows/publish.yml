@@ -40,7 +40,7 @@ jobs:
         with:
           name: zFuctone Bukkit
           path: build/compiled/zFuctone-Bukkit-*.jar
-          if-no-files-found: warn
+          if-no-files-found: error
           retention-days: 14
 
       - name: Build Velocity
@@ -51,7 +51,7 @@ jobs:
         with:
           name: zFuctone Velocity
           path: build/compiled/zFuctone-Velocity-*.jar
-          if-no-files-found: warn
+          if-no-files-found: error
           retention-days: 14
 
       - name: Build BungeeCord
@@ -62,7 +62,7 @@ jobs:
         with:
           name: zFuctone BungeeCord
           path: build/compiled/zFuctone-BungeeCord-*.jar
-          if-no-files-found: warn
+          if-no-files-found: error
           retention-days: 14
 
       - name: Build Core
@@ -73,7 +73,7 @@ jobs:
         with:
           name: zFuctone Core
           path: build/compiled/zFuctone-Core-*.jar
-          if-no-files-found: warn
+          if-no-files-found: error
           retention-days: 14
 
       - name: Build Hytale
@@ -84,7 +84,7 @@ jobs:
         with:
           name: zFuctone Hytale
           path: build/compiled/zFuctone-Hytale-*.jar
-          if-no-files-found: warn
+          if-no-files-found: error
           retention-days: 14
 
       - name: Upload artifacts all
@@ -92,7 +92,7 @@ jobs:
         with:
           name: zFuctone All
           path: build/compiled
-          if-no-files-found: warn
+          if-no-files-found: error
           retention-days: 14
 
   release:
@@ -106,7 +106,7 @@ jobs:
       - name: Check version
         id: check_version
         run: |
-          VERSION=$(grep -E '^project_version=' gradle.properties | cut -d'=' -f2- | tr -d '[:space:]')
+          VERSION=$(grep -E '^project_version[[:space:]]*=' gradle.properties | cut -d'=' -f2- | tr -d '[:space:]')
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           if [[ -n "$VERSION" && "$VERSION" != *"-SNAPSHOT"* ]]; then
             echo "is_release=true" >> "$GITHUB_OUTPUT"
@@ -119,6 +119,7 @@ jobs:
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           path: build/compiled
+          merge-multiple: true
 
       - name: Create GitHub Release
         if: steps.check_version.outputs.is_release == 'true'
@@ -127,6 +128,6 @@ jobs:
           tag_name: v${{ steps.check_version.outputs.version }}
           name: Release ${{ steps.check_version.outputs.version }}
           files: |
-            build/compiled/**/*
+            build/compiled/*.jar
           draft: false
           prerelease: false
