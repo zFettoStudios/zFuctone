@@ -1,0 +1,3 @@
+downgradeJar {
+    archiveFileName = "$project_name-Core-${project_version}.jar"
+}

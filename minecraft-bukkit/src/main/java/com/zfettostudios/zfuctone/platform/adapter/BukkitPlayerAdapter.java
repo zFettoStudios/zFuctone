@@ -208,6 +208,14 @@ public class BukkitPlayerAdapter implements PlatformPlayerAdapter {
         }).join();
     }
 
+    @Override
+    public int getEntityId(@NonNull Object platformPlayer) {
+        Player player = getPlayerFrom(platformPlayer);
+        if (player == null) return 0;
+
+        return player.getEntityId();
+    }
+
     private @Nullable Player getPlayerFrom(Object object) {
         if (object instanceof Player player) return player;
         return null;

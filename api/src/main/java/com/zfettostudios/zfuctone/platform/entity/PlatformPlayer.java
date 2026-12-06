@@ -1,5 +1,6 @@
 package com.zfettostudios.zfuctone.platform.entity;
 
+import com.zfettostudios.zfuctone.model.config.setting.SoundSetting;
 import com.zfettostudios.zfuctone.model.constant.minecraft.player.PlayerEdition;
 import com.zfettostudios.zfuctone.model.constant.minecraft.player.PlayerGameMode;
 import com.zfettostudios.zfuctone.model.value.destination.BossBar;
@@ -22,6 +23,8 @@ public interface PlatformPlayer {
     static @Nullable PlatformPlayer build(@NonNull Object rawPlayer) {
         return FactoryProvider.playerFactory().build(rawPlayer);
     }
+
+    int getEntityId();
 
     @NonNull <T> T getRawPlayer(@NonNull Class<T> type);
 
@@ -69,6 +72,8 @@ public interface PlatformPlayer {
     @NonNull PlatformPlayer sendTabFooter(@NonNull Component message);
     @NonNull PlatformPlayer sendToast(@NonNull Component title, @NonNull Component description, @NonNull Toast toast);
     @NonNull PlatformPlayer sendHeadText(@NonNull Component message, @NonNull HeadText headText);
+
+    @NonNull PlatformPlayer playSound(@NonNull SoundSetting sound);
 
     @NonNull PlatformPlayer executeCommand(@NonNull String command);
     @NonNull PlatformPlayer executeProxyCommand(@NonNull String command);

@@ -122,6 +122,11 @@ public class BungeeCordPlayerAdapter implements PlatformPlayerAdapter {
         return -1;
     }
 
+    @Override
+    public int getEntityId(@NonNull Object platformPlayer) {
+        return 0;
+    }
+
     private ProxiedPlayer getPlayerFrom(Object object) {
         if (object instanceof ProxiedPlayer player) return player;
         return null;

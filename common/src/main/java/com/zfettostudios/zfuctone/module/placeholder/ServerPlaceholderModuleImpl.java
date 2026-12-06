@@ -18,7 +18,8 @@ public class ServerPlaceholderModuleImpl extends StandardPlaceholderModuleImpl<S
         return ServerPlaceholderModule.class;
     }
 
-    protected void internalEnable() {
+    @Override
+    protected void onEnable() {
         register(config().serverType(), permission().serverTypeUse(), _ -> ZFuctoneProvider.get().getPlatformType().name());
         register(config().serverPlayersOnline(), permission().serverPlayersOnlineUse(), _ -> String.valueOf(serverAdapter.getPlayersOnline()));
         register(config().serverPlayersMax(), permission().serverPlayersMaxUse(), _ -> String.valueOf(serverAdapter.getPlayersMax()));

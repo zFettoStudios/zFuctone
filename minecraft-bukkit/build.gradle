@@ -35,3 +35,7 @@ processResources {
         expand props
     }
 }
+
+downgradeJar {
+    archiveFileName = "$project_name-Bukkit-${project_version}.jar"
+}

@@ -2,3 +2,7 @@ dependencies {
     implementation project(":api")
     implementation project(":common")
 }
+
+downgradeJar {
+    archiveFileName = "$project_name-Hytale-${project_version}.jar"
+}

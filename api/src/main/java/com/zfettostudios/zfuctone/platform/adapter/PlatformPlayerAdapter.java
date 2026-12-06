@@ -43,4 +43,6 @@ public interface PlatformPlayerAdapter {
     @NonNull String getWorldEnvironment(@NonNull Object platformPlayer);
 
     double distance(@NonNull Object first, @NonNull Object second);
+
+    int getEntityId(@NonNull Object platformPlayer);
 }

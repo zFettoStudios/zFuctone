@@ -20,7 +20,6 @@ subprojects {
     apply plugin: "java"
     apply plugin: "java-library"
     apply plugin: "com.gradleup.shadow"
-    apply plugin: "com.github.gmazzo.buildconfig"
     apply plugin: "xyz.wagyourtail.jvmdowngrader"
     apply plugin: "io.freefair.lombok"
     apply from: "$rootDir/libraries.gradle"
@@ -35,7 +34,6 @@ subprojects {
         gradlePluginPortal()
         google()
 
-        maven { url = maven_2_repository }
         maven { url = sonatype_repository }
         maven { url = papermc_repository }
         maven { url = spigotmc_repository }
@@ -45,7 +43,6 @@ subprojects {
         maven { url = helpch_repository }
         maven { url = viaversion_repository }
         maven { url = opencollab_repository }
-        //maven { url = codemc_repository }
         maven { url = minecraft_repository }
     }
 
@@ -96,7 +93,6 @@ subprojects {
         compileOnly libraries.integration.floodgate
         compileOnly libraries.integration.flectonepulse
         compileOnly libraries.integration.luckperms
-        //compileOnly libraries.integration.skinsrestorer
         compileOnly libraries.integration.miniplaceholders
 
         compileOnly libraries.netty
@@ -113,7 +109,7 @@ subprojects {
     }
 
     shadowJar {
-        archiveFileName = "$project_name-${getModuleName(project.name)}-${project_version}-raw.jar"
+        archiveFileName = "$project_name-${project.name}-${project_version}-raw.jar"
 
         if (project.name != "minecraft-bukkit" && project.name != "minecraft-velocity") {
             relocate("net.kyori", "${project_path_libraries}")
@@ -161,22 +157,12 @@ subprojects {
         inputFile = tasks.named("shadowJar").flatMap { it.archiveFile }
         downgradeTo = JavaVersion.VERSION_21
 
-        archiveFileName = "$project_name-${getModuleName(project.name)}-${project_version}.jar"
+        archiveFileName = "$project_name-${project.name}-${project_version}.jar"
         destinationDirectory = rootProject.layout.buildDirectory.dir("compiled")
     }
 
     tasks.named("build") {
         dependsOn tasks.named("downgradeJar")
-    }
-
-    buildConfig {
-        className("BuildConstant")
-        packageName("${project_group}.model.constant")
-        rootProject.ext.properties.findAll { key, value ->
-            !key.toString().contains(".") && !key.toString().contains("-")
-        }.each { key, value ->
-            buildConfigField("String", key.toString().toUpperCase(), "\"${value.toString()}\"")
-        }
     }
 
     sourceSets {
@@ -185,14 +171,4 @@ subprojects {
             resources.srcDirs = []
         }
     }
-}
-
-static def getModuleName(String projectName) {
-    if (projectName == "minecraft-bukkit") return "Bukkit"
-    else if (projectName == "minecraft-velocity") return "Velocity"
-    else if (projectName == "minecraft-bungeecord") return "BungeeCord"
-    else if (projectName == "minecraft-core") return "Core"
-    else if (projectName == "hytale") return "Hytale"
-
-    return projectName
 }

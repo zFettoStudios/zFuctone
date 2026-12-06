@@ -8,6 +8,7 @@ import lombok.experimental.Accessors;
 import com.zfettostudios.zfuctone.ZFuctone;
 import com.zfettostudios.zfuctone.exception.InvalidTypeException;
 import com.zfettostudios.zfuctone.file.FileFacade;
+import com.zfettostudios.zfuctone.model.config.setting.SoundSetting;
 import com.zfettostudios.zfuctone.model.constant.minecraft.player.PlayerGameMode;
 import com.zfettostudios.zfuctone.model.value.destination.BossBar;
 import com.zfettostudios.zfuctone.model.value.destination.HeadText;
@@ -18,6 +19,7 @@ import com.zfettostudios.zfuctone.module.integration.geyser.GeyserModule;
 import com.zfettostudios.zfuctone.module.integration.luckperms.LuckPermsModule;
 import com.zfettostudios.zfuctone.module.integration.viaversion.ViaVersionModule;
 import com.zfettostudios.zfuctone.platform.adapter.PlatformPlayerAdapter;
+import com.zfettostudios.zfuctone.platform.player.SoundPlayer;
 import com.zfettostudios.zfuctone.platform.render.ActionBarRender;
 import com.zfettostudios.zfuctone.platform.render.BossBarRender;
 import com.zfettostudios.zfuctone.platform.render.BrandRender;
@@ -48,11 +50,17 @@ public abstract class PlatformPlayerImpl implements PlatformPlayer {
     protected static final LazyInstance<TabListRender> tabListRender = LazyInstance.builder(TabListRender.class).get(zfuctone -> zfuctone.renderProvider().tabListRender()).build();
     protected static final LazyInstance<ToastRender> toastRender = LazyInstance.builder(ToastRender.class).get(zfuctone -> zfuctone.renderProvider().toastRender()).build();
     protected static final LazyInstance<ChatRender> chatRender = LazyInstance.builder(ChatRender.class).get(zfuctone -> zfuctone.renderProvider().chatRender()).build();
+    protected static final LazyInstance<SoundPlayer> soundPlayer = LazyInstance.builder(SoundPlayer.class).get(ZFuctone::soundPlayer).build();
 
     @Accessors(fluent = true)
     protected final UUID uuid;
     @Setter
     protected Object rawPlayer;
+
+    @Override
+    public int getEntityId() {
+        return playerAdapter.get().getEntityId(rawPlayer);
+    }
 
     @Override
     public <T> @NonNull T getRawPlayer(@NonNull Class<T> type) {
@@ -174,6 +182,11 @@ public abstract class PlatformPlayerImpl implements PlatformPlayer {
     @Override
     public @NonNull PlatformPlayer executeProxyCommand(@NonNull String command) {
         if (isOnline()) playerAdapter.get().executeProxyCommand(rawPlayer, command);
+        return this;
+    }
+
+    @Override
+    public @NonNull PlatformPlayer playSound(@NonNull SoundSetting sound) {
         return this;
     }
 

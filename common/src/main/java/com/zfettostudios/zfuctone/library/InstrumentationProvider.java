@@ -25,7 +25,6 @@ public final class InstrumentationProvider {
         .artifactId("byte-buddy-agent")
         .version(BuildConstant.BYTEBUDDY_VERSION)
         .repository(BuildConstant.MAVEN_REPOSITORY)
-        .fallbackRepository(BuildConstant.MAVEN_2_REPOSITORY)
         .checksumFromBase64("TXL0kbJy9GHZR2AYqtoBn6Nm3bB6b+7Ok0C7W1q2S90=")
         .build();
 

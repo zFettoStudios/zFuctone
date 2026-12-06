@@ -4,10 +4,13 @@ import com.zfettostudios.zfuctone.library.LibraryManager;
 import com.zfettostudios.zfuctone.model.constant.type.PlatformType;
 import com.zfettostudios.zfuctone.module.placeholder.MinecraftServerPlaceholderModule;
 import com.zfettostudios.zfuctone.module.placeholder.ServerPlaceholderModule;
+import com.zfettostudios.zfuctone.platform.player.MinecraftSoundPlayer;
+import com.zfettostudios.zfuctone.platform.player.SoundPlayer;
 import com.zfettostudios.zfuctone.provider.MinecraftPacketProvider;
 import com.zfettostudios.zfuctone.provider.MinecraftRenderProvider;
 import com.zfettostudios.zfuctone.provider.RenderProvider;
 import com.zfettostudios.zfuctone.resolver.ReflectionResolver;
+import org.jspecify.annotations.NonNull;
 
 public abstract class MinecraftZFuctone extends ZFuctoneImpl {
     public MinecraftZFuctone(ReflectionResolver reflectionResolver, PlatformType platformType, LibraryManager libraryManager) {
@@ -17,8 +20,12 @@ public abstract class MinecraftZFuctone extends ZFuctoneImpl {
     }
 
     @Override
-    protected void minecraftDisable() {
+    public @NonNull ZFuctone disable() {
+        super.disable();
+
         MinecraftPacketProvider.get().terminate();
+
+        return this;
     }
 
     public abstract static class MinecraftBuilder extends ZFuctoneImpl.Builder {
@@ -30,6 +37,11 @@ public abstract class MinecraftZFuctone extends ZFuctoneImpl {
         @Override
         protected ServerPlaceholderModule buildServerPlaceholderModule() {
             return new MinecraftServerPlaceholderModule();
+        }
+
+        @Override
+        protected SoundPlayer buildSoundPlayer() {
+            return new MinecraftSoundPlayer();
         }
     }
 }

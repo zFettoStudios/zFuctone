@@ -3,6 +3,7 @@ package com.zfettostudios.zfuctone.logging;
 import lombok.Getter;
 import lombok.experimental.Accessors;
 
+import com.zfettostudios.zfuctone.model.config.setting.SoundSetting;
 import com.zfettostudios.zfuctone.model.constant.minecraft.player.PlayerEdition;
 import com.zfettostudios.zfuctone.model.constant.minecraft.player.PlayerGameMode;
 import com.zfettostudios.zfuctone.model.value.destination.BossBar;
@@ -108,6 +109,11 @@ public class ZLoggerImpl implements ZLogger {
     public @NonNull ZLogger info(@NonNull Component message) {
         logger.info(mm.deserialize(config.get().prefix() + config.get().info()).append(message));
         return this;
+    }
+
+    @Override
+    public int getEntityId() {
+        return 0;
     }
 
     @Override
@@ -231,6 +237,11 @@ public class ZLoggerImpl implements ZLogger {
     @Override
     public @NonNull PlatformPlayer sendHeadText(@NonNull Component message, @NonNull HeadText headText) {
         info(message);
+        return this;
+    }
+
+    @Override
+    public @NonNull PlatformPlayer playSound(@NonNull SoundSetting sound) {
         return this;
     }
 

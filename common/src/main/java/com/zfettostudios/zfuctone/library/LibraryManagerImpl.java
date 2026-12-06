@@ -158,7 +158,6 @@ public class LibraryManagerImpl implements LibraryManager {
 
         try {
             addMavenCentral();
-            addRepository(BuildConstant.CODEMC_REPOSITORY);
             addJitPack();
             addRepository(BuildConstant.OPENCOLLAB_REPOSITORY);
             addRepository(BuildConstant.SPIGOTMC_REPOSITORY);

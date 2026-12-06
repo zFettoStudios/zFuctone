@@ -6,6 +6,6 @@ public class MinecraftServerPlaceholderModule extends ServerPlaceholderModuleImp
     @Override
     protected void onEnable() {
         register(config().serverVersion(), permission().serverVersionUse(), _ -> PacketEvents.getAPI().getServerManager().getVersion().getReleaseName());
-        internalEnable();
+        super.onEnable();
     }
 }

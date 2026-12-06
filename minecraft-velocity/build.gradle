@@ -10,3 +10,7 @@ dependencies {
 
     compileOnly libraries.packeteventsmodern.velocity
 }
+
+downgradeJar {
+    archiveFileName = "$project_name-Velocity-${project_version}.jar"
+}

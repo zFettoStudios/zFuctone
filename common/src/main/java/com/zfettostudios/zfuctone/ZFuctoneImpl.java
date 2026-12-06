@@ -46,6 +46,7 @@ import com.zfettostudios.zfuctone.module.placeholder.ServerPlaceholderModule;
 import com.zfettostudios.zfuctone.module.placeholder.ServerPlaceholderModuleImpl;
 import com.zfettostudios.zfuctone.platform.adapter.PlatformPlayerAdapter;
 import com.zfettostudios.zfuctone.platform.adapter.PlatformServerAdapter;
+import com.zfettostudios.zfuctone.platform.player.SoundPlayer;
 import com.zfettostudios.zfuctone.platform.registry.CommandRegistry;
 import com.zfettostudios.zfuctone.platform.registry.ListenerRegistry;
 import com.zfettostudios.zfuctone.platform.registry.ListenerRegistryImpl;
@@ -84,6 +85,7 @@ public abstract class ZFuctoneImpl implements ZFuctone {
     protected final ListenerRegistry listenerRegistry;
     protected final CommandRegistry commandRegistry;
     protected final RenderProvider renderProvider;
+    protected final SoundPlayer soundPlayer;
 
     @Getter(AccessLevel.NONE)
     protected final Builder builder;
@@ -111,7 +113,8 @@ public abstract class ZFuctoneImpl implements ZFuctone {
         listenerRegistry = new ListenerRegistryImpl();
         commandRegistry = builder.buildCommandRegistry();
 
-        renderProvider = builder().buildRenderProvider();
+        renderProvider = builder.buildRenderProvider();
+        soundPlayer = builder.buildSoundPlayer();
 
         playerService = new PlatformPlayerServiceImpl();
         messageDispatcher = new MessageDispatcherImpl();
@@ -165,8 +168,6 @@ public abstract class ZFuctoneImpl implements ZFuctone {
 
         logger.logDisabled();
 
-        minecraftDisable();
-
         isEnable = false;
         return this;
     }
@@ -210,8 +211,6 @@ public abstract class ZFuctoneImpl implements ZFuctone {
 
     protected abstract void registerTaskScheduler();
 
-    protected abstract void minecraftDisable();
-
     protected void registerModules() {
         moduleController.register(ViaVersionModule.class, new ViaVersionModuleImpl());
         moduleController.register(GeyserModule.class, new GeyserModuleImpl());
@@ -247,5 +246,7 @@ public abstract class ZFuctoneImpl implements ZFuctone {
         protected abstract RenderProvider buildRenderProvider();
 
         protected abstract ServerPlaceholderModule buildServerPlaceholderModule();
+
+        protected abstract SoundPlayer buildSoundPlayer();
     }
 }

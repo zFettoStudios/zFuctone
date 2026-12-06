@@ -1,0 +1,11 @@
+apply plugin: "com.github.gmazzo.buildconfig"
+
+buildConfig {
+    className("BuildConstant")
+    packageName("${project_group}.model.constant")
+    rootProject.ext.properties.findAll { key, value ->
+        !key.toString().contains(".") && !key.toString().contains("-")
+    }.each { key, value ->
+        buildConfigField("String", key.toString().toUpperCase(), "\"${value.toString()}\"")
+    }
+}
