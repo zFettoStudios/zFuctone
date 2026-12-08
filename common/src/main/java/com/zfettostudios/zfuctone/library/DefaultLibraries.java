@@ -39,6 +39,7 @@ final class DefaultLibraries {
         required.add(library(relocations, "tools{}jackson{}core", "jackson-databind", BuildConstant.JACKSON_VERSION, BuildConstant.MAVEN_REPOSITORY, null));
         required.add(library(relocations, "com{}fasterxml{}jackson{}core", "jackson-annotations", BuildConstant.JACKSON_ANNOTATIONS_VERSION, BuildConstant.MAVEN_REPOSITORY, null));
         required.add(library(relocations, "tools{}jackson{}dataformat", "jackson-dataformat-yaml", BuildConstant.JACKSON_VERSION, BuildConstant.MAVEN_REPOSITORY, null));
+        required.add(library(relocations, "tools{}jackson{}dataformat", "jackson-dataformat-toml", BuildConstant.JACKSON_VERSION, BuildConstant.MAVEN_REPOSITORY, null));
         required.add(library(relocations, "org{}snakeyaml", "snakeyaml-engine", BuildConstant.SNAKEYAML_VERSION, BuildConstant.MAVEN_REPOSITORY, null));
 
         // used by the plugin (MessageFormatter) and by PacketEvents

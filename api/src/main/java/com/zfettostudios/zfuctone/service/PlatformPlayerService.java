@@ -16,13 +16,13 @@ public interface PlatformPlayerService extends Reloadable<PlatformPlayerService>
 
     @NonNull List<PlatformPlayer> getPlatformPlayers();
 
+    @NonNull List<PlatformPlayer> getPlatformPlayers(@NonNull PlatformPlayer... except);
+
     @NonNull PlatformPlayerService addPlatformPlayer(@NonNull PlatformPlayer platformPlayer);
 
     @NonNull PlatformPlayerService removePlatformPlayer(@NonNull UUID uuid);
 
     @NonNull PlatformPlayerService removePlatformPlayer(@NonNull String nickname);
-
-    @NonNull List<PlatformPlayer> getOnlinePlayers();
 
     @NonNull PlatformPlayer[] getPlayers(@NonNull PlatformPlayer sender, @NonNull Range range);
 }

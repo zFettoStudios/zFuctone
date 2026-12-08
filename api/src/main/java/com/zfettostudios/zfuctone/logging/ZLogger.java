@@ -11,10 +11,8 @@ public interface ZLogger extends PlatformPlayer {
     @NonNull ZLogger logDisabling();
     @NonNull ZLogger logDisabled();
 
-
     @NonNull ZLogger logReloading();
     @NonNull ZLogger logReloaded();
-
 
     @NonNull ZLogger logDescription();
 

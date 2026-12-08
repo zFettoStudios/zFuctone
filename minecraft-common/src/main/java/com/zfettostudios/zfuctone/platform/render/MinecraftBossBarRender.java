@@ -31,7 +31,7 @@ public class MinecraftBossBarRender implements BossBarRender {
         ((MinecraftPlatformPlayer) recipient).user().sendPacket(addWrapper);
 
         taskScheduler.get().runAsyncLater(() ->
-            ((MinecraftPlatformPlayer) recipient).user().sendPacket(new WrapperPlayServerBossBar(bossBarUUID, WrapperPlayServerBossBar.Action.REMOVE)), bossBar.duration());
+            ((MinecraftPlatformPlayer) recipient).user().sendPacket(new WrapperPlayServerBossBar(bossBarUUID, WrapperPlayServerBossBar.Action.REMOVE)), bossBar.times().stay());
 
         return this;
     }

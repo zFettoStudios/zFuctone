@@ -1,11 +1,9 @@
 package com.zfettostudios.zfuctone.factory;
 
-import com.zfettostudios.zfuctone.model.value.destination.Destination;
-import com.zfettostudios.zfuctone.model.value.destination.DestinationImpl;
-import com.zfettostudios.zfuctone.model.value.PlaceholderContext;
-import com.zfettostudios.zfuctone.model.value.PlaceholderContextImpl;
+import com.zfettostudios.zfuctone.model.context.PlaceholderContext;
+import com.zfettostudios.zfuctone.model.context.PlaceholderContextImpl;
 import com.zfettostudios.zfuctone.model.value.string.ValueString;
-import com.zfettostudios.zfuctone.model.value.ValueStringImpl;
+import com.zfettostudios.zfuctone.model.value.string.ValueStringImpl;
 import com.zfettostudios.zfuctone.module.integration.IntegrationHook;
 import com.zfettostudios.zfuctone.module.integration.IntegrationHookEmpty;
 import com.zfettostudios.zfuctone.util.lazy.LazyInstance;
@@ -44,10 +42,5 @@ public class ModelFactoryImpl implements ModelFactory {
     @Override
     public @NonNull IntegrationHook<?> emptyIntegrationHook() {
         return emptyIntegrationHook.get();
-    }
-
-    @Override
-    public @NonNull Destination buildDestinationValue(Destination.@NonNull Type type) {
-        return new DestinationImpl(type);
     }
 }

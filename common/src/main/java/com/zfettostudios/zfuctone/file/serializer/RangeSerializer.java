@@ -9,7 +9,7 @@ import tools.jackson.databind.ValueSerializer;
 public class RangeSerializer extends ValueSerializer<Range> {
     @Override
     public void serialize(Range value, JsonGenerator generator, SerializationContext context) throws JacksonException {
-        Range target = value != null ? value : Range.DEFAULT;
+        Range target = value != null ? value : new Range();
 
         switch (target.type()) {
             case PROXY, SERVER, PLAYER -> generator.writeString(target.type().name());

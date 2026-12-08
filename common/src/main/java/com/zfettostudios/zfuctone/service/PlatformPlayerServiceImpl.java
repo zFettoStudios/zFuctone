@@ -11,10 +11,12 @@ import com.zfettostudios.zfuctone.util.lazy.LazyInstance;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
@@ -54,6 +56,17 @@ public class PlatformPlayerServiceImpl implements PlatformPlayerService {
     }
 
     @Override
+    public @NonNull List<PlatformPlayer> getPlatformPlayers(@NonNull PlatformPlayer... except) {
+        Set<PlatformPlayer> excluded = except.length == 0 ? Set.of() : Set.of(except);
+        List<PlatformPlayer> players = new ArrayList<>(onlinePlayers.size());
+
+        for (PlatformPlayer player : onlinePlayers.values())
+            if (player != null && !excluded.contains(player)) players.add(player);
+
+        return players;
+    }
+
+    @Override
     public @NonNull PlatformPlayerService addPlatformPlayer(@NonNull PlatformPlayer platformPlayer) {
         onlinePlayers.put(platformPlayer.uuid(), platformPlayer);
         return this;
@@ -69,11 +82,6 @@ public class PlatformPlayerServiceImpl implements PlatformPlayerService {
     public @NonNull PlatformPlayerService removePlatformPlayer(@NonNull String nickname) {
         onlinePlayers.remove(playerAdapter.get().getUUIDFromNickname(nickname));
         return this;
-    }
-
-    @Override
-    public @NonNull List<PlatformPlayer> getOnlinePlayers() {
-        return List.copyOf(onlinePlayers.values());
     }
 
     @Override

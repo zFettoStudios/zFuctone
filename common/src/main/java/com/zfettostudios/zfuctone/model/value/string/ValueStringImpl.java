@@ -1,8 +1,7 @@
-package com.zfettostudios.zfuctone.model.value;
+package com.zfettostudios.zfuctone.model.value.string;
 
 import lombok.Getter;
 
-import com.zfettostudios.zfuctone.model.value.string.ValueString;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 

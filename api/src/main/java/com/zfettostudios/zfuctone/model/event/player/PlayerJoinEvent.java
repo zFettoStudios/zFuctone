@@ -1,5 +1,6 @@
 package com.zfettostudios.zfuctone.model.event.player;
 
+import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.Setter;
@@ -14,6 +15,7 @@ import org.jspecify.annotations.NonNull;
 @RequiredArgsConstructor
 public class PlayerJoinEvent implements PlayerEvent<PlayerJoinEvent> {
     private final @NonNull PlatformPlayer player;
+    @Getter(value = AccessLevel.NONE)
     private final @NonNull Runnable removeJoinMessage;
     private boolean cancelled = false;
 

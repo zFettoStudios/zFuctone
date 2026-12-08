@@ -1,28 +1,29 @@
 package com.zfettostudios.zfuctone.file;
 
-import lombok.RequiredArgsConstructor;
-
 import com.zfettostudios.zfuctone.exception.FileWriteException;
-import com.zfettostudios.zfuctone.model.config.localization.Localization;
 import com.zfettostudios.zfuctone.model.file.FilePack;
-import org.jspecify.annotations.NonNull;
-
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
+import lombok.RequiredArgsConstructor;
+import org.jspecify.annotations.NonNull;
 
 @RequiredArgsConstructor
 public class FileWriterImpl implements FileWriter {
+
     private final FileFacadeImpl fileFacade;
 
-    private  <T> T save(T file, Path path) {
+    private <T> T save(T file, Path path) {
         try {
             Path parentPath = path.getParent();
-            if (parentPath != null && !Files.exists(parentPath)) Files.createDirectories(parentPath);
+            if (parentPath != null) {
+                Files.createDirectories(parentPath);
+            }
 
-            fileFacade.mapper().writeValue(path.toFile(), file);
+            fileFacade.yamlMapper().writeValue(path.toFile(), file);
             return file;
         } catch (IOException e) {
             throw new FileWriteException(path, e);
@@ -35,39 +36,35 @@ public class FileWriterImpl implements FileWriter {
     }
 
     @Override
-    public  <T> @NonNull CompletableFuture<T> saveAsync(@NonNull T file) {
-        return saveAsync(file, fileFacade.getFilePath(file, fileFacade.dataPath(), fileFacade.localizationsPath()));
+    public <T> @NonNull CompletableFuture<T> saveAsync(@NonNull T file) {
+        return saveAsync(file, fileFacade.getFilePath(file));
     }
 
     @Override
     public @NonNull CompletableFuture<FilePack> saveAsync(@NonNull FilePack files) {
         return CompletableFuture.allOf(
             saveAsync(files.config()),
-            saveAsync(files.command()),
             saveAsync(files.integration()),
             saveAsync(files.message()),
             saveAsync(files.permission()),
             saveAsync(files.placeholder()),
-            saveAsyncLocalizations(files.localizations())
+            saveMapAsync(files.localizations(), fileFacade.localizationsPath()),
+            saveMapAsync(files.commands(), fileFacade.commandsPath())
         ).thenApply(_ -> files);
     }
 
-    private CompletableFuture<Void> saveAsyncLocalizations(Map<String, Localization> localizations) {
-        if (localizations == null || localizations.isEmpty()) return CompletableFuture.completedFuture(null);
+    private <V> CompletableFuture<Void> saveMapAsync(Map<String, V> entries, Path directory) {
+        if (entries == null || entries.isEmpty()) return CompletableFuture.completedFuture(null);
 
-        return CompletableFuture.allOf(localizations.entrySet().stream()
+        CompletableFuture<?>[] futures = entries.entrySet().stream()
             .map(entry -> {
-                Path filePath = fileFacade.localizationsPath().resolve(resolveFileName(entry.getKey().toLowerCase()));
-                if (!Files.exists(fileFacade.localizationsPath().resolve(filePath))) return CompletableFuture.completedFuture(null);
+                Path filePath = directory.resolve(entry.getKey().toLowerCase(Locale.ROOT) + ".yml");
+                if (!Files.exists(filePath)) return CompletableFuture.completedFuture(null);
 
                 return saveAsync(entry.getValue(), filePath);
             })
-            .toArray(CompletableFuture[]::new));
-    }
+            .toArray(CompletableFuture[]::new);
 
-    private String resolveFileName(String langKey) {
-        if (Files.exists(fileFacade.localizationsPath().resolve(langKey + ".yaml"))) return langKey + ".yaml";
-
-        return langKey + ".yml";
+        return CompletableFuture.allOf(futures);
     }
 }

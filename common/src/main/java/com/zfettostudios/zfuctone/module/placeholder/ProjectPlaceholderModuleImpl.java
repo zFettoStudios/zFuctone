@@ -1,13 +1,8 @@
 package com.zfettostudios.zfuctone.module.placeholder;
 
 import com.zfettostudios.zfuctone.module.Module;
-import com.zfettostudios.zfuctone.model.config.setting.PermissionSetting;
-import com.zfettostudios.zfuctone.model.config.setting.PlaceholderSetting;
 import com.zfettostudios.zfuctone.model.constant.BuildConstant;
-import com.zfettostudios.zfuctone.model.value.PlaceholderContext;
 import org.jspecify.annotations.NonNull;
-
-import java.util.function.Function;
 
 public class ProjectPlaceholderModuleImpl extends StandardPlaceholderModuleImpl<ProjectPlaceholderModule> implements ProjectPlaceholderModule {
     @Override

@@ -9,6 +9,7 @@ import com.zfettostudios.zfuctone.model.config.setting.CooldownSetting;
 import com.zfettostudios.zfuctone.model.config.setting.EnableSetting;
 import com.zfettostudios.zfuctone.model.config.setting.SoundSetting;
 import com.zfettostudios.zfuctone.model.value.destination.Destination;
+import com.zfettostudios.zfuctone.model.value.destination.DestinationImpl;
 
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
@@ -16,7 +17,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
 @Getter
 @Setter
 @Accessors(fluent = true)
-@FilePath(path = "command.yml")
+@FilePath(path = "command")
 public class CommandConfig implements EnableSetting {
     private Boolean enable = true;
     private final ZFuctone zfuctone = new ZFuctone();
@@ -39,7 +40,7 @@ public class CommandConfig implements EnableSetting {
         public static class Reload implements EnableSetting {
             private Boolean enable = true;
             private final List<String> aliases = new CopyOnWriteArrayList<>();
-            private Destination destination = Destination.DEFAULT;
+            private Destination destination = new DestinationImpl().type(Destination.Type.CHAT);
             private final CooldownSetting cooldown = new CooldownSetting();
             private final SoundSetting sound = new SoundSetting();
 

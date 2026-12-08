@@ -1,5 +1,7 @@
 package com.zfettostudios.zfuctone.annotation.config;
 
+import com.zfettostudios.zfuctone.model.constant.path.DirectoryType;
+import com.zfettostudios.zfuctone.model.constant.path.ExtensionType;
 import org.jspecify.annotations.NonNull;
 
 import java.lang.annotation.ElementType;
@@ -11,6 +13,6 @@ import java.lang.annotation.Target;
 @Target(ElementType.TYPE)
 public @interface FilePath {
     @NonNull String path();
-
-    boolean localization() default false;
+    @NonNull ExtensionType extension() default ExtensionType.YAML;
+    @NonNull DirectoryType directory() default DirectoryType.ROOT;
 }

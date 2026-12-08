@@ -1,5 +1,6 @@
 package com.zfettostudios.zfuctone.module.integration.miniplaceholders;
 
+import com.zfettostudios.zfuctone.ZFuctone;
 import com.zfettostudios.zfuctone.model.config.IntegrationConfig;
 import com.zfettostudios.zfuctone.model.config.PermissionConfig;
 import com.zfettostudios.zfuctone.module.Module;
@@ -7,6 +8,8 @@ import com.zfettostudios.zfuctone.module.integration.IntegrationHook;
 import com.zfettostudios.zfuctone.module.integration.IntegrationModuleImpl;
 import com.zfettostudios.zfuctone.platform.entity.PlatformPlayer;
 import com.zfettostudios.zfuctone.provider.ZFuctoneProvider;
+import com.zfettostudios.zfuctone.scheduler.TaskScheduler;
+import com.zfettostudios.zfuctone.util.lazy.LazyInstance;
 import io.github.miniplaceholders.api.MiniPlaceholders;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.MiniMessage;
@@ -15,6 +18,9 @@ import org.jspecify.annotations.NonNull;
 
 public class MiniPlaceholdersModuleImpl extends IntegrationModuleImpl<MiniPlaceholdersModule> implements MiniPlaceholdersModule {
     private final IntegrationHook<?> integration;
+    private final LazyInstance<TaskScheduler> taskScheduler = LazyInstance.builder(TaskScheduler.class)
+        .get(ZFuctone::taskScheduler)
+        .build();
 
     public MiniPlaceholdersModuleImpl() {
         if (isEnable()) integration = new MiniPlaceholdersIntegration();
@@ -42,12 +48,12 @@ public class MiniPlaceholdersModuleImpl extends IntegrationModuleImpl<MiniPlaceh
     @Override
     public @NonNull Component setPlaceholders(@NonNull PlatformPlayer sender,
                                               @NonNull String input, @NonNull TagResolver... tagResolvers) {
-        return MiniMessage.miniMessage().deserialize(input,
+        return taskScheduler.get().runSync(() -> MiniMessage.miniMessage().deserialize(input,
             TagResolver.resolver(tagResolvers),
             audienceGlobalPlaceholders(),
             audiencePlaceholders(),
             globalPlaceholders()
-        );
+        )).join();
     }
 
     @Override

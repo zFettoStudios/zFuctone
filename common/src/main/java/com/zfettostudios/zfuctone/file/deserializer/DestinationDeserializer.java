@@ -3,10 +3,13 @@ package com.zfettostudios.zfuctone.file.deserializer;
 import com.zfettostudios.zfuctone.model.value.destination.ActionBar;
 import com.zfettostudios.zfuctone.model.value.destination.BossBar;
 import com.zfettostudios.zfuctone.model.value.destination.Destination;
+import com.zfettostudios.zfuctone.model.value.destination.DestinationImpl;
 import com.zfettostudios.zfuctone.model.value.destination.HeadText;
+import com.zfettostudios.zfuctone.model.value.destination.ScreenText;
 import com.zfettostudios.zfuctone.model.value.destination.Times;
 import com.zfettostudios.zfuctone.model.value.destination.Title;
 import com.zfettostudios.zfuctone.model.value.destination.Toast;
+import com.zfettostudios.zfuctone.model.value.string.ValueString;
 import tools.jackson.core.JacksonException;
 import tools.jackson.core.JsonParser;
 import tools.jackson.core.JsonToken;
@@ -18,29 +21,30 @@ public class DestinationDeserializer extends ValueDeserializer<Destination> {
 
     @Override
     public Destination deserialize(JsonParser parser, DeserializationContext context) throws JacksonException {
-        if (parser.currentToken() != JsonToken.START_OBJECT) return Destination.DEFAULT;
+        if (parser.currentToken() != JsonToken.START_OBJECT) return new DestinationImpl();
 
         JsonNode node = context.readTree(parser);
-        if (node == null || !node.isObject()) return Destination.DEFAULT;
+        if (node == null || !node.isObject()) return new DestinationImpl();
 
         Destination.Type type = parseEnumOrDefault(node.path("type"),
             Destination.Type.class, Destination.Type.CHAT, context);
 
         return switch (type) {
-            case CHAT, BRAND, TAB_HEADER, TAB_FOOTER -> Destination.build(type);
-            case ACTION_BAR -> new ActionBar(parseTimes(node.path("times"), Times.DEFAULT));
+            case CHAT, BRAND, TAB_HEADER, TAB_FOOTER -> new DestinationImpl().type(type);
+            case ACTION_BAR -> new ActionBar(parseTimes(node.path("times"), new Times()));
             case BOSS_BAR -> parseBossBar(node, context);
-            case TITLE, SUBTITLE -> parseTitle(type, node);
+            case TITLE -> parseTitle(node);
             case TOAST -> parseToast(node, context);
             case HEAD_TEXT -> parseHeadText(node, context);
+            case SCREEN_TEXT -> new ScreenText();
         };
     }
 
     private BossBar parseBossBar(JsonNode node, DeserializationContext context) {
-        BossBar defaults = BossBar.DEFAULT;
+        BossBar defaults = new BossBar();
 
         return new BossBar(
-            node.path("duration").asLong(defaults.duration()),
+            parseTimes(node.path("times"), new Times()),
             (float) node.path("health").asDouble(defaults.health()),
             parseEnumOrDefault(
                 node.path("overlay"),
@@ -58,23 +62,22 @@ public class DestinationDeserializer extends ValueDeserializer<Destination> {
         );
     }
 
-    private Title parseTitle(Destination.Type type, JsonNode node) {
-        Title defaults = new Title(type);
+    private Title parseTitle(JsonNode node) {
+        Title defaults = new Title();
 
-        return new Title(type, node.path("subtitle").asString(defaults.subtitle()),
+        return new Title(ValueString.build(node.path("subtitle").asString(defaults.subtitle().asString())),
             parseTimes(node.path("times"), defaults.times()));
     }
 
     private Toast parseToast(JsonNode node, DeserializationContext context) {
-        Toast defaults = Toast.DEFAULT;
+        Toast defaults = new Toast();
 
         return new Toast(node.path("icon").asString(defaults.icon()),
-            node.path("description").asString(defaults.description()),
             parseEnumOrDefault(node.path("style"), Toast.Style.class, defaults.style(), context));
     }
 
     private HeadText parseHeadText(JsonNode node, DeserializationContext context) {
-        HeadText defaults = HeadText.DEFAULT;
+        HeadText defaults = new HeadText();
 
         return new HeadText(
             node.path("visible_to_self").asBoolean(defaults.visibleToSelf()),
@@ -84,7 +87,7 @@ public class DestinationDeserializer extends ValueDeserializer<Destination> {
             node.path("row").asInt(defaults.row()),
             node.path("max_count").asInt(defaults.maxCount()),
             node.path("distance").asDouble(defaults.distance()),
-            node.path("life_time").asLong(defaults.lifeTime()),
+            parseTimes(node.path("times"), defaults.times()),
             parseModern(node.path("modern"), defaults.modern(), context)
         );
     }
@@ -100,7 +103,6 @@ public class DestinationDeserializer extends ValueDeserializer<Destination> {
             modernNode.path("disable_see_through_when_sneaking")
                 .asBoolean(defaults.disableSeeThroughWhenSneaking()),
             modernNode.path("background").asString(defaults.background()),
-            modernNode.path("animation_time").asLong(defaults.animationTime()),
             (float) modernNode.path("offset_x").asDouble(defaults.offsetX()),
             (float) modernNode.path("offset_y").asDouble(defaults.offsetY()),
             (float) modernNode.path("offset_z").asDouble(defaults.offsetZ()),

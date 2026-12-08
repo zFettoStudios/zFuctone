@@ -15,7 +15,7 @@ import java.util.concurrent.ConcurrentHashMap;
 @Getter
 @Setter
 @Accessors(fluent = true)
-@FilePath(path = "placeholder.yml")
+@FilePath(path = "placeholder")
 public class PlaceholderConfig implements EnableSetting {
     private Boolean enable = true;
     private final Map<String, PlaceholderValueSetting> values = new ConcurrentHashMap<>();

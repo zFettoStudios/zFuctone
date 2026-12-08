@@ -1,14 +1,25 @@
 package com.zfettostudios.zfuctone.model.value.destination;
 
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import lombok.experimental.Accessors;
+
+import com.zfettostudios.zfuctone.model.value.string.ValueString;
 import org.jspecify.annotations.NonNull;
 
-public record Title(@NonNull Type type, @NonNull String subtitle, @NonNull Times times) implements Destination {
+@Getter
+@Setter
+@Accessors(fluent = true)
+@AllArgsConstructor
+@NoArgsConstructor
+public class Title implements Destination {
+    private @NonNull ValueString subtitle = ValueString.build();
+    private @NonNull Times times = new Times();
 
-    public Title(@NonNull Type type) {
-        this(type, "", new Times());
-    }
-
-    public Title() {
-        this(Type.TITLE, "", new Times());
+    @Override
+    public @NonNull Type type() {
+        return Type.TITLE;
     }
 }

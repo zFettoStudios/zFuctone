@@ -69,6 +69,7 @@ subprojects {
         compileOnly libraries.jackson.annotations
         compileOnly libraries.jackson.snakeyaml
         compileOnly libraries.jackson.dataformat.yaml
+        compileOnly libraries.jackson.dataformat.toml
 
         compileOnly libraries.cloud.core
         compileOnly libraries.cloud.annotations

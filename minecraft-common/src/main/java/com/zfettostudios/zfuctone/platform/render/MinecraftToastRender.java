@@ -24,8 +24,7 @@ import java.util.concurrent.ConcurrentHashMap;
 
 public class MinecraftToastRender implements ToastRender {
     @Override
-    public @NonNull ToastRender render(@NonNull PlatformPlayer recipient, @NonNull Component title,
-                                       @NonNull Component description, @NonNull Toast toast) {
+    public @NonNull ToastRender render(@NonNull PlatformPlayer recipient, @NonNull Component title, @NonNull Toast toast) {
         if (recipient.isConsole() || ((MinecraftPlatformPlayer) recipient).user().getChannel() == null) return this;
 
         ItemType itemType = ItemTypes.getByName(toast.icon());

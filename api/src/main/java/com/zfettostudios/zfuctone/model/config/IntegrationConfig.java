@@ -14,7 +14,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
 @Getter
 @Setter
 @Accessors(fluent = true)
-@FilePath(path = "integration.yml")
+@FilePath(path = "integration")
 public class IntegrationConfig implements EnableSetting {
     private Boolean enable = true;
     private final PlaceholderAPI placeholderapi = new PlaceholderAPI();

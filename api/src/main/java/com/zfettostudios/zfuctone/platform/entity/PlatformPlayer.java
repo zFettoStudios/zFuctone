@@ -70,7 +70,7 @@ public interface PlatformPlayer {
     @NonNull PlatformPlayer sendTitle(@NonNull Component title, @NonNull Component subtitle, @NonNull Times times);
     @NonNull PlatformPlayer sendTabHeader(@NonNull Component message);
     @NonNull PlatformPlayer sendTabFooter(@NonNull Component message);
-    @NonNull PlatformPlayer sendToast(@NonNull Component title, @NonNull Component description, @NonNull Toast toast);
+    @NonNull PlatformPlayer sendToast(@NonNull Component title, @NonNull Toast toast);
     @NonNull PlatformPlayer sendHeadText(@NonNull Component message, @NonNull HeadText headText);
 
     @NonNull PlatformPlayer playSound(@NonNull SoundSetting sound);

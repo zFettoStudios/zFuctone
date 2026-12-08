@@ -1,13 +1,18 @@
 package com.zfettostudios.zfuctone.model.value.destination;
 
-public record Times(long fadeIn, long stay, long fadeOut) {
-    public static final Times DEFAULT = new Times();
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import lombok.experimental.Accessors;
 
-    public Times(long stay) {
-        this(0, stay, 0);
-    }
-
-    public Times() {
-        this(0, 20, 0);
-    }
+@Getter
+@Setter
+@Accessors(fluent = true)
+@AllArgsConstructor
+@NoArgsConstructor
+public class Times {
+    private long fadeIn = 5;
+    private long stay = 20;
+    private long fadeOut = 5;
 }

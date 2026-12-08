@@ -14,5 +14,5 @@ import java.util.concurrent.CopyOnWriteArrayList;
 @Accessors(fluent = true)
 public class Actions {
     private boolean enable;
-    private final @NonNull List<Action> actions = new CopyOnWriteArrayList<>();
+    private final @NonNull List<Action> values = new CopyOnWriteArrayList<>();
 }

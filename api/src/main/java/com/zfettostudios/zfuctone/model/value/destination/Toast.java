@@ -1,13 +1,21 @@
 package com.zfettostudios.zfuctone.model.value.destination;
 
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import lombok.experimental.Accessors;
+
 import org.jspecify.annotations.NonNull;
 
-public record Toast(@NonNull String icon, @NonNull String description, @NonNull Style style) implements Destination {
-    public static final Toast DEFAULT = new Toast();
-
-    public Toast() {
-        this("minecraft:diamond", "", Style.TASK);
-    }
+@Getter
+@Setter
+@Accessors(fluent = true)
+@AllArgsConstructor
+@NoArgsConstructor
+public class Toast implements Destination {
+    private @NonNull String icon = "minecraft:diamond";
+    private @NonNull Style style = Style.GOAL;
 
     @Override
     public @NonNull Type type() {

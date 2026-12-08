@@ -1,4 +1,4 @@
-package com.zfettostudios.zfuctone.model.value;
+package com.zfettostudios.zfuctone.model.context;
 
 import lombok.Getter;
 import lombok.NoArgsConstructor;

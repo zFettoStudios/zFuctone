@@ -1,29 +1,27 @@
 package com.zfettostudios.zfuctone.model.value.destination;
 
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import lombok.experimental.Accessors;
+
 import org.jspecify.annotations.NonNull;
 
-public record BossBar(
-    long duration,
-    float health,
-    net.kyori.adventure.bossbar.BossBar.@NonNull Overlay overlay,
-    net.kyori.adventure.bossbar.BossBar.@NonNull Color color,
-    boolean playBoosMusic,
-    boolean createWorldFog,
-    boolean darkenScreen
-) implements Destination {
-    public static final BossBar DEFAULT = new BossBar();
+@Getter
+@Setter
+@Accessors(fluent = true)
+@AllArgsConstructor
+@NoArgsConstructor
+public class BossBar implements Destination {
+    private @NonNull Times times = new Times();
+    private float health = 1.0F;
+    private net.kyori.adventure.bossbar.BossBar.@NonNull Overlay overlay = net.kyori.adventure.bossbar.BossBar.Overlay.PROGRESS;
+    private net.kyori.adventure.bossbar.BossBar.@NonNull Color color = net.kyori.adventure.bossbar.BossBar.Color.BLUE;
+    private boolean playBoosMusic = false;
+    private boolean createWorldFog = false;
+    private boolean darkenScreen = false;
 
-    public BossBar() {
-        this(
-            20L,
-            1.0f,
-            net.kyori.adventure.bossbar.BossBar.Overlay.PROGRESS,
-            net.kyori.adventure.bossbar.BossBar.Color.PURPLE,
-            false,
-            false,
-            false
-        );
-    }
 
     @Override
     public @NonNull Type type() {

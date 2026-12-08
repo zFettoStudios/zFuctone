@@ -1,4 +1,4 @@
-package com.zfettostudios.zfuctone.model.value;
+package com.zfettostudios.zfuctone.model.context;
 
 import com.zfettostudios.zfuctone.platform.entity.PlatformPlayer;
 import com.zfettostudios.zfuctone.provider.FactoryProvider;

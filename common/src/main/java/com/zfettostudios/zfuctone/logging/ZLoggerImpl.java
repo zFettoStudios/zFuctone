@@ -229,7 +229,7 @@ public class ZLoggerImpl implements ZLogger {
     }
 
     @Override
-    public @NonNull PlatformPlayer sendToast(@NonNull Component title, @NonNull Component description, @NonNull Toast toast) {
+    public @NonNull PlatformPlayer sendToast(@NonNull Component title, @NonNull Toast toast) {
         info(title);
         return this;
     }

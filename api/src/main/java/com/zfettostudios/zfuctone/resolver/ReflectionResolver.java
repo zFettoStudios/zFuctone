@@ -1,5 +1,6 @@
 package com.zfettostudios.zfuctone.resolver;
 
+import com.zfettostudios.zfuctone.exception.AnnotationNotFoundException;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
@@ -21,7 +22,7 @@ public interface ReflectionResolver {
 
     @Nullable Object invoke(@NonNull Method method, @Nullable Object target, @NonNull Object... arguments);
 
-    @NonNull <T extends Annotation> T getAnnotation(@NonNull Class<T> annotationClass, @NonNull Class<?> target);
+    @NonNull <T extends Annotation> T getAnnotation(@NonNull Class<T> annotationClass, @NonNull Class<?> target) throws AnnotationNotFoundException;
 
-    @NonNull <T extends Annotation> T getAnnotation(@NonNull Class<T> annotationClass, @NonNull Object target);
+    @NonNull <T extends Annotation> T getAnnotation(@NonNull Class<T> annotationClass, @NonNull Object target) throws AnnotationNotFoundException;
 }

@@ -16,6 +16,8 @@ public interface Action {
         GRANT_PERMISSION,
         TAKE_PERMISSION,
         SUDO_MESSAGE,
-        EXECUTE_CORE
+        RELOAD_CORE_COMPONENT,
+        DISABLE_CORE_COMPONENT,
+        ENABLE_CORE_COMPONENT
     }
 }

@@ -14,7 +14,7 @@ import java.util.concurrent.ConcurrentHashMap;
 @Getter
 @Setter
 @Accessors(fluent = true)
-@FilePath(path = "permission.yml")
+@FilePath(path = "permission")
 public class PermissionConfig {
     private String name = "zfuctone.module";
     private PermissionType type = PermissionType.TRUE;

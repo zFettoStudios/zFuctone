@@ -7,8 +7,6 @@ test:
   permission:
     enable: true
     name: "permission"
-    description: "description"
-    type: "OP"
     actions_in_absence: # actions
   actions: # actions
   subcommands:
@@ -16,21 +14,21 @@ test:
     values:
     - subcommand:
         enable: true
+        is_input: false
+        input_type: ""
         aliases:
           - "subcommand"
         display_in_tab: true
         permission:
           enable: true
           name: "permission"
-          description: "description"
-          type: "OP"
           actions_in_absence: # actions
         actions: # actions
         subcommands:
           enable: false
           values: []
 
-
+# actions
 
 actions:
   enable: true
@@ -161,16 +159,7 @@ sudo_message:
   sender: "player" # ValueString, if all_players_is_senders: true, this not sender
   all_players_is_senders: false
   message: "message"
-core:
-  type: "CORE"
-  actions:
-    name:
-      enable: true
-      type: "TYPE"
-
-# type core actions
-
-reload:
-  type: "RELOAD"
-  module: "MODULE_NAME"
-  arguments: "" # sometimes it’s needed
+reload_core_component:
+  type: "RELOAD_CORE_COMPONENT"
+  component_type: "MODULE_NAME"
+  name: "" # sometimes it’s needed

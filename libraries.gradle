@@ -58,7 +58,8 @@ ext.libraries = [
         snakeyaml: "org.snakeyaml:snakeyaml-engine:$snakeyaml_version",
 
         dataformat: [
-            yaml: "tools.jackson.dataformat:jackson-dataformat-yaml:$jackson_version"
+            yaml: "tools.jackson.dataformat:jackson-dataformat-yaml:$jackson_version",
+            toml: "tools.jackson.dataformat:jackson-dataformat-toml:$jackson_version"
         ]
     ],
 

@@ -163,8 +163,8 @@ public abstract class PlatformPlayerImpl implements PlatformPlayer {
     }
 
     @Override
-    public @NonNull PlatformPlayer sendToast(@NonNull Component title, @NonNull Component description, @NonNull Toast toast) {
-        if (isOnline()) toastRender.get().render(this, title, description, toast);
+    public @NonNull PlatformPlayer sendToast(@NonNull Component title, @NonNull Toast toast) {
+        if (isOnline()) toastRender.get().render(this, title, toast);
         return this;
     }
 

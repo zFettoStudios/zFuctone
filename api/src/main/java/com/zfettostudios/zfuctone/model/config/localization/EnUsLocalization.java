@@ -1,26 +1,8 @@
 package com.zfettostudios.zfuctone.model.config.localization;
 
 import com.zfettostudios.zfuctone.annotation.config.FilePath;
-import com.zfettostudios.zfuctone.annotation.config.LocaleName;
+import com.zfettostudios.zfuctone.model.constant.path.DirectoryType;
 
-@FilePath(path = "en_us.yml", localization = true)
-@LocaleName("en_us")
+@FilePath(path = "en_us", directory = DirectoryType.LOCALIZATIONS)
 public class EnUsLocalization extends Localization {
-    public EnUsLocalization() {
-        messageCollect();
-        commandCollect();
-        integrationCollect();
-    }
-
-    private void messageCollect() {
-        message();
-    }
-
-    private void commandCollect() {
-        command();
-    }
-
-    private void integrationCollect() {
-        integration();
-    }
 }

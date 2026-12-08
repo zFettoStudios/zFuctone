@@ -1,8 +1,11 @@
 package com.zfettostudios.zfuctone;
 
+import com.zfettostudios.zfuctone.constructor.CommandConstructor;
 import com.zfettostudios.zfuctone.dispatcher.MessageDispatcher;
 import com.zfettostudios.zfuctone.exception.ReloadException;
 import com.zfettostudios.zfuctone.file.FileFacade;
+import com.zfettostudios.zfuctone.formatter.TextFormatter;
+import com.zfettostudios.zfuctone.handler.ActionsHandler;
 import com.zfettostudios.zfuctone.logging.ZLogger;
 import com.zfettostudios.zfuctone.model.constant.type.PlatformType;
 import com.zfettostudios.zfuctone.model.lifecycle.Toggleable;
@@ -63,4 +66,10 @@ public interface ZFuctone extends Toggleable<ZFuctone> {
     @NonNull RenderProvider renderProvider();
 
     @NonNull SoundPlayer soundPlayer();
+
+    @NonNull CommandConstructor commandConstructor();
+
+    @NonNull TextFormatter textFormatter();
+
+    @NonNull ActionsHandler actionsHandler();
 }

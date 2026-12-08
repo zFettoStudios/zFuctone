@@ -1,10 +1,23 @@
 package com.zfettostudios.zfuctone.model.value;
 
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import lombok.experimental.Accessors;
+
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
-public record Range(@NonNull Type type, @Nullable String value, int blocks) {
-    public static final Range DEFAULT = new Range(Type.SERVER, null, -1);
+@Getter
+@Setter
+@Accessors(fluent = true)
+@AllArgsConstructor
+@NoArgsConstructor
+public class Range {
+    private @NonNull Type type = Type.SERVER;
+    private @Nullable String value = null;
+    private int blocks = 0;
 
     public enum Type {
         PERMISSION,

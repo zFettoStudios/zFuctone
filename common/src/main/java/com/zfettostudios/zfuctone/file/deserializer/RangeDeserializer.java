@@ -19,7 +19,7 @@ public class RangeDeserializer extends ValueDeserializer<Range> {
             Range.Type scopeType = parseType(parser.getString());
             if (scopeType != null) return new Range(scopeType, null, 0);
 
-            return Range.DEFAULT;
+            return new Range();
         }
 
         if (token != null && token.isNumeric())

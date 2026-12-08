@@ -21,7 +21,7 @@ public class DestinationSerializer extends ValueSerializer<Destination> {
         switch (value) {
             case ActionBar actionBar -> writeTimes(actionBar.times(), generator, false);
             case BossBar bossBar -> {
-                generator.writeNumberProperty("duration", bossBar.duration());
+                writeTimes(bossBar.times(), generator, false);
                 generator.writeNumberProperty("health", bossBar.health());
                 writeEnumProperty("overlay", bossBar.overlay(), generator, context);
                 writeEnumProperty("color", bossBar.color(), generator, context);
@@ -31,13 +31,12 @@ public class DestinationSerializer extends ValueSerializer<Destination> {
             }
 
             case Title title -> {
-                generator.writeStringProperty("subtitle", title.subtitle());
+                context.writeValue(generator, title.subtitle());
                 writeTimes(title.times(), generator, true);
             }
 
             case Toast toast -> {
                 generator.writeStringProperty("icon", toast.icon());
-                generator.writeStringProperty("description", toast.description());
                 writeEnumProperty("style", toast.style(), generator, context);
             }
 
@@ -49,7 +48,7 @@ public class DestinationSerializer extends ValueSerializer<Destination> {
                 generator.writeNumberProperty("row", headText.row());
                 generator.writeNumberProperty("max_count", headText.maxCount());
                 generator.writeNumberProperty("distance", headText.distance());
-                generator.writeNumberProperty("life_time", headText.lifeTime());
+                writeTimes(headText.times(), generator, true);
                 writeModern(headText.modern(), generator, context);
             }
             default -> {}
@@ -73,7 +72,6 @@ public class DestinationSerializer extends ValueSerializer<Destination> {
         generator.writeBooleanProperty("see_through", modern.seeThrough());
         generator.writeBooleanProperty("disable_see_through_when_sneaking", modern.disableSeeThroughWhenSneaking());
         generator.writeStringProperty("background", modern.background());
-        generator.writeNumberProperty("animation_time", modern.animationTime());
         generator.writeNumberProperty("offset_x", modern.offsetX());
         generator.writeNumberProperty("offset_y", modern.offsetY());
         generator.writeNumberProperty("offset_z", modern.offsetZ());

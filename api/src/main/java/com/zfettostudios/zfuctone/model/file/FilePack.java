@@ -1,5 +1,8 @@
 package com.zfettostudios.zfuctone.model.file;
 
+import com.zfettostudios.zfuctone.annotation.config.FilePath;
+import com.zfettostudios.zfuctone.exception.AnnotationNotFoundException;
+import com.zfettostudios.zfuctone.model.config.CommandConfig;
 import com.zfettostudios.zfuctone.model.value.command.Command;
 import com.zfettostudios.zfuctone.provider.ZFuctoneProvider;
 import com.zfettostudios.zfuctone.annotation.config.LocaleName;
@@ -12,6 +15,7 @@ import com.zfettostudios.zfuctone.model.config.MessageConfig;
 import com.zfettostudios.zfuctone.model.config.PermissionConfig;
 import com.zfettostudios.zfuctone.model.config.localization.RuRuLocalization;
 import com.zfettostudios.zfuctone.resolver.ReflectionResolver;
+import org.jspecify.annotations.NonNull;
 
 import lombok.Getter;
 import lombok.experimental.Accessors;
@@ -33,7 +37,23 @@ public class FilePack {
     private final Map<String, Localization> localizations = new ConcurrentHashMap<>();
 
     public FilePack() {
-        localizations.put(reflectionResolver.getAnnotation(LocaleName.class, RuRuLocalization.class).value(), new RuRuLocalization());
-        localizations.put(reflectionResolver.getAnnotation(LocaleName.class, EnUsLocalization.class).value(), new EnUsLocalization());
+        localizations.put(getLocaleName(RuRuLocalization.class), new RuRuLocalization());
+        localizations.put(getLocaleName(EnUsLocalization.class), new EnUsLocalization());
+    }
+
+    public static @NonNull String getLocaleName(Class<?> type) {
+        String locale;
+
+        try {
+            locale = reflectionResolver.getAnnotation(LocaleName.class, type).value();
+        } catch (AnnotationNotFoundException _) {
+            try {
+                locale = reflectionResolver.getAnnotation(FilePath.class, type).path();
+            } catch (AnnotationNotFoundException _) {
+                throw new AnnotationNotFoundException(type, LocaleName.class);
+            }
+        }
+
+        return locale;
     }
 }

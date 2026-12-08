@@ -9,11 +9,12 @@ import com.zfettostudios.zfuctone.model.config.setting.EnableSetting;
 import com.zfettostudios.zfuctone.model.config.setting.SoundSetting;
 import com.zfettostudios.zfuctone.model.value.Range;
 import com.zfettostudios.zfuctone.model.value.destination.Destination;
+import com.zfettostudios.zfuctone.model.value.destination.DestinationImpl;
 
 @Getter
 @Setter
 @Accessors(fluent = true)
-@FilePath(path = "message.yml")
+@FilePath(path = "message")
 public class MessageConfig implements EnableSetting {
     private Boolean enable = true;
     private final Format format = new Format();
@@ -31,8 +32,8 @@ public class MessageConfig implements EnableSetting {
     @Setter
     public static class Join implements EnableSetting {
         private Boolean enable = true;
-        private Destination destination = Destination.DEFAULT;
-        private Range range = Range.DEFAULT;
+        private Destination destination = new DestinationImpl();
+        private Range range = new Range();
         private final SoundSetting sound = new SoundSetting();
     }
 
@@ -40,8 +41,8 @@ public class MessageConfig implements EnableSetting {
     @Setter
     public static class Quit implements EnableSetting {
         private Boolean enable = true;
-        private Destination destination = Destination.DEFAULT;
-        private Range range = Range.DEFAULT;
+        private Destination destination = new DestinationImpl();
+        private Range range = new Range();
         private final SoundSetting sound = new SoundSetting();
     }
 }

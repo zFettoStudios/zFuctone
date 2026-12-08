@@ -20,7 +20,7 @@ import java.util.concurrent.CopyOnWriteArraySet;
 @Getter
 @Setter
 @Accessors(fluent = true)
-@FilePath(path = "config.yml")
+@FilePath(path = "config")
 public class Config {
     private UUID server = UUID.randomUUID();
     private String version = BuildConstant.PROJECT_VERSION;

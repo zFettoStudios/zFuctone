@@ -9,8 +9,11 @@ import com.zfettostudios.zfuctone.model.config.MessageConfig;
 import com.zfettostudios.zfuctone.model.config.PermissionConfig;
 import com.zfettostudios.zfuctone.model.constant.type.LocalizationType;
 import com.zfettostudios.zfuctone.model.lifecycle.Reloadable;
+import com.zfettostudios.zfuctone.model.value.command.Command;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
+import tools.jackson.databind.json.JsonMapper;
+import tools.jackson.dataformat.toml.TomlMapper;
 import tools.jackson.dataformat.yaml.YAMLMapper;
 
 import java.nio.file.Path;
@@ -19,17 +22,20 @@ import java.util.Map;
 public interface FileFacade extends Reloadable<FileFacade> {
     @NonNull Path dataPath();
     @NonNull Path localizationsPath();
+    @NonNull Path commandsPath();
 
     @NonNull Config config();
     @NonNull MessageConfig message();
-    @NonNull CommandConfig command();
+    @NonNull Map<String, Command> commands();
     @NonNull PermissionConfig permission();
     @NonNull IntegrationConfig integration();
     @NonNull PlaceholderConfig placeholder();
 
     @NonNull Map<String, Localization> localizations();
 
-    @NonNull YAMLMapper mapper();
+    @NonNull YAMLMapper yamlMapper();
+    @NonNull TomlMapper tomlMapper();
+    @NonNull JsonMapper jsonMapper();
 
     @NonNull FileLoader loader();
     @NonNull FileWriter writer();
@@ -43,5 +49,5 @@ public interface FileFacade extends Reloadable<FileFacade> {
 
     @NonNull FileFacade updateFiles();
 
-    @NonNull Path getFilePath(@NonNull Object config, @NonNull Path dataPath, @NonNull Path localizationsPath);
+    @NonNull Path getFilePath(@NonNull Object config);
 }

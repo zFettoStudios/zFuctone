@@ -4,10 +4,16 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.Accessors;
 
+import com.zfettostudios.zfuctone.constructor.CommandConstructor;
+import com.zfettostudios.zfuctone.constructor.CommandConstructorImpl;
 import com.zfettostudios.zfuctone.dispatcher.MessageDispatcher;
 import com.zfettostudios.zfuctone.dispatcher.MessageDispatcherImpl;
 import com.zfettostudios.zfuctone.file.FileFacade;
 import com.zfettostudios.zfuctone.file.FileFacadeImpl;
+import com.zfettostudios.zfuctone.formatter.TextFormatter;
+import com.zfettostudios.zfuctone.formatter.TextFormatterImpl;
+import com.zfettostudios.zfuctone.handler.ActionsHandler;
+import com.zfettostudios.zfuctone.handler.ActionsHandlerImpl;
 import com.zfettostudios.zfuctone.logging.ZLogger;
 import com.zfettostudios.zfuctone.logging.ZLoggerImpl;
 import com.zfettostudios.zfuctone.model.constant.type.EventType;
@@ -43,7 +49,6 @@ import com.zfettostudios.zfuctone.module.placeholder.PlayerPlaceholderModuleImpl
 import com.zfettostudios.zfuctone.module.placeholder.ProjectPlaceholderModule;
 import com.zfettostudios.zfuctone.module.placeholder.ProjectPlaceholderModuleImpl;
 import com.zfettostudios.zfuctone.module.placeholder.ServerPlaceholderModule;
-import com.zfettostudios.zfuctone.module.placeholder.ServerPlaceholderModuleImpl;
 import com.zfettostudios.zfuctone.platform.adapter.PlatformPlayerAdapter;
 import com.zfettostudios.zfuctone.platform.adapter.PlatformServerAdapter;
 import com.zfettostudios.zfuctone.platform.player.SoundPlayer;
@@ -86,6 +91,9 @@ public abstract class ZFuctoneImpl implements ZFuctone {
     protected final CommandRegistry commandRegistry;
     protected final RenderProvider renderProvider;
     protected final SoundPlayer soundPlayer;
+    protected final CommandConstructor commandConstructor;
+    protected final TextFormatter textFormatter;
+    protected final ActionsHandler actionsHandler;
 
     @Getter(AccessLevel.NONE)
     protected final Builder builder;
@@ -120,6 +128,10 @@ public abstract class ZFuctoneImpl implements ZFuctone {
         messageDispatcher = new MessageDispatcherImpl();
 
         moduleController = new ModuleControllerImpl();
+
+        commandConstructor = new CommandConstructorImpl();
+        textFormatter = new TextFormatterImpl();
+        actionsHandler = new ActionsHandlerImpl();
     }
 
     @Override
@@ -140,6 +152,8 @@ public abstract class ZFuctoneImpl implements ZFuctone {
         registerModules();
         moduleController.enable();
 
+        commandConstructor.enable();
+
         registerListeners();
 
         logger.logEnabled();
@@ -156,6 +170,8 @@ public abstract class ZFuctoneImpl implements ZFuctone {
         logger.logDisabling();
 
         unregisterListeners();
+
+        commandConstructor.disable();
 
         moduleController.disable();
 
@@ -186,6 +202,8 @@ public abstract class ZFuctoneImpl implements ZFuctone {
 
         moduleController.reload();
 
+        commandConstructor.reload();
+
         logger.logReloaded();
 
         listenerRegistry.run(ReloadEvent.class, new ReloadEvent(this, EventType.END));
@@ -198,7 +216,6 @@ public abstract class ZFuctoneImpl implements ZFuctone {
         return isEnable;
     }
 
-//     if (reflectionResolver.hasClass("net.md_5.bungee.api.ProxyServer")) return PlatformType.BUNGEECORD;
 //     if (reflectionResolver.hasClass("org.spongepowered.api.Sponge")) return PlatformType.SPONGE;
 //     if (reflectionResolver.hasClass("net.fabricmc.api.ModInitializer")) return PlatformType.FABRIC;
 //     if (reflectionResolver.hasClass("net.neoforged.fml.common.Mod")) return PlatformType.NEOFORGE;
