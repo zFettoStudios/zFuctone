@@ -7,9 +7,6 @@ import org.jspecify.annotations.NonNull;
 public interface FlectonePulseModule extends Module<FlectonePulseModule> {
     IntegrationConfig.@NonNull FlectonePulse config();
 
-    @NonNull FlectonePulseModule disableJoinModule();
-    @NonNull FlectonePulseModule disableQuitModule();
-
-    boolean shouldZFuctoneQuitModuleDisable();
-    boolean shouldZFuctoneJoinModuleDisable();
+    @NonNull FlectonePulseModule disableModule(@NonNull String name);
+    @NonNull FlectonePulseModule enableModule(@NonNull String name);
 }

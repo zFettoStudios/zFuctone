@@ -57,6 +57,7 @@ public class VelocityLoader {
         libraryManager.enable();
 
         MinecraftPacketProvider.set(VelocityPacketEventsBuilder.build(server, container, null, null));
+        MinecraftPacketProvider.load();
 
         zfuctone = new VelocityZFuctone(this, new ReflectionResolverImpl(), PlatformType.VELOCITY, libraryManager);
         zfuctone.enable();

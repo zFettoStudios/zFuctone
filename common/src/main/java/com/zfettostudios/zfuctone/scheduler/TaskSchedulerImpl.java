@@ -5,7 +5,7 @@ import lombok.experimental.NonFinal;
 
 import com.zfettostudios.zfuctone.ZFuctone;
 import com.zfettostudios.zfuctone.file.FileFacade;
-import com.zfettostudios.zfuctone.logging.ZLogger;
+import com.zfettostudios.zfuctone.platform.console.Console;
 import com.zfettostudios.zfuctone.model.config.Config;
 import com.zfettostudios.zfuctone.platform.adapter.PlatformServerAdapter;
 import com.zfettostudios.zfuctone.provider.ZFuctoneProvider;
@@ -31,7 +31,7 @@ public class TaskSchedulerImpl implements TaskScheduler {
 
     private final LazyInstance<PlatformServerAdapter> serverAdapter = LazyInstance.builder(PlatformServerAdapter.class).get(ZFuctone::serverAdapter).build();
     private final LazyInstance<FileFacade> fileFacade = LazyInstance.builder(FileFacade.class).get(ZFuctone::fileFacade).build();
-    private final LazyInstance<ZLogger> logger = LazyInstance.builder(ZLogger.class).get(ZFuctone::logger).build();
+    private final LazyInstance<Console> logger = LazyInstance.builder(Console.class).get(ZFuctone::console).build();
 
     private final AtomicLong currentTick = new AtomicLong(0L);
     private final ConcurrentNavigableMap<Long, Queue<TaskEntry>> scheduledTasks = new ConcurrentSkipListMap<>();
@@ -342,7 +342,7 @@ public class TaskSchedulerImpl implements TaskScheduler {
                 T result = supplier.get();
                 if (!isRepeating()) future.complete(result);
             } catch (Throwable throwable) {
-                ZFuctoneProvider.get().logger().warn("Error executing scheduled supplier task: {}", throwable.getMessage());
+                ZFuctoneProvider.get().console().warn("Error executing scheduled supplier task: {}", throwable.getMessage());
 
                 if (!isRepeating()) future.complete(null);
             }

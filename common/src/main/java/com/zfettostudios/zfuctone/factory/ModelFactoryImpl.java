@@ -6,13 +6,14 @@ import com.zfettostudios.zfuctone.model.value.string.ValueString;
 import com.zfettostudios.zfuctone.model.value.string.ValueStringImpl;
 import com.zfettostudios.zfuctone.module.integration.IntegrationHook;
 import com.zfettostudios.zfuctone.module.integration.IntegrationHookEmpty;
-import com.zfettostudios.zfuctone.util.lazy.LazyInstance;
 import org.jspecify.annotations.NonNull;
 
 import java.util.List;
 
+import static java.util.Objects.requireNonNull;
+
 public class ModelFactoryImpl implements ModelFactory {
-    private final LazyInstance<IntegrationHookEmpty> emptyIntegrationHook = LazyInstance.builder(IntegrationHookEmpty.class).instance(new IntegrationHookEmpty()).build();
+    private final IntegrationHookEmpty emptyIntegrationHook = new IntegrationHookEmpty();
 
     @Override
     public @NonNull PlaceholderContext buildPlaceholderContext() {
@@ -21,7 +22,7 @@ public class ModelFactoryImpl implements ModelFactory {
 
     @Override
     public @NonNull PlaceholderContext buildPlaceholderContext(@NonNull String rawtext) {
-        return new PlaceholderContextImpl(rawtext);
+        return new PlaceholderContextImpl(requireNonNull(rawtext, "rawtext"));
     }
 
     @Override
@@ -30,17 +31,17 @@ public class ModelFactoryImpl implements ModelFactory {
     }
 
     @Override
-    public @NonNull ValueString buildValueString(@NonNull String string) {
-        return new ValueStringImpl(string);
+    public @NonNull ValueString buildValueString(@NonNull String input) {
+        return new ValueStringImpl(requireNonNull(input, "input"));
     }
 
     @Override
     public @NonNull ValueString buildValueString(@NonNull List<String> list) {
-        return new ValueStringImpl(list);
+        return new ValueStringImpl(requireNonNull(list, "list"));
     }
 
     @Override
     public @NonNull IntegrationHook<?> emptyIntegrationHook() {
-        return emptyIntegrationHook.get();
+        return emptyIntegrationHook;
     }
 }

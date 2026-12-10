@@ -12,15 +12,12 @@ import com.zfettostudios.zfuctone.util.lazy.LazyInstance;
 import org.jspecify.annotations.NonNull;
 
 public abstract class ExtendedModule<T> extends SimpleModule<T> {
-    protected static final LazyInstance<PermissionRegistry> permissionRegistry;
-    protected static final LazyInstance<PlaceholderRegistry> placeholderRegistry;
-    protected static final LazyInstance<CommandRegistry> commandRegistry;
-
-    static {
-        permissionRegistry = LazyInstance.builder(PermissionRegistry.class).get(ZFuctone::permissionRegistry).build();
-        placeholderRegistry = LazyInstance.builder(PlaceholderRegistry.class).get(ZFuctone::placeholderRegistry).build();
-        commandRegistry = LazyInstance.builder(CommandRegistry.class).get(ZFuctone::commandRegistry).build();
-    }
+    protected static final LazyInstance<PermissionRegistry> permissionRegistry = LazyInstance.build(PermissionRegistry.class,
+        ZFuctone::permissionRegistry);
+    protected static final LazyInstance<PlaceholderRegistry> placeholderRegistry = LazyInstance.build(PlaceholderRegistry.class,
+        ZFuctone::placeholderRegistry);
+    protected static final LazyInstance<CommandRegistry> commandRegistry = LazyInstance.build(CommandRegistry.class,
+        ZFuctone::commandRegistry);
 
     @Override
     public @NonNull T enable() {

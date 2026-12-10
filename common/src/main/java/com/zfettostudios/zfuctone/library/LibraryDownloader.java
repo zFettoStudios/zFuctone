@@ -4,7 +4,7 @@ import com.alessiodp.libby.Library;
 import com.alessiodp.libby.Util;
 import com.zfettostudios.zfuctone.exception.LibraryLoadException;
 import com.zfettostudios.zfuctone.library.maven.MavenMetadata;
-import com.zfettostudios.zfuctone.logging.ZLogger;
+import com.zfettostudios.zfuctone.platform.console.Console;
 import com.zfettostudios.zfuctone.model.constant.ValueConstant;
 import com.zfettostudios.zfuctone.util.lazy.LazyInstance;
 import org.jspecify.annotations.Nullable;
@@ -44,9 +44,9 @@ final class LibraryDownloader {
         .build();
     private final Semaphore requestPermits = new Semaphore(MAX_CONCURRENT_REQUESTS);
     private final Map<String, CachedSnapshotVersion> snapshotCache = new ConcurrentHashMap<>();
-    private final LazyInstance<ZLogger> logger;
+    private final LazyInstance<Console> logger;
 
-    LibraryDownloader(LazyInstance<ZLogger> logger) {
+    LibraryDownloader(LazyInstance<Console> logger) {
         this.logger = logger;
     }
 

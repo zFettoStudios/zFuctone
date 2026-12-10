@@ -1,11 +1,20 @@
 package com.zfettostudios.zfuctone.util;
 
+import com.zfettostudios.zfuctone.ZFuctone;
+import com.zfettostudios.zfuctone.annotation.config.FilePath;
+import com.zfettostudios.zfuctone.annotation.config.LocaleName;
+import com.zfettostudios.zfuctone.exception.AnnotationNotFoundException;
+import com.zfettostudios.zfuctone.resolver.ReflectionResolver;
+import com.zfettostudios.zfuctone.util.lazy.LazyInstance;
 import org.jspecify.annotations.NonNull;
 import lombok.experimental.UtilityClass;
 
 @UtilityClass
 public class StringUtil {
-    public String format(@NonNull String format, @NonNull Object... arguments) {
+    private final LazyInstance<ReflectionResolver> reflectionResolver = LazyInstance.build(ReflectionResolver.class,
+        ZFuctone::reflectionResolver);
+
+    public @NonNull String format(@NonNull String format, @NonNull Object... arguments) {
         if (arguments == null || arguments.length == 0) return format;
 
         StringBuilder sb = new StringBuilder(format.length() + arguments.length * 16);
@@ -23,5 +32,21 @@ public class StringUtil {
 
         sb.append(format, searchFrom, format.length());
         return sb.toString();
+    }
+
+    public @NonNull String getLocaleName(Class<?> type) {
+        String locale;
+
+        try {
+            locale = reflectionResolver.get().getAnnotation(LocaleName.class, type).value();
+        } catch (AnnotationNotFoundException _) {
+            try {
+                locale = reflectionResolver.get().getAnnotation(FilePath.class, type).path();
+            } catch (AnnotationNotFoundException _) {
+                throw new AnnotationNotFoundException(type, LocaleName.class);
+            }
+        }
+
+        return locale;
     }
 }

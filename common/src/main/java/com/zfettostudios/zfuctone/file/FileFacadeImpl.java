@@ -6,7 +6,6 @@ import lombok.experimental.Accessors;
 import com.zfettostudios.zfuctone.ZFuctone;
 import com.zfettostudios.zfuctone.annotation.config.FilePath;
 import com.zfettostudios.zfuctone.file.mapper.BuilderMapper;
-import com.zfettostudios.zfuctone.model.config.CommandConfig;
 import com.zfettostudios.zfuctone.model.config.Config;
 import com.zfettostudios.zfuctone.model.config.IntegrationConfig;
 import com.zfettostudios.zfuctone.model.config.PlaceholderConfig;
@@ -29,10 +28,12 @@ import java.util.Map;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
+import static java.util.Objects.requireNonNull;
+
 @Getter
 @Accessors(fluent = true)
 public class FileFacadeImpl implements FileFacade {
-    private final Path dataPath;
+    private final Path dataDirectoryPath;
     private final Path localizationsPath;
     private final Path commandsPath;
 
@@ -42,17 +43,18 @@ public class FileFacadeImpl implements FileFacade {
     private final TomlMapper tomlMapper = BuilderMapper.buildTomlMapper();
     private final JsonMapper jsonMapper = BuilderMapper.buildJsonMapper();
     private final ExecutorService executor = Executors.newVirtualThreadPerTaskExecutor();
-    private final LazyInstance<ReflectionResolver> reflectionResolver = LazyInstance.builder(ReflectionResolver.class).get(ZFuctone::reflectionResolver).build();
+    private final LazyInstance<ReflectionResolver> reflectionResolver = LazyInstance.build(ReflectionResolver.class,
+        ZFuctone::reflectionResolver);
     private final FilePack files = new FilePack();
 
     private Localization localizationPlayerDefault;
     private Localization localizationConsole;
     private Localization localizationCommandBlockDefault;
 
-    public FileFacadeImpl(Path dataPath) {
-        this.dataPath = dataPath;
-        localizationsPath = dataPath.resolve("localizations");
-        commandsPath = dataPath.resolve("commands");
+    public FileFacadeImpl(Path dataDirectoryPath) {
+        this.dataDirectoryPath = dataDirectoryPath;
+        localizationsPath = dataDirectoryPath.resolve("localizations");
+        commandsPath = dataDirectoryPath.resolve("commands");
 
         loader = new FileLoaderImpl(this);
         writer = new FileWriterImpl(this);
@@ -95,7 +97,7 @@ public class FileFacadeImpl implements FileFacade {
 
     @Override
     public Localization localization(@NonNull LocalizationType type) {
-        return switch (type) {
+        return switch (requireNonNull(type, "type")) {
             case PLAYER -> localizationPlayerDefault;
             case CONSOLE -> localizationConsole;
             case COMMAND_BLOCK -> localizationCommandBlockDefault;
@@ -104,12 +106,12 @@ public class FileFacadeImpl implements FileFacade {
 
     @Override
     public @Nullable Localization localization(@NonNull String locale) {
-        return localizations().get(locale);
+        return localizations().get(requireNonNull(locale, "locale"));
     }
 
     @Override
     public Localization localizationOrDefault(@NonNull String locale, @NonNull LocalizationType type) {
-        switch (type) {
+        switch (requireNonNull(type, "type")) {
             case PLAYER -> {
                 if (!config().language().player().byPlayer()) return localizationPlayerDefault;
             }
@@ -122,7 +124,7 @@ public class FileFacadeImpl implements FileFacade {
             }
         }
 
-        Localization localization = localization(locale);
+        Localization localization = localization(requireNonNull(locale, "locale"));
         if (localization == null) return localizationPlayerDefault;
 
         return localization;
@@ -149,6 +151,8 @@ public class FileFacadeImpl implements FileFacade {
 
     @Override
     public @NonNull Path getFilePath(@NonNull Object config) {
+        requireNonNull(config, "config");
+
         FilePath filePath = reflectionResolver.get().getAnnotation(FilePath.class, config);
         String path = filePath.path();
 
@@ -159,7 +163,7 @@ public class FileFacadeImpl implements FileFacade {
         }
 
         return switch (filePath.directory()) {
-            case ROOT -> dataPath.resolve(path);
+            case ROOT -> dataDirectoryPath.resolve(path);
             case LOCALIZATIONS -> localizationsPath.resolve(path);
             case COMMANDS -> commandsPath.resolve(path);
         };

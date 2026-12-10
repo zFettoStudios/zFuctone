@@ -12,6 +12,8 @@ import net.flectone.pulse.module.message.quit.QuitModule;
 import net.flectone.pulse.platform.controller.ModuleController;
 import org.jspecify.annotations.NonNull;
 
+import static java.util.Objects.requireNonNull;
+
 public class FlectonePulseModuleImpl extends IntegrationModuleImpl<FlectonePulseModule> implements FlectonePulseModule {
     @Override
     public String getName() {
@@ -26,6 +28,20 @@ public class FlectonePulseModuleImpl extends IntegrationModuleImpl<FlectonePulse
     @Override
     public IntegrationConfig.@NonNull FlectonePulse config() {
         return ZFuctoneProvider.get().fileFacade().integration().flectonepulse();
+    }
+
+    @Override
+    public @NonNull FlectonePulseModule disableModule(@NonNull String name) {
+        requireNonNull(name, "name");
+
+        return this;
+    }
+
+    @Override
+    public @NonNull FlectonePulseModule enableModule(@NonNull String name) {
+        requireNonNull(name, "name");
+
+        return this;
     }
 
     @Override
@@ -51,43 +67,5 @@ public class FlectonePulseModuleImpl extends IntegrationModuleImpl<FlectonePulse
     @Override
     protected void unregisterPermissions() {
         permissionRegistry.get().unregisterAll(moduleClass());
-    }
-
-    @Override
-    public @NonNull FlectonePulseModule disableJoinModule() {
-        if (isDisable() || !config().message().enable() || !config().message().join().disableFlectonepulseModule()) return this;
-
-        FlectonePulse flectonePulse = FlectonePulseAPI.getInstance();
-
-        flectonePulse.get(ModuleController.class).disable(flectonePulse.get(JoinModule.class));
-
-        return this;
-    }
-
-    @Override
-    public @NonNull FlectonePulseModule disableQuitModule() {
-        if (isDisable() || !config().message().enable() || !config().message().quit().disableFlectonepulseModule()) return this;
-
-        FlectonePulse flectonePulse = FlectonePulseAPI.getInstance();
-
-        flectonePulse.get(ModuleController.class).disable(flectonePulse.get(QuitModule.class));
-
-        return this;
-    }
-
-    @Override
-    protected void onEnable() {
-        if (config().message().enable() && config().message().join().disableFlectonepulseModule()) disableJoinModule();
-        if (config().message().enable() && config().message().join().disableFlectonepulseModule()) disableQuitModule();
-    }
-
-    @Override
-    public boolean shouldZFuctoneQuitModuleDisable() {
-        return isEnable() && config().message().enable() && config().message().quit().disableZfuctoneModule();
-    }
-
-    @Override
-    public boolean shouldZFuctoneJoinModuleDisable() {
-        return isEnable() && config().message().enable() && config().message().join().disableZfuctoneModule();
     }
 }

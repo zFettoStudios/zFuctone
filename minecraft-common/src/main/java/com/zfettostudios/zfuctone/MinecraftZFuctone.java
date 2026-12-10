@@ -14,7 +14,7 @@ import org.jspecify.annotations.NonNull;
 
 public abstract class MinecraftZFuctone extends ZFuctoneImpl {
     public MinecraftZFuctone(ReflectionResolver reflectionResolver, PlatformType platformType, LibraryManager libraryManager) {
-        MinecraftPacketProvider.get().init();
+        MinecraftPacketProvider.init();
 
         super(reflectionResolver, platformType, libraryManager);
     }
@@ -23,7 +23,7 @@ public abstract class MinecraftZFuctone extends ZFuctoneImpl {
     public @NonNull ZFuctone disable() {
         super.disable();
 
-        MinecraftPacketProvider.get().terminate();
+        MinecraftPacketProvider.terminate();
 
         return this;
     }

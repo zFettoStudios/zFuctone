@@ -2,8 +2,6 @@ package com.zfettostudios.zfuctone.model.constant;
 
 import lombok.experimental.UtilityClass;
 
-import com.zfettostudios.zfuctone.platform.entity.PlatformPlayer;
-import com.zfettostudios.zfuctone.provider.ZFuctoneProvider;
 import com.zfettostudios.zfuctone.util.StringUtil;
 
 @UtilityClass

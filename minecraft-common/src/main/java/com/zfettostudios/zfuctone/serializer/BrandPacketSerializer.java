@@ -5,20 +5,26 @@ import lombok.experimental.UtilityClass;
 import io.netty.buffer.ByteBuf;
 import io.netty.buffer.Unpooled;
 
+import java.nio.charset.StandardCharsets;
+
 @UtilityClass
 public class BrandPacketSerializer {
     public byte[] serialize(String string) {
         ByteBuf buf = Unpooled.buffer();
+        try {
+            writeString(buf, string);
 
-        writeString(buf, string);
+            byte[] result = new byte[buf.readableBytes()];
+            buf.readBytes(result);
 
-        byte[] result = new byte[buf.readableBytes()];
-        buf.readBytes(result);
-        return result;
+            return result;
+        } finally {
+            buf.release();
+        }
     }
 
     private void writeString(ByteBuf buf, String data) {
-        byte[] bytes = data.getBytes(java.nio.charset.StandardCharsets.UTF_8);
+        byte[] bytes = data.getBytes(StandardCharsets.UTF_8);
 
         writeVarInt(buf, bytes.length);
         buf.writeBytes(bytes);

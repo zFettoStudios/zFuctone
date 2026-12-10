@@ -10,6 +10,8 @@ import org.jspecify.annotations.Nullable;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
+import static java.util.Objects.requireNonNull;
+
 @Getter
 @NoArgsConstructor
 public class PlaceholderContextImpl implements PlaceholderContext {
@@ -22,12 +24,16 @@ public class PlaceholderContextImpl implements PlaceholderContext {
     }
 
     public <T> @NonNull T set(@NonNull String key, @NonNull T value) {
-        rawContext.put(key, value);
+        requireNonNull(value, "value");
+
+        rawContext.put(requireNonNull(key, "key"), value);
         return value;
     }
 
     public @Nullable <T> T get(@NonNull String key, @NonNull Class<T> target) {
-        Object value = rawContext.get(key);
+        requireNonNull(target, "target");
+
+        Object value = rawContext.get(requireNonNull(key, "key"));
         if (target.isInstance(value)) return target.cast(value);
 
         return null;
@@ -35,11 +41,13 @@ public class PlaceholderContextImpl implements PlaceholderContext {
 
     @Override
     public @Nullable Object get(@NonNull String key) {
-        return rawContext.get(key);
+        return rawContext.get(requireNonNull(key, "key"));
     }
 
     public @Nullable <T> T remove(@NonNull String key, @NonNull Class<T> target) {
-        Object value = rawContext.remove(key);
+        requireNonNull(target, "target");
+
+        Object value = rawContext.remove(requireNonNull(key, "key"));
         if (target.isInstance(value)) return target.cast(value);
 
         return null;
@@ -47,11 +55,11 @@ public class PlaceholderContextImpl implements PlaceholderContext {
 
     @Override
     public @Nullable Object remove(@NonNull String key) {
-        return rawContext.remove(key);
+        return rawContext.remove(requireNonNull(key, "key"));
     }
 
     public @NonNull PlatformPlayer setSender(@NonNull PlatformPlayer sender) {
-        return this.sender = sender;
+        return this.sender = requireNonNull(sender, "sender");
     }
 
     public @Nullable PlatformPlayer getSender() {
@@ -59,14 +67,10 @@ public class PlaceholderContextImpl implements PlaceholderContext {
     }
 
     public @NonNull String setRawText(@NonNull String rawText) {
-        return this.rawText = rawText;
+        return this.rawText = requireNonNull(rawText, "rawText");
     }
 
     public @Nullable String getRawText() {
         return rawText;
-    }
-
-    public static PlaceholderContext build(@NonNull String rawtext) {
-        return new PlaceholderContextImpl(rawtext);
     }
 }

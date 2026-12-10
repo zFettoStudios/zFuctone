@@ -34,6 +34,7 @@ public class BungeeCordLoader extends Plugin {
             libraryManager.enable();
 
             MinecraftPacketProvider.set(BungeePacketEventsBuilder.build(this));
+            MinecraftPacketProvider.load();
 
             loaded = true;
         } catch (RuntimeException | LinkageError e) {

@@ -1,7 +1,7 @@
 package com.zfettostudios.zfuctone.file.deserializer;
 
 import com.zfettostudios.zfuctone.ZFuctone;
-import com.zfettostudios.zfuctone.logging.ZLogger;
+import com.zfettostudios.zfuctone.platform.console.Console;
 import com.zfettostudios.zfuctone.util.lazy.LazyInstance;
 import tools.jackson.core.JsonParser;
 import tools.jackson.core.JsonToken;
@@ -9,7 +9,8 @@ import tools.jackson.databind.DeserializationContext;
 import tools.jackson.databind.ValueDeserializer;
 
 public class BooleanDeserializer extends ValueDeserializer<Boolean> {
-    private final LazyInstance<ZLogger> logger = LazyInstance.builder(ZLogger.class).get(ZFuctone::logger).build();
+    private final LazyInstance<Console> console = LazyInstance.build(Console.class,
+        ZFuctone::console);
 
     @Override
     public Boolean deserialize(JsonParser parser, DeserializationContext context) {
@@ -29,13 +30,13 @@ public class BooleanDeserializer extends ValueDeserializer<Boolean> {
                 case "true", "yes", "y", "on", "enable", "enabled" -> Boolean.TRUE;
                 case "false", "no", "n", "off", "disable", "disabled" -> Boolean.FALSE;
                 default -> {
-                    logger.get().warn("Value \"{}\" is not boolean", value);
+                    console.get().warn("Value \"{}\" is not boolean", value);
                     yield null;
                 }
             };
         }
 
-        logger.get().warn("Token \"{}\" is not boolean", token);
+        console.get().warn("Token \"{}\" is not boolean", token);
         return null;
     }
 }

@@ -76,7 +76,7 @@ public class BukkitPlaceholderAPIIntegration extends PlaceholderExpansion implem
 
         if (player == null) return null;
 
-        PlatformPlayer platformPlayer = playerService.get().getPlatformPlayer(player.getUniqueId());
+        PlatformPlayer platformPlayer = playerService.get().getPlayer(player.getUniqueId());
         if (platformPlayer == null) return null;
 
         context.setSender(platformPlayer);

@@ -41,22 +41,22 @@ public class PlatformPlayerServiceImpl implements PlatformPlayerService {
     }
 
     @Override
-    public @Nullable PlatformPlayer getPlatformPlayer(@NonNull UUID uuid) {
+    public @Nullable PlatformPlayer getPlayer(@NonNull UUID uuid) {
         return onlinePlayers.get(uuid);
     }
 
     @Override
-    public @Nullable PlatformPlayer getPlatformPlayer(@NonNull String nickname) {
+    public @Nullable PlatformPlayer getPlayer(@NonNull String nickname) {
         return onlinePlayers.get(playerAdapter.get().getUUIDFromNickname(nickname));
     }
 
     @Override
-    public @NonNull List<PlatformPlayer> getPlatformPlayers() {
+    public @NonNull List<PlatformPlayer> getPlayers() {
         return new LinkedList<>(onlinePlayers.values());
     }
 
     @Override
-    public @NonNull List<PlatformPlayer> getPlatformPlayers(@NonNull PlatformPlayer... except) {
+    public @NonNull List<PlatformPlayer> getPlayers(@NonNull PlatformPlayer... except) {
         Set<PlatformPlayer> excluded = except.length == 0 ? Set.of() : Set.of(except);
         List<PlatformPlayer> players = new ArrayList<>(onlinePlayers.size());
 
@@ -67,26 +67,26 @@ public class PlatformPlayerServiceImpl implements PlatformPlayerService {
     }
 
     @Override
-    public @NonNull PlatformPlayerService addPlatformPlayer(@NonNull PlatformPlayer platformPlayer) {
+    public @NonNull PlatformPlayerService addPlayer(@NonNull PlatformPlayer platformPlayer) {
         onlinePlayers.put(platformPlayer.uuid(), platformPlayer);
         return this;
     }
 
     @Override
-    public @NonNull PlatformPlayerService removePlatformPlayer(@NonNull UUID uuid) {
+    public @NonNull PlatformPlayerService removePlayer(@NonNull UUID uuid) {
         onlinePlayers.remove(uuid);
         return this;
     }
 
     @Override
-    public @NonNull PlatformPlayerService removePlatformPlayer(@NonNull String nickname) {
+    public @NonNull PlatformPlayerService removePlayer(@NonNull String nickname) {
         onlinePlayers.remove(playerAdapter.get().getUUIDFromNickname(nickname));
         return this;
     }
 
     @Override
     public @NonNull PlatformPlayer[] getPlayers(@NonNull PlatformPlayer sender, @NonNull Range range) {
-        PlatformPlayer console = ZFuctoneProvider.get().logger();
+        PlatformPlayer console = ZFuctoneProvider.get().console();
 
         return switch (range.type()) {
             case PROXY, SERVER -> withConsoleFirst(console, onlinePlayers.values());

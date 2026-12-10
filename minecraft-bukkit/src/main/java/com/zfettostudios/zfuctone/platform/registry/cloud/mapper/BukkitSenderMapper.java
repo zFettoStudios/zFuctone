@@ -11,10 +11,10 @@ import org.jspecify.annotations.NonNull;
 public class BukkitSenderMapper implements SenderMapper<CommandSender, PlatformPlayer> {
     @Override
     public @NonNull PlatformPlayer map(@NonNull CommandSender base) {
-        if (!(base instanceof Player player)) return ZFuctoneProvider.get().logger();
+        if (!(base instanceof Player player)) return ZFuctoneProvider.get().console();
 
-        PlatformPlayer platformPlayer = ZFuctoneProvider.get().playerService().getPlatformPlayer(player.getUniqueId());
-        if (platformPlayer == null) return ZFuctoneProvider.get().logger();
+        PlatformPlayer platformPlayer = ZFuctoneProvider.get().playerService().getPlayer(player.getUniqueId());
+        if (platformPlayer == null) return ZFuctoneProvider.get().console();
 
         return platformPlayer;
     }

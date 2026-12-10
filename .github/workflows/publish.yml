@@ -1,4 +1,4 @@
-name: Build and Publish
+name: Build and Publish / Сборка и публикация
 
 on:
   push:
@@ -14,28 +14,34 @@ permissions:
 
 jobs:
   build:
-    name: Build
+    name: Build / Сборка
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout sources
+      - name: Checkout sources / Получение исходного кода
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
 
-      - name: Setup JDK 26
+      - name: Setup JDK 26 / Настройка JDK 26
         uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad
         with:
           distribution: temurin
           java-version: '26'
 
-      - name: Setup Gradle
+      - name: Setup Gradle / Настройка Gradle
         uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c
 
-      - name: Change wrapper permissions
+      - name: Grant execute permission to Gradle wrapper / Выдать права на запуск wrapper
         run: chmod +x ./gradlew
 
-      - name: Build Bukkit
-        run: ./gradlew :minecraft-bukkit:build
+      - name: Build all targets / Сборка всех целевых модулей
+        run: >
+          ./gradlew --parallel
+          :minecraft-bukkit:build
+          :minecraft-velocity:build
+          :minecraft-bungeecord:build
+          :minecraft-core:build
+          :hytale:build
 
-      - name: Upload Bukkit artifact
+      - name: Upload Bukkit artifact / Загрузка артефакта Bukkit
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: zFuctone Bukkit
@@ -43,10 +49,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-      - name: Build Velocity
-        run: ./gradlew :minecraft-velocity:build
-
-      - name: Upload Velocity artifact
+      - name: Upload Velocity artifact / Загрузка артефакта Velocity
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: zFuctone Velocity
@@ -54,10 +57,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-      - name: Build BungeeCord
-        run: ./gradlew :minecraft-bungeecord:build
-
-      - name: Upload BungeeCord artifact
+      - name: Upload BungeeCord artifact / Загрузка артефакта BungeeCord
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: zFuctone BungeeCord
@@ -65,10 +65,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-      - name: Build Core
-        run: ./gradlew :minecraft-core:build
-
-      - name: Upload Core artifact
+      - name: Upload Core artifact / Загрузка артефакта ядра
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: zFuctone Core
@@ -76,10 +73,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-      - name: Build Hytale
-        run: ./gradlew :hytale:build
-
-      - name: Upload Hytale artifact
+      - name: Upload Hytale artifact / Загрузка артефакта Hytale
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: zFuctone Hytale
@@ -87,41 +81,51 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-      - name: Upload artifacts all
+      - name: Upload all artifacts / Загрузка всех артефактов
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: zFuctone All
-          path: build/compiled
+          path: build/compiled/*.jar
           if-no-files-found: error
           retention-days: 14
 
   release:
-    name: Create GitHub Release
+    name: Create GitHub Release / Создание GitHub релиза
     needs: build
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout sources
+      - name: Checkout sources / Получение исходного кода
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
 
-      - name: Check version
+      - name: Check version / Проверка версии
         id: check_version
         run: |
+          set -euo pipefail
           VERSION=$(grep -E '^project_version[[:space:]]*=' gradle.properties | cut -d'=' -f2- | tr -d '[:space:]')
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
-          if [[ -n "$VERSION" && "$VERSION" != *"-SNAPSHOT"* ]]; then
-            echo "is_release=true" >> "$GITHUB_OUTPUT"
-          else
+
+          if [[ -z "$VERSION" || "$VERSION" == *"-SNAPSHOT"* ]]; then
             echo "is_release=false" >> "$GITHUB_OUTPUT"
+            exit 0
           fi
 
-      - name: Download compiled artifacts
+          if git rev-parse -q --verify "refs/tags/v$VERSION" >/dev/null; then
+            echo "Tag v$VERSION already exists, skipping release creation."
+            echo "is_release=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "is_release=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Download compiled artifacts / Скачивание скомпилированных артефактов
         if: steps.check_version.outputs.is_release == 'true'
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           path: build/compiled
           merge-multiple: true
 
-      - name: Create GitHub Release
+      - name: Create GitHub Release / Создание GitHub релиза
         if: steps.check_version.outputs.is_release == 'true'
         uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3
         with:

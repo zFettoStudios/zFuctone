@@ -10,7 +10,7 @@ public class MinecraftTitleRender implements TitleRender {
     @Override
     public @NonNull TitleRender render(@NonNull PlatformPlayer recipient, @NonNull Component title,
                                        @NonNull Component subTitle, @NonNull Times times) {
-        if (recipient.isConsole() || ((MinecraftPlatformPlayer) recipient).user().getChannel() == null) return this;
+        if (!recipient.isPlayer() || ((MinecraftPlatformPlayer) recipient).user().getChannel() == null) return this;
 
         ((MinecraftPlatformPlayer) recipient).user().sendTitle(title, subTitle, Math.toIntExact(times.fadeIn()),
             Math.toIntExact(times.stay()), Math.toIntExact(times.fadeOut()));

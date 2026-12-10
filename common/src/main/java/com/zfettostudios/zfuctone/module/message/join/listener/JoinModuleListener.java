@@ -6,8 +6,10 @@ import com.zfettostudios.zfuctone.ZFuctone;
 import com.zfettostudios.zfuctone.annotation.event.EventHandler;
 import com.zfettostudios.zfuctone.dispatcher.GetMessage;
 import com.zfettostudios.zfuctone.dispatcher.MessageDispatcher;
+import com.zfettostudios.zfuctone.model.context.MessageContext;
 import com.zfettostudios.zfuctone.model.event.player.PlayerJoinEvent;
 import com.zfettostudios.zfuctone.module.message.join.JoinModule;
+import com.zfettostudios.zfuctone.platform.entity.PlatformPlayer;
 import com.zfettostudios.zfuctone.service.PlatformPlayerService;
 import com.zfettostudios.zfuctone.util.lazy.LazyInstance;
 
@@ -23,9 +25,14 @@ public class JoinModuleListener {
 
         event.removeJoinMessage();
 
-        messageDispatcher.get().dispatch(event.player(),
-            GetMessage.ofLocalization(localization -> localization.message().join().format().asString()),
-            joinModule.config().destination(),
-            playerService.get().getPlayers(event.player(), joinModule.config().range()));
+        messageDispatcher.get().dispatch(MessageContext.builder()
+            .sender(event.player())
+            .getMessage(GetMessage.ofLocalization(localization ->
+                localization.message().join().format().asString()))
+            .destination(joinModule.config().destination())
+            .everyone(true)
+            .consoleIsRecipient(true)
+            .recipients(new PlatformPlayer[0])
+            .build());
     }
 }

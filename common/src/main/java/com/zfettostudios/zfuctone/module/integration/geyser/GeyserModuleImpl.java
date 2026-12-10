@@ -13,6 +13,8 @@ import org.jspecify.annotations.NonNull;
 
 import java.util.UUID;
 
+import static java.util.Objects.requireNonNull;
+
 @RequiredArgsConstructor
 public class GeyserModuleImpl extends IntegrationModuleImpl<GeyserModule> implements GeyserModule {
     @Override
@@ -57,6 +59,8 @@ public class GeyserModuleImpl extends IntegrationModuleImpl<GeyserModule> implem
 
     @Override
     public int getProtocolVersion(@NonNull UUID uuid) {
+        requireNonNull(uuid, "uuid");
+
         if (!isEnable()) return -1;
 
         GeyserConnection connection = GeyserApi.api().connectionByUuid(uuid);

@@ -11,6 +11,8 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Function;
 import java.util.function.Supplier;
 
+import static java.util.Objects.requireNonNull;
+
 @RequiredArgsConstructor
 public class LazyInstanceImpl<T> implements LazyInstance<T> {
     private final static Map<Class<?>, LazyInstance<?>> lazyInstances = new ConcurrentHashMap<>();
@@ -22,23 +24,29 @@ public class LazyInstanceImpl<T> implements LazyInstance<T> {
     private volatile int updateId = ZFuctoneProvider.updateId();
     private volatile T instance;
 
+    public static <T> @NonNull LazyInstance<T> of(Class<T> type, Supplier<T> supplierGet, Function<ZFuctone, T> functionGet) {
+        BuilderImpl<T> builder = new BuilderImpl<>(type);
+
+        if (supplierGet != null) builder.get(supplierGet);
+        else if (functionGet != null) builder.get(functionGet);
+
+        return builder.build();
+    }
+
     @Override
     public @NonNull T get() {
         int latestUpdateId = ZFuctoneProvider.updateId();
         if (instance != null && (!update || updateId == latestUpdateId)) return instance;
 
-        synchronized (this) {
-            latestUpdateId = ZFuctoneProvider.updateId();
-            if (instance == null || (update && updateId != latestUpdateId)) {
-                if (supplierGet != null) instance = supplierGet.get();
-                else if (functionGet != null) instance = functionGet.apply(ZFuctoneProvider.get());
-                else throw new IllegalStateException("Cannot resolve instance: both supplierGet and functionGet are null");
+        if (instance == null || (update && updateId != latestUpdateId)) {
+            if (supplierGet != null) instance = supplierGet.get();
+            else if (functionGet != null) instance = functionGet.apply(ZFuctoneProvider.get());
+            else throw new NullPointerException("supplierGet or functionGet is null");
 
-                updateId = latestUpdateId;
-            }
-
-            return instance;
+            updateId = latestUpdateId;
         }
+
+        return requireNonNull(instance, "instance");
     }
 
     @RequiredArgsConstructor
@@ -51,13 +59,13 @@ public class LazyInstanceImpl<T> implements LazyInstance<T> {
 
         @Override
         public @NonNull Builder<T> get(@NonNull Supplier<T> supplierGet) {
-            this.supplierGet = supplierGet;
+            this.supplierGet = requireNonNull(supplierGet, "supplierGet");
             return this;
         }
 
         @Override
         public @NonNull Builder<T> get(@NonNull Function<@NonNull ZFuctone, T> functionGet) {
-            this.functionGet = functionGet;
+            this.functionGet = requireNonNull(functionGet, "functionGet");
             return this;
         }
 
@@ -69,7 +77,7 @@ public class LazyInstanceImpl<T> implements LazyInstance<T> {
 
         @Override
         public @NonNull Builder<T> instance(@NonNull T instance) {
-            this.instance = instance;
+            this.instance = requireNonNull(instance, "instance");
             return this;
         }
 

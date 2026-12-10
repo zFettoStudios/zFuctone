@@ -16,8 +16,11 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.UUID;
 
+import static java.util.Objects.requireNonNull;
+
 public class ViaVersionModuleImpl extends IntegrationModuleImpl<ViaVersionModule> implements ViaVersionModule {
-    private final LazyInstance<FileFacade> fileFacade = LazyInstance.builder(FileFacade.class).get(ZFuctone::fileFacade).build();
+    private final LazyInstance<FileFacade> fileFacade = LazyInstance.build(FileFacade.class,
+        ZFuctone::fileFacade);
 
     public boolean isEnable() {
         return isEnable(config().enable());
@@ -59,18 +62,24 @@ public class ViaVersionModuleImpl extends IntegrationModuleImpl<ViaVersionModule
 
     @Override
     public @Nullable String getVersion(@NonNull UUID uuid) {
+        requireNonNull(uuid, "uuid");
+
         if (isEnable()) return Via.getAPI().getPlayerProtocolVersion(uuid).getName();
         return null;
     }
 
     @Override
     public int getProtocolVersion(@NonNull UUID uuid) {
+        requireNonNull(uuid, "uuid");
+
         if (isEnable()) return Via.getAPI().getPlayerVersion(uuid);
         return -1;
     }
 
     @Override
     public @Nullable String getDisplayVersion(@NonNull PlatformPlayer player) {
+        requireNonNull(player, "player");
+
         if (!isEnable()) return null;
 
         ValueString valueString = fileFacade.get().localizationOrDefault(player.getLocale(), LocalizationType.PLAYER)

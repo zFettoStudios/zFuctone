@@ -9,17 +9,19 @@ import org.jspecify.annotations.NonNull;
 public class MinecraftTabListRender implements TabListRender {
     @Override
     public @NonNull TabListRender renderHeader(@NonNull PlatformPlayer recipient, @NonNull Component component) {
-        if (recipient.isConsole() || ((MinecraftPlatformPlayer) recipient).user().getChannel() == null) return this;
+        if (!recipient.isPlayer() || ((MinecraftPlatformPlayer) recipient).user().getChannel() == null) return this;
 
-        ((MinecraftPlatformPlayer) recipient).user().sendPacket(new WrapperPlayServerPlayerListHeaderAndFooter(component, Component.empty()));
+        ((MinecraftPlatformPlayer) recipient).user().sendPacket(
+            new WrapperPlayServerPlayerListHeaderAndFooter(component, Component.empty()));
         return this;
     }
 
     @Override
     public @NonNull TabListRender renderFooter(@NonNull PlatformPlayer recipient, @NonNull Component component) {
-        if (recipient.isConsole()) return this;
+        if (!recipient.isPlayer()) return this;
 
-        ((MinecraftPlatformPlayer) recipient).user().sendPacket(new WrapperPlayServerPlayerListHeaderAndFooter(Component.empty(), component));
+        ((MinecraftPlatformPlayer) recipient).user().sendPacket(
+            new WrapperPlayServerPlayerListHeaderAndFooter(Component.empty(), component));
         return this;
     }
 }

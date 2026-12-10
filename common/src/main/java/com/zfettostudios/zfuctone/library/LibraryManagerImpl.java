@@ -1,5 +1,7 @@
 package com.zfettostudios.zfuctone.library;
 
+import lombok.Getter;
+
 import com.alessiodp.libby.Library;
 import com.alessiodp.libby.RepositoryResolutionMode;
 import com.alessiodp.libby.classloader.IsolatedClassLoader;
@@ -12,8 +14,8 @@ import com.zfettostudios.zfuctone.library.appender.UrlClassPathAppender;
 import com.zfettostudios.zfuctone.library.configuration.LibraryConfiguration;
 import com.zfettostudios.zfuctone.library.configuration.LibraryConfigurationReader;
 import com.zfettostudios.zfuctone.library.relocation.JarRelocator;
-import com.zfettostudios.zfuctone.logging.ZLogger;
-import com.zfettostudios.zfuctone.logging.ZLoggerImpl;
+import com.zfettostudios.zfuctone.platform.console.Console;
+import com.zfettostudios.zfuctone.platform.console.ConsoleImpl;
 import com.zfettostudios.zfuctone.model.constant.BuildConstant;
 import com.zfettostudios.zfuctone.model.constant.ValueConstant;
 import com.zfettostudios.zfuctone.model.constant.type.PlatformType;
@@ -50,14 +52,15 @@ import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.locks.ReentrantLock;
 import java.util.stream.Stream;
 
+@Getter
 public class LibraryManagerImpl implements LibraryManager {
-    private final Path saveDirectory;
+    private final Path directoryPath;
     private final PlatformType platformType;
 
     private final String cloudPlatformArtifact;
     private final String packetEventsPlatformArtifact;
 
-    private final LazyInstance<ZLogger> logger = LazyInstance.builder(ZLogger.class).get(ZFuctone::logger).instance(new ZLoggerImpl()).build();
+    private final LazyInstance<Console> logger = LazyInstance.builder(Console.class).get(ZFuctone::console).instance(new ConsoleImpl()).build();
     private final LibraryDownloader downloader = new LibraryDownloader(logger);
     private final ReflectionResolver reflection = new ReflectionResolverImpl();
     private final InstrumentationProvider instrumentation;
@@ -81,16 +84,16 @@ public class LibraryManagerImpl implements LibraryManager {
     public LibraryManagerImpl(@NonNull Path dataDirectory, @NonNull PlatformType platformType,
                               @NonNull String cloudPlatformArtifact, @NonNull String packetEventsPlatformArtifact) {
         this.platformType = platformType;
-        this.saveDirectory = dataDirectory.toAbsolutePath().resolve("libraries");
+        this.directoryPath = dataDirectory.toAbsolutePath().resolve("libraries");
         this.cloudPlatformArtifact = cloudPlatformArtifact;
         this.packetEventsPlatformArtifact = packetEventsPlatformArtifact;
-        this.instrumentation = new InstrumentationProvider(saveDirectory, downloader, reflection);
+        this.instrumentation = new InstrumentationProvider(directoryPath, downloader, reflection);
         this.appender = createAppender(getClass().getClassLoader());
     }
 
     @Override
-    public @NonNull Path saveDirectory() {
-        return saveDirectory;
+    public @NonNull Path directoryPath() {
+        return directoryPath;
     }
 
     @Override
@@ -263,7 +266,7 @@ public class LibraryManagerImpl implements LibraryManager {
      * removed libraries, POM files, temporary files and empty folders. Runs once after the default libraries are loaded.
      */
     private void removeUnusedFiles(Collection<Library> used) {
-        Path base = saveDirectory.normalize();
+        Path base = directoryPath.normalize();
         if (!Files.isDirectory(base)) return;
 
         Set<Path> keep = new HashSet<>();
@@ -313,28 +316,19 @@ public class LibraryManagerImpl implements LibraryManager {
     }
 
     @Override
-    public void load(@NonNull Library library) {
+    public @NonNull LibraryManager load(@NonNull Library library) {
         await(loadAsync(library));
+        return this;
     }
 
     @Override
-    public void load(@NonNull Collection<Library> libraries) {
+    public @NonNull LibraryManager load(@NonNull Collection<Library> libraries) {
         await(loadAsync(libraries));
+        return this;
     }
 
     @Override
-    public @NonNull CompletableFuture<Void> unloadAsync(@NonNull Library library) {
-        if (!library.isIsolatedLoad()) {
-            return CompletableFuture.failedFuture(new UnsupportedOperationException("Only isolated libraries can be unloaded: " + library));
-        }
-        ExecutorService workers = executor;
-        if (!enabled || workers == null) return notEnabled();
-
-        return CompletableFuture.runAsync(() -> unloadIsolated(library.getLoaderId()), workers);
-    }
-
-    @Override
-    public @NonNull IsolatedClassLoader globalIsolatedClassLoader() {
+    public @NonNull IsolatedClassLoader isolatedClassLoader() {
         classPathLock.lock();
         try {
             return isolatedGroup(null).loader;
@@ -349,19 +343,23 @@ public class LibraryManagerImpl implements LibraryManager {
     }
 
     @Override
-    public void configureFromJSON(@NonNull InputStream json) {
+    public @NonNull LibraryManager configureFromJSON(@NonNull InputStream json) {
         LibraryConfiguration configuration = LibraryConfigurationReader.read(json);
         configuration.repositories().forEach(this::addRepository);
         load(configuration.libraries());
+
+        return this;
     }
 
     @Override
-    public void configureFromJSON() {
+    public @NonNull LibraryManager configureFromJSON() {
         configureFromJSON("libby.json");
+
+        return this;
     }
 
     @Override
-    public void configureFromJSON(@NonNull String resourceName) {
+    public @NonNull LibraryManager configureFromJSON(@NonNull String resourceName) {
         try (InputStream stream = getClass().getClassLoader().getResourceAsStream(resourceName)) {
             if (stream == null) throw new IllegalArgumentException("Resource " + resourceName + " was not found");
 
@@ -369,6 +367,8 @@ public class LibraryManagerImpl implements LibraryManager {
         } catch (IOException e) {
             throw new UncheckedIOException(e);
         }
+
+         return this;
     }
 
     private ClassPathAppender createAppender(ClassLoader classLoader) {
@@ -546,7 +546,7 @@ public class LibraryManagerImpl implements LibraryManager {
     }
 
     private Path safeResolve(String relative) {
-        Path base = saveDirectory.normalize();
+        Path base = directoryPath.normalize();
         Path target = base.resolve(relative).normalize();
         if (!target.startsWith(base)) {
             throw new IllegalArgumentException("Path escapes the library directory: " + relative);

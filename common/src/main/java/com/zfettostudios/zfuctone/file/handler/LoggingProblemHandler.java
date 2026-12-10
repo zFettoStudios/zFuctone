@@ -1,7 +1,7 @@
 package com.zfettostudios.zfuctone.file.handler;
 
 import com.zfettostudios.zfuctone.ZFuctone;
-import com.zfettostudios.zfuctone.logging.ZLogger;
+import com.zfettostudios.zfuctone.platform.console.Console;
 import com.zfettostudios.zfuctone.util.lazy.LazyInstance;
 import tools.jackson.core.JsonParser;
 import tools.jackson.core.JsonToken;
@@ -11,24 +11,25 @@ import tools.jackson.databind.ValueDeserializer;
 import tools.jackson.databind.deser.DeserializationProblemHandler;
 
 public class LoggingProblemHandler extends DeserializationProblemHandler {
-    private final LazyInstance<ZLogger> logger = LazyInstance.builder(ZLogger.class).get(ZFuctone::logger).build();
+    private final LazyInstance<Console> console = LazyInstance.build(Console.class,
+        ZFuctone::console);
 
     @Override
     public Object handleWeirdStringValue(DeserializationContext context, Class<?> type, String value, String failureMessage) {
-        logger.get().warn("Value \"{}\" is not valid for \"{}\", fallback", value, type.getSimpleName());
+        console.get().warn("Value \"{}\" is not valid for \"{}\", fallback", value, type.getSimpleName());
         return fallback(type);
     }
 
     @Override
     public Object handleWeirdNumberValue(DeserializationContext context, Class<?> type, Number value, String failureMessage) {
-        logger.get().warn("Value \"{}\" is not valid for \"{}\", fallback", value, type.getSimpleName());
+        console.get().warn("Value \"{}\" is not valid for \"{}\", fallback", value, type.getSimpleName());
         return fallback(type);
     }
 
     @Override
     public Object handleUnexpectedToken(DeserializationContext context, JavaType type,
                                         JsonToken token, JsonParser parser, String failureMessage) {
-        logger.get().warn("Expected {} but found \"{}\", skipping", type, token);
+        console.get().warn("Expected {} but found \"{}\", skipping", type, token);
         parser.skipChildren();
 
         return fallback(type.getRawClass());
@@ -37,7 +38,7 @@ public class LoggingProblemHandler extends DeserializationProblemHandler {
     @Override
     public boolean handleUnknownProperty(DeserializationContext context, JsonParser parser,
                                          ValueDeserializer<?> deserializer, Object target, String property) {
-        logger.get().warn("Unknown key \"{}\", ignoring", property);
+        console.get().warn("Unknown key \"{}\", ignoring", property);
         parser.skipChildren();
 
         return true;

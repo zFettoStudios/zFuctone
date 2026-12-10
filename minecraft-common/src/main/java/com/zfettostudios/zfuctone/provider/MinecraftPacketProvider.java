@@ -1,39 +1,39 @@
 package com.zfettostudios.zfuctone.provider;
 
 import lombok.Getter;
+import lombok.experimental.UtilityClass;
 
 import com.github.retrooper.packetevents.PacketEvents;
 import com.github.retrooper.packetevents.PacketEventsAPI;
+import com.github.retrooper.packetevents.manager.server.ServerVersion;
 
 @Getter
+@UtilityClass
 public class MinecraftPacketProvider {
-    private static MinecraftPacketProvider instance;
+    private static PacketEventsAPI<?> api;
 
-    private final PacketEventsAPI<?> api;
-
-    public MinecraftPacketProvider(PacketEventsAPI<?> api) {
-        this.api = api;
-        PacketEvents.setAPI(api);
-        api.load();
-    }
-
-    public void init() {
-        PacketEvents.getAPI().init();
-        PacketEvents.getAPI().getSettings()
+    public static void init() {
+        api.init();
+        api.getSettings()
             .reEncodeByDefault(false)
             .checkForUpdates(false)
             .debug(false);
     }
 
-    public void terminate() {
-        PacketEvents.getAPI().terminate();
+    public static void load() {
+        api.load();
     }
 
-    public static MinecraftPacketProvider get() {
-        return instance;
+    public static void terminate() {
+        api.terminate();
     }
 
-    public static MinecraftPacketProvider set(PacketEventsAPI<?> api) {
-        return instance = new  MinecraftPacketProvider(api);
+    public static ServerVersion getServerVersion() {
+        return api.getServerManager().getVersion();
+    }
+
+    public static void set(PacketEventsAPI<?> api) {
+        PacketEvents.setAPI(api);
+        MinecraftPacketProvider.api = api;
     }
 }

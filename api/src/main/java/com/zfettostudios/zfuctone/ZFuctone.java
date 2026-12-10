@@ -6,7 +6,7 @@ import com.zfettostudios.zfuctone.exception.ReloadException;
 import com.zfettostudios.zfuctone.file.FileFacade;
 import com.zfettostudios.zfuctone.formatter.TextFormatter;
 import com.zfettostudios.zfuctone.handler.ActionsHandler;
-import com.zfettostudios.zfuctone.logging.ZLogger;
+import com.zfettostudios.zfuctone.platform.console.Console;
 import com.zfettostudios.zfuctone.model.constant.type.PlatformType;
 import com.zfettostudios.zfuctone.model.lifecycle.Toggleable;
 import com.zfettostudios.zfuctone.module.controller.ModuleController;
@@ -33,7 +33,7 @@ public interface ZFuctone extends Toggleable<ZFuctone> {
 
     @NonNull PlatformType getPlatformType();
 
-    @NonNull ZLogger logger();
+    @NonNull Console console();
 
     @NonNull FileFacade fileFacade();
 

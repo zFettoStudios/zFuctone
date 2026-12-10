@@ -1,5 +1,6 @@
 package com.zfettostudios.zfuctone.factory;
 
+import com.zfettostudios.zfuctone.ZFuctone;
 import com.zfettostudios.zfuctone.dispatcher.GetMessage;
 import com.zfettostudios.zfuctone.dispatcher.GetMessageImpl;
 import com.zfettostudios.zfuctone.model.config.localization.Localization;
@@ -9,6 +10,9 @@ import com.zfettostudios.zfuctone.util.lazy.LazyInstanceImpl;
 import org.jspecify.annotations.NonNull;
 
 import java.util.function.Function;
+import java.util.function.Supplier;
+
+import static java.util.Objects.requireNonNull;
 
 public class UtilFactoryImpl implements UtilFactory {
     @Override
@@ -17,12 +21,27 @@ public class UtilFactoryImpl implements UtilFactory {
     }
 
     @Override
-    public @NonNull GetMessage buildGetMessageOfPlayer(@NonNull Function<@NonNull PlatformPlayer, @NonNull String> function) {
-        return new GetMessageImpl(function, null);
+    public @NonNull <I> LazyInstance<I> buildLazyInstance(@NonNull Class<I> type, @NonNull Supplier<I> supplierGet) {
+        return LazyInstanceImpl.of(requireNonNull(type, "type"),
+            requireNonNull(supplierGet, "supplierGet"), null);
     }
 
     @Override
-    public @NonNull GetMessage buildGetMessageOfLocalization(@NonNull Function<@NonNull Localization, @NonNull String> function) {
-        return new GetMessageImpl(null, function);
+    public @NonNull <I> LazyInstance<I> buildLazyInstance(@NonNull Class<I> type,
+                                                          @NonNull Function<@NonNull ZFuctone, I> functionGet) {
+        return LazyInstanceImpl.of(requireNonNull(type, "type"), null,
+            requireNonNull(functionGet, "functionGet"));
+    }
+
+    @Override
+    public @NonNull GetMessage buildGetMessageOfPlayer(@NonNull Function<@NonNull PlatformPlayer,
+        @NonNull String> function) {
+        return new GetMessageImpl(requireNonNull(function, "function"), null);
+    }
+
+    @Override
+    public @NonNull GetMessage buildGetMessageOfLocalization(@NonNull Function<@NonNull Localization,
+        @NonNull String> function) {
+        return new GetMessageImpl(null, requireNonNull(function, "function"));
     }
 }

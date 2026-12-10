@@ -1,19 +1,16 @@
 package com.zfettostudios.zfuctone.exception;
 
 import org.jspecify.annotations.NonNull;
-import org.slf4j.helpers.MessageFormatter;
+
+import static java.util.Objects.requireNonNull;
 
 public class InvalidTypeException extends RuntimeException {
+
     public InvalidTypeException(@NonNull Class<?> target) {
-        super("Invalid type \"" + target.getName() + "\"");
+        super("Invalid type \"" + requireNonNull(target, "target").getName() + "\"");
     }
 
     public InvalidTypeException(@NonNull String message) {
-        super(message);
-    }
-
-    public InvalidTypeException(@NonNull String format, @NonNull Object... arguments) {
-        super(MessageFormatter.arrayFormat(format, arguments).getMessage(),
-            MessageFormatter.arrayFormat(format, arguments).getThrowable());
+        super(requireNonNull(message, "message"));
     }
 }

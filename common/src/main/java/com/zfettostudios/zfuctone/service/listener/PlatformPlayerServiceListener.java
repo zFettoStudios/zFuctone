@@ -14,11 +14,11 @@ public class PlatformPlayerServiceListener {
 
     @EventHandler(priority = Event.Priority.LOWEST, ignoreCancelled = true)
     public void onPlayerJoin(PlayerJoinEvent event) {
-        playerService.addPlatformPlayer(event.player());
+        playerService.addPlayer(event.player());
     }
 
     @EventHandler(priority = Event.Priority.MONITOR, ignoreCancelled = true)
     public void onPlayerQuit(PlayerQuitEvent event) {
-        playerService.removePlatformPlayer(event.player().uuid());
+        playerService.removePlayer(event.player().uuid());
     }
 }

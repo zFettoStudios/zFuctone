@@ -8,6 +8,7 @@ import com.github.retrooper.packetevents.protocol.player.User;
 import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerDisconnect;
 import com.zfettostudios.zfuctone.model.constant.minecraft.player.PlayerEdition;
 import com.zfettostudios.zfuctone.model.constant.type.LocalizationType;
+import com.zfettostudios.zfuctone.model.value.destination.ScreenText;
 import com.zfettostudios.zfuctone.model.value.string.ValueString;
 import net.kyori.adventure.text.Component;
 import org.jspecify.annotations.NonNull;
@@ -34,6 +35,16 @@ public class MinecraftPlatformPlayer extends PlatformPlayerImpl {
     @Override
     public int getPing() {
         return PacketEvents.getAPI().getPlayerManager().getPing(rawPlayer);
+    }
+
+    @Override
+    public @NonNull PlatformPlayer sendScreenText(@NonNull Component message, @NonNull ScreenText screenText) {
+        return null;
+    }
+
+    @Override
+    public @NonNull PlatformPlayer sudoMessage(@NonNull Component message) {
+        return null;
     }
 
     @Override
@@ -108,5 +119,25 @@ public class MinecraftPlatformPlayer extends PlatformPlayerImpl {
         user.closeConnection();
 
         return this;
+    }
+
+    @Override
+    public @NonNull PlatformPlayer grantPermission(@NonNull String permission) {
+        return null;
+    }
+
+    @Override
+    public @NonNull PlatformPlayer takePermission(@NonNull String permission) {
+        return null;
+    }
+
+    @Override
+    public @NonNull String getTabHeader() {
+        return "";
+    }
+
+    @Override
+    public @NonNull String getTabFooter() {
+        return "";
     }
 }

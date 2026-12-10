@@ -13,11 +13,13 @@ import org.jspecify.annotations.NonNull;
 import java.util.UUID;
 
 public class MinecraftBossBarRender implements BossBarRender {
-    private final LazyInstance<TaskScheduler> taskScheduler = LazyInstance.builder(TaskScheduler.class).get(ZFuctone::taskScheduler).build();
+    private final LazyInstance<TaskScheduler> taskScheduler = LazyInstance.builder(TaskScheduler.class)
+        .get(ZFuctone::taskScheduler)
+        .build();
 
     @Override
     public @NonNull BossBarRender render(@NonNull PlatformPlayer recipient, @NonNull Component component, @NonNull BossBar bossBar) {
-        if (recipient.isConsole() || ((MinecraftPlatformPlayer) recipient).user().getChannel() == null) return this;
+        if (!recipient.isPlayer() || ((MinecraftPlatformPlayer) recipient).user().getChannel() == null) return this;
 
         UUID bossBarUUID = UUID.randomUUID();
 

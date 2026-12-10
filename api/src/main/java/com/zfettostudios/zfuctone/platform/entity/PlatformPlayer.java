@@ -5,6 +5,7 @@ import com.zfettostudios.zfuctone.model.constant.minecraft.player.PlayerEdition;
 import com.zfettostudios.zfuctone.model.constant.minecraft.player.PlayerGameMode;
 import com.zfettostudios.zfuctone.model.value.destination.BossBar;
 import com.zfettostudios.zfuctone.model.value.destination.HeadText;
+import com.zfettostudios.zfuctone.model.value.destination.ScreenText;
 import com.zfettostudios.zfuctone.model.value.destination.Times;
 import com.zfettostudios.zfuctone.model.value.destination.Toast;
 import com.zfettostudios.zfuctone.provider.FactoryProvider;
@@ -74,6 +75,7 @@ public interface PlatformPlayer {
     @NonNull PlatformPlayer sendTabFooter(@NonNull Component message);
     @NonNull PlatformPlayer sendToast(@NonNull Component title, @NonNull Toast toast);
     @NonNull PlatformPlayer sendHeadText(@NonNull Component message, @NonNull HeadText headText);
+    @NonNull PlatformPlayer sendScreenText(@NonNull Component message, @NonNull ScreenText screenText);
 
     @NonNull PlatformPlayer playSound(@NonNull SoundSetting sound);
 
@@ -88,5 +90,7 @@ public interface PlatformPlayer {
     @NonNull PlatformPlayer takePermission(@NonNull String permission);
 
     boolean isPlayer();
-    boolean isConsole();
+
+    @NonNull String getTabHeader();
+    @NonNull String getTabFooter();
 }

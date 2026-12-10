@@ -22,7 +22,9 @@ public interface ReflectionResolver {
 
     @Nullable Object invoke(@NonNull Method method, @Nullable Object target, @NonNull Object... arguments);
 
-    @NonNull <T extends Annotation> T getAnnotation(@NonNull Class<T> annotationClass, @NonNull Class<?> target) throws AnnotationNotFoundException;
+    @NonNull <T extends Annotation> T getAnnotation(@NonNull Class<T> annotationClass, @NonNull Class<?> target)
+        throws AnnotationNotFoundException;
 
-    @NonNull <T extends Annotation> T getAnnotation(@NonNull Class<T> annotationClass, @NonNull Object target) throws AnnotationNotFoundException;
+    @NonNull <T extends Annotation> T getAnnotation(@NonNull Class<T> annotationClass, @NonNull Object target)
+        throws AnnotationNotFoundException;
 }

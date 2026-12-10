@@ -1,5 +1,6 @@
 package com.zfettostudios.zfuctone.provider;
 
+import com.zfettostudios.zfuctone.exception.NotInitializedException;
 import org.jspecify.annotations.NonNull;
 import lombok.experimental.UtilityClass;
 
@@ -13,12 +14,14 @@ public class ZFuctoneProvider {
     private final AtomicInteger updateId = new AtomicInteger();
 
     public ZFuctone get() {
+        if (instance == null) throw NotInitializedException.of("ZFuctoneProvider");
+
         return instance;
     }
 
     public ZFuctone set(@NonNull ZFuctone zfuctone) {
         if (instance != null && instance.isEnable())
-            instance.logger().warn("The zFuctone kernel was overwritten while it was running!");
+            instance.console().warn("The zFuctone kernel was overwritten while it was running!");
 
         return instance = zfuctone;
     }

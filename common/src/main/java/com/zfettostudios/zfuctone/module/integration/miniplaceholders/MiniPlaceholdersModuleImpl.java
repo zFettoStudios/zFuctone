@@ -16,11 +16,12 @@ import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
 import org.jspecify.annotations.NonNull;
 
+import static java.util.Objects.requireNonNull;
+
 public class MiniPlaceholdersModuleImpl extends IntegrationModuleImpl<MiniPlaceholdersModule> implements MiniPlaceholdersModule {
     private final IntegrationHook<?> integration;
-    private final LazyInstance<TaskScheduler> taskScheduler = LazyInstance.builder(TaskScheduler.class)
-        .get(ZFuctone::taskScheduler)
-        .build();
+    private final LazyInstance<TaskScheduler> taskScheduler = LazyInstance.build(TaskScheduler.class,
+        ZFuctone::taskScheduler);
 
     public MiniPlaceholdersModuleImpl() {
         if (isEnable()) integration = new MiniPlaceholdersIntegration();
@@ -48,6 +49,10 @@ public class MiniPlaceholdersModuleImpl extends IntegrationModuleImpl<MiniPlaceh
     @Override
     public @NonNull Component setPlaceholders(@NonNull PlatformPlayer sender,
                                               @NonNull String input, @NonNull TagResolver... tagResolvers) {
+        requireNonNull(sender, "sender");
+        requireNonNull(input, "input");
+        requireNonNull(tagResolvers, "tagResolvers");
+
         return taskScheduler.get().runSync(() -> MiniMessage.miniMessage().deserialize(input,
             TagResolver.resolver(tagResolvers),
             audienceGlobalPlaceholders(),

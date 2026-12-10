@@ -135,6 +135,11 @@ public class VelocityPlayerAdapter implements PlatformPlayerAdapter {
         return 0;
     }
 
+    @Override
+    public @NonNull PlatformPlayerAdapter setOperator(@NonNull Object platformPlayer, boolean operator) {
+        return null;
+    }
+
     private @Nullable Player getPlayerFrom(Object object) {
         if (object instanceof Player player) return player;
         return null;

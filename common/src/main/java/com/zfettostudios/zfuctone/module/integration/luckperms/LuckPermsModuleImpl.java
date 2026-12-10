@@ -11,6 +11,8 @@ import org.jspecify.annotations.NonNull;
 
 import java.util.UUID;
 
+import static java.util.Objects.requireNonNull;
+
 public class LuckPermsModuleImpl extends IntegrationModuleImpl<LuckPermsModule> implements LuckPermsModule {
     @Override
     public @NonNull LuckPermsModule get() {
@@ -54,6 +56,9 @@ public class LuckPermsModuleImpl extends IntegrationModuleImpl<LuckPermsModule> 
 
     @Override
     public boolean hasPermission(@NonNull UUID uuid, @NonNull String permission) {
+        requireNonNull(uuid, "uuid");
+        requireNonNull(permission, "permission");
+
         if (!isEnable()) return false;
 
         User user = LuckPermsProvider.get().getUserManager().getUser(uuid);

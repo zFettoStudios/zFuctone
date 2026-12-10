@@ -4,7 +4,7 @@ import com.zfettostudios.zfuctone.ZFuctone;
 import com.zfettostudios.zfuctone.module.ExtendedModule;
 import com.zfettostudios.zfuctone.module.Module;
 import com.zfettostudios.zfuctone.file.FileFacade;
-import com.zfettostudios.zfuctone.logging.ZLogger;
+import com.zfettostudios.zfuctone.platform.console.Console;
 import com.zfettostudios.zfuctone.model.config.PermissionConfig;
 import com.zfettostudios.zfuctone.model.config.PlaceholderConfig;
 import com.zfettostudios.zfuctone.model.config.localization.Localization;
@@ -28,7 +28,7 @@ public class CustomPlaceholderModuleImpl extends ExtendedModule<CustomPlaceholde
     private static final Set<String> REPORTED_CYCLES = ConcurrentHashMap.newKeySet();
 
     private final LazyInstance<FileFacade> fileFacade = LazyInstance.builder(FileFacade.class).get(ZFuctone::fileFacade).build();
-    private final LazyInstance<ZLogger> logger = LazyInstance.builder(ZLogger.class).get(ZFuctone::logger).build();
+    private final LazyInstance<Console> logger = LazyInstance.builder(Console.class).get(ZFuctone::console).build();
     private final LazyInstance<PlaceholderAPIModule> placeholderAPIModule = LazyInstance.builder(PlaceholderAPIModule.class).get(zfuctone -> zfuctone.moduleController().get(PlaceholderAPIModule.class)).build();
 
     @Override

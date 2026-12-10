@@ -25,19 +25,17 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 
+import static java.util.Objects.requireNonNull;
+
 public class CommandConstructorImpl implements CommandConstructor {
-    private final LazyInstance<CommandRegistry> commandRegistry = LazyInstance.builder(CommandRegistry.class)
-        .get(ZFuctone::commandRegistry)
-        .build();
-    private final LazyInstance<PermissionRegistry> permissionRegistry = LazyInstance.builder(PermissionRegistry.class)
-        .get(ZFuctone::permissionRegistry)
-        .build();
-    private final LazyInstance<ListenerRegistry> listenerRegistry = LazyInstance.builder(ListenerRegistry.class)
-        .get(ZFuctone::listenerRegistry)
-        .build();
-    private final LazyInstance<ActionsHandler> actionsHandler = LazyInstance.builder(ActionsHandler.class)
-        .get(ZFuctone::actionsHandler)
-        .build();
+    private final LazyInstance<CommandRegistry> commandRegistry = LazyInstance.build(CommandRegistry.class,
+        ZFuctone::commandRegistry);
+    private final LazyInstance<PermissionRegistry> permissionRegistry = LazyInstance.build(PermissionRegistry.class,
+        ZFuctone::permissionRegistry);
+    private final LazyInstance<ListenerRegistry> listenerRegistry = LazyInstance.build(ListenerRegistry.class,
+        ZFuctone::listenerRegistry);
+    private final LazyInstance<ActionsHandler> actionsHandler = LazyInstance.build(ActionsHandler.class,
+        ZFuctone::actionsHandler);
 
     private final CommandConstructorListener listener = new CommandConstructorListener(this);
     @Getter
@@ -45,6 +43,8 @@ public class CommandConstructorImpl implements CommandConstructor {
 
     @Override
     public @NonNull CommandConstructor register(@NonNull Command command) {
+        requireNonNull(command, "command");
+
         if (command.values() != null && !command.values().isEmpty()) {
             for (Command receivedCommand : command.values()) {
                 if (!command.aliases().asList().getFirst().equalsIgnoreCase(receivedCommand.aliases().asList().getFirst()))

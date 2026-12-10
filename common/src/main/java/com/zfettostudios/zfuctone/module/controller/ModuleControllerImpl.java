@@ -19,11 +19,14 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.Consumer;
 
+import static java.util.Objects.requireNonNull;
+
 @Getter
 @Accessors(fluent = true)
 public class ModuleControllerImpl implements ModuleController {
     @Getter(AccessLevel.NONE)
-    private final LazyInstance<TaskScheduler> taskScheduler = LazyInstance.builder(TaskScheduler.class).get(ZFuctone::taskScheduler).build();
+    private final LazyInstance<TaskScheduler> taskScheduler = LazyInstance.build(TaskScheduler.class,
+        ZFuctone::taskScheduler);
 
     private final Map<Class<? extends Module<?>>, Module<?>> modules = new ConcurrentHashMap<>();
     private final List<Class<? extends Module<?>>> registrationOrder = new CopyOnWriteArrayList<>();
@@ -54,6 +57,9 @@ public class ModuleControllerImpl implements ModuleController {
 
     @Override
     public <T extends Module<T>> @NonNull T register(@NonNull Class<T> moduleClass, @NonNull Module<T> module) {
+        requireNonNull(moduleClass, "moduleClass");
+        requireNonNull(module, "module");
+
         if (modules.containsKey(moduleClass)) return module.get();
 
         modules.put(moduleClass, module);
@@ -64,13 +70,15 @@ public class ModuleControllerImpl implements ModuleController {
 
     @Override
     public @Nullable <T extends Module<T>> T unregister(@NonNull Class<T> moduleClass) {
+        requireNonNull(moduleClass, "moduleClass");
+
         registrationOrder.remove(moduleClass);
         return moduleClass.cast(modules.remove(moduleClass));
     }
 
     @Override
     public <T extends Module<T>> T get(@NonNull Class<T> moduleClass) {
-        return moduleClass.cast(modules.get(moduleClass));
+        return moduleClass.cast(modules.get(requireNonNull(moduleClass, "moduleClass")));
     }
 
     @Override

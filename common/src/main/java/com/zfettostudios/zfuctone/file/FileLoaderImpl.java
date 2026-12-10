@@ -19,6 +19,8 @@ import java.util.function.Supplier;
 import lombok.RequiredArgsConstructor;
 import org.jspecify.annotations.NonNull;
 
+import static java.util.Objects.requireNonNull;
+
 @RequiredArgsConstructor
 public class FileLoaderImpl implements FileLoader {
 
@@ -40,16 +42,21 @@ public class FileLoaderImpl implements FileLoader {
 
     @Override
     public <T> @NonNull CompletableFuture<T> loadAsync(@NonNull T file) {
+        requireNonNull(file, "file");
+
         return loadAsync(file, fileFacade.getFilePath(file));
     }
 
     @Override
     public <T> @NonNull CompletableFuture<T> loadAsync(@NonNull T file, @NonNull Path path) {
-        return CompletableFuture.supplyAsync(() -> load(file, path), fileFacade.executor());
+        return CompletableFuture.supplyAsync(() -> load(requireNonNull(file, "file"),
+            requireNonNull(path, "path")), fileFacade.executor());
     }
 
     @Override
     public @NonNull CompletableFuture<FilePack> loadAsync(@NonNull FilePack files) {
+        requireNonNull(files, "files");
+
         return CompletableFuture.allOf(
             loadAsync(files.config()),
             loadAsync(files.integration()),

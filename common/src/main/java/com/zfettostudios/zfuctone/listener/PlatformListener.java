@@ -14,9 +14,12 @@ import java.util.UUID;
 import java.util.function.Consumer;
 
 public class PlatformListener {
-    protected final LazyInstance<ListenerRegistry> listenerRegistry = LazyInstance.builder(ListenerRegistry.class).get(ZFuctone::listenerRegistry).build();
-    protected final LazyInstance<PlatformPlayerAdapter> playerAdapter = LazyInstance.builder(PlatformPlayerAdapter.class).get(ZFuctone::playerAdapter).build();
-    protected final LazyInstance<PlatformPlayerService> playerService = LazyInstance.builder(PlatformPlayerService.class).get(ZFuctone::playerService).build();
+    protected final LazyInstance<ListenerRegistry> listenerRegistry = LazyInstance.build(ListenerRegistry.class,
+        ZFuctone::listenerRegistry);
+    protected final LazyInstance<PlatformPlayerAdapter> playerAdapter = LazyInstance.build(PlatformPlayerAdapter.class,
+        ZFuctone::playerAdapter);
+    protected final LazyInstance<PlatformPlayerService> playerService = LazyInstance.build(PlatformPlayerService.class,
+        ZFuctone::playerService);
 
     protected void executePlayerJoin(Object rawPlayer, Runnable removeJoinMessage) {
         PlatformPlayer player = PlatformPlayer.build(rawPlayer);
@@ -29,7 +32,7 @@ public class PlatformListener {
         UUID uuid = playerAdapter.get().getUUID(rawPlayer);
         if (uuid == null) return;
 
-        PlatformPlayer player = playerService.get().getPlatformPlayer(uuid);
+        PlatformPlayer player = playerService.get().getPlayer(uuid);
         if (player == null) return;
 
         listenerRegistry.get().run(PlayerQuitEvent.class, new PlayerQuitEvent(player, removeQuitMessage));
@@ -39,7 +42,7 @@ public class PlatformListener {
         UUID uuid = playerAdapter.get().getUUID(rawPlayer);
         if (uuid == null) return;
 
-        PlatformPlayer player = playerService.get().getPlatformPlayer(uuid);
+        PlatformPlayer player = playerService.get().getPlayer(uuid);
         if (player == null) return;
 
         listenerRegistry.get().run(PlayerCommandSendEvent.class, new PlayerCommandSendEvent(player, removeCommand));

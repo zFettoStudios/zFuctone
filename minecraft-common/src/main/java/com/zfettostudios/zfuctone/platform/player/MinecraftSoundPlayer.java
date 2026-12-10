@@ -11,7 +11,7 @@ import org.jspecify.annotations.NonNull;
 public class MinecraftSoundPlayer implements SoundPlayer {
     @Override
     public @NonNull SoundPlayer play(@NonNull PlatformPlayer recipient, @NonNull SoundSetting sound) {
-        if (recipient.isConsole() || ((MinecraftPlatformPlayer) recipient).user().getChannel() == null
+        if (!recipient.isPlayer() || ((MinecraftPlatformPlayer) recipient).user().getChannel() == null
             || !sound.enable()) return this;
 
         ((MinecraftPlatformPlayer) recipient).user().sendPacket(new WrapperPlayServerEntitySoundEffect(

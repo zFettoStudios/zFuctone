@@ -1,4 +1,4 @@
-package com.zfettostudios.zfuctone.logging;
+package com.zfettostudios.zfuctone.platform.console;
 
 import lombok.Getter;
 import lombok.experimental.Accessors;
@@ -9,6 +9,7 @@ import com.zfettostudios.zfuctone.model.constant.minecraft.player.PlayerEdition;
 import com.zfettostudios.zfuctone.model.constant.minecraft.player.PlayerGameMode;
 import com.zfettostudios.zfuctone.model.value.destination.BossBar;
 import com.zfettostudios.zfuctone.model.value.destination.HeadText;
+import com.zfettostudios.zfuctone.model.value.destination.ScreenText;
 import com.zfettostudios.zfuctone.model.value.destination.Times;
 import com.zfettostudios.zfuctone.model.value.destination.Toast;
 import com.zfettostudios.zfuctone.platform.adapter.PlatformServerAdapter;
@@ -25,7 +26,7 @@ import org.jspecify.annotations.NonNull;
 import java.util.UUID;
 
 @Accessors(fluent = true)
-public class ZLoggerImpl implements ZLogger {
+public class ConsoleImpl implements Console {
     private final MiniMessage mm = MiniMessage.miniMessage();
 
     @Getter
@@ -43,37 +44,37 @@ public class ZLoggerImpl implements ZLogger {
         .build();
 
     @Override
-    public @NonNull ZLogger logEnabling() {
+    public @NonNull Console logEnabling() {
         return info("Enabling...");
     }
 
     @Override
-    public @NonNull ZLogger logEnabled() {
+    public @NonNull Console logEnabled() {
         return info("{} v{} enabled", BuildConstant.PROJECT_NAME, BuildConstant.PROJECT_VERSION);
     }
 
     @Override
-    public @NonNull ZLogger logDisabling() {
+    public @NonNull Console logDisabling() {
         return info("Disabling...");
     }
 
     @Override
-    public @NonNull ZLogger logDisabled() {
+    public @NonNull Console logDisabled() {
         return info("{} v{} disabled", BuildConstant.PROJECT_NAME, BuildConstant.PROJECT_VERSION);
     }
 
     @Override
-    public @NonNull ZLogger logReloading() {
+    public @NonNull Console logReloading() {
         return info("Reloading...");
     }
 
     @Override
-    public @NonNull ZLogger logReloaded() {
+    public @NonNull Console logReloaded() {
         return info("{} v{} reloaded", BuildConstant.PROJECT_NAME, BuildConstant.PROJECT_VERSION);
     }
 
     @Override
-    public @NonNull ZLogger logDescription() {
+    public @NonNull Console logDescription() {
         config.get().description().forEach(string ->
             info(string.replace("<version>", BuildConstant.PROJECT_VERSION)));
 
@@ -81,38 +82,53 @@ public class ZLoggerImpl implements ZLogger {
     }
 
     @Override
-    public @NonNull ZLogger warn(@NonNull String format, Object... arguments) {
+    public @NonNull Console warn(@NonNull String format, Object... arguments) {
         logger.warn(mm.deserialize(config.get().prefix() + config.get().warn() + format), arguments);
         return this;
     }
 
     @Override
-    public @NonNull ZLogger warn(@NonNull String message) {
+    public @NonNull Console warn(@NonNull String message) {
         logger.warn(mm.deserialize(config.get().prefix() + config.get().warn() + message));
         return this;
     }
 
     @Override
-    public @NonNull ZLogger warn(@NonNull Component message) {
+    public @NonNull Console warn(@NonNull Component message) {
         logger.warn(mm.deserialize(config.get().prefix() + config.get().warn()).append(message));
         return this;
     }
 
     @Override
-    public @NonNull ZLogger info(@NonNull String format, Object... arguments) {
+    public @NonNull Console info(@NonNull String format, Object... arguments) {
         logger.info(mm.deserialize(config.get().prefix() + config.get().info() + format), arguments);
         return this;
     }
 
     @Override
-    public @NonNull ZLogger info(@NonNull String message) {
+    public @NonNull Console info(@NonNull String message) {
         logger.info(mm.deserialize(config.get().prefix() + config.get().info() + message));
         return this;
     }
 
     @Override
-    public @NonNull ZLogger info(@NonNull Component message) {
+    public @NonNull Console info(@NonNull Component message) {
         logger.info(mm.deserialize(config.get().prefix() + config.get().info()).append(message));
+        return this;
+    }
+
+    @Override
+    public @NonNull Console debug(@NonNull String format, @NonNull Object... arguments) {
+        return this;
+    }
+
+    @Override
+    public @NonNull Console debug(@NonNull String message) {
+        return this;
+    }
+
+    @Override
+    public @NonNull Console debug(@NonNull Component message) {
         return this;
     }
 
@@ -251,6 +267,12 @@ public class ZLoggerImpl implements ZLogger {
     }
 
     @Override
+    public @NonNull PlatformPlayer sendScreenText(@NonNull Component message, @NonNull ScreenText screenText) {
+        info(message);
+        return this;
+    }
+
+    @Override
     public @NonNull PlatformPlayer playSound(@NonNull SoundSetting sound) {
         return this;
     }
@@ -292,7 +314,22 @@ public class ZLoggerImpl implements ZLogger {
     }
 
     @Override
+    public @NonNull PlatformPlayer sudoMessage(@NonNull Component message) {
+        return this;
+    }
+
+    @Override
     public @NonNull PlatformPlayer kick(@NonNull Component reason) {
+        return this;
+    }
+
+    @Override
+    public @NonNull PlatformPlayer grantPermission(@NonNull String permission) {
+        return this;
+    }
+
+    @Override
+    public @NonNull PlatformPlayer takePermission(@NonNull String permission) {
         return this;
     }
 
@@ -302,7 +339,12 @@ public class ZLoggerImpl implements ZLogger {
     }
 
     @Override
-    public boolean isConsole() {
-        return true;
+    public @NonNull String getTabHeader() {
+        return "";
+    }
+
+    @Override
+    public @NonNull String getTabFooter() {
+        return "";
     }
 }

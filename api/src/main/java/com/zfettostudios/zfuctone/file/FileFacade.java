@@ -1,6 +1,5 @@
 package com.zfettostudios.zfuctone.file;
 
-import com.zfettostudios.zfuctone.model.config.CommandConfig;
 import com.zfettostudios.zfuctone.model.config.Config;
 import com.zfettostudios.zfuctone.model.config.IntegrationConfig;
 import com.zfettostudios.zfuctone.model.config.PlaceholderConfig;
@@ -20,7 +19,7 @@ import java.nio.file.Path;
 import java.util.Map;
 
 public interface FileFacade extends Reloadable<FileFacade> {
-    @NonNull Path dataPath();
+    @NonNull Path dataDirectoryPath();
     @NonNull Path localizationsPath();
     @NonNull Path commandsPath();
 

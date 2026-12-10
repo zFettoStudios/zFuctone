@@ -216,6 +216,11 @@ public class BukkitPlayerAdapter implements PlatformPlayerAdapter {
         return player.getEntityId();
     }
 
+    @Override
+    public @NonNull PlatformPlayerAdapter setOperator(@NonNull Object platformPlayer, boolean operator) {
+        return null;
+    }
+
     private @Nullable Player getPlayerFrom(Object object) {
         if (object instanceof Player player) return player;
         return null;

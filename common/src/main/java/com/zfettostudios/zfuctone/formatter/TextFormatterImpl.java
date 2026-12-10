@@ -8,25 +8,31 @@ import com.zfettostudios.zfuctone.util.lazy.LazyInstance;
 import net.kyori.adventure.text.Component;
 import org.jspecify.annotations.NonNull;
 
+import static java.util.Objects.requireNonNull;
+
 public class TextFormatterImpl implements TextFormatter {
-    private final LazyInstance<MiniPlaceholdersModule> miniPlaceholders = LazyInstance.builder(MiniPlaceholdersModule.class)
-        .get(zfuctone -> zfuctone.moduleController().get(MiniPlaceholdersModule.class))
-        .build();
-    private final LazyInstance<PlaceholderAPIModule> placeholderAPI = LazyInstance.builder(PlaceholderAPIModule.class)
-        .get(zfuctone -> zfuctone.moduleController().get(PlaceholderAPIModule.class))
-        .build();
+    private final LazyInstance<MiniPlaceholdersModule> miniPlaceholders = LazyInstance.build(MiniPlaceholdersModule.class,
+        zfuctone -> zfuctone.moduleController().get(MiniPlaceholdersModule.class));
+    private final LazyInstance<PlaceholderAPIModule> placeholderAPI = LazyInstance.build(PlaceholderAPIModule.class,
+        zfuctone -> zfuctone.moduleController().get(PlaceholderAPIModule.class));
 
     @Override
     public @NonNull Component formatting(@NonNull PlatformPlayer sender, @NonNull PlatformPlayer recipient,
                                          @NonNull String input) {
+        requireNonNull(sender, "sender");
+        requireNonNull(recipient, "recipient");
+
         return miniPlaceholders.get().setPlaceholders(sender,
-            placeholderAPI.get().setPlaceholders(sender, input));
+            placeholderAPI.get().setPlaceholders(sender, requireNonNull(input, "input")));
     }
 
     @Override
     public @NonNull Component formatting(@NonNull PlatformPlayer sender, @NonNull PlatformPlayer recipient,
                                          @NonNull ValueString input) {
+        requireNonNull(sender, "sender");
+        requireNonNull(recipient, "recipient");
+
         return miniPlaceholders.get().setPlaceholders(sender,
-            placeholderAPI.get().setPlaceholders(sender, input.asString()));
+            placeholderAPI.get().setPlaceholders(sender, requireNonNull(input, "input").asString()));
     }
 }

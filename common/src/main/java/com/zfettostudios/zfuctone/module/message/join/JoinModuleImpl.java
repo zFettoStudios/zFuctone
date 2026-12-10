@@ -36,7 +36,7 @@ public class JoinModuleImpl extends ExtendedModule<JoinModule> implements JoinMo
 
     @Override
     public boolean isEnable() {
-        return config().enable() && !flectonePulseModule.get().shouldZFuctoneJoinModuleDisable();
+        return config().enable();
     }
 
     @Override

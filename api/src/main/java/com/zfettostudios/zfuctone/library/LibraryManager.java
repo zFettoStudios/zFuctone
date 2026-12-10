@@ -15,7 +15,7 @@ import java.util.concurrent.CompletableFuture;
 
 public interface LibraryManager extends Toggleable<LibraryManager> {
 
-    @NonNull Path saveDirectory();
+    @NonNull Path directoryPath();
 
     @NonNull Collection<String> repositories();
 
@@ -28,7 +28,6 @@ public interface LibraryManager extends Toggleable<LibraryManager> {
     @NonNull LibraryManager addJitPack();
 
     @NonNull RepositoryResolutionMode repositoryResolutionMode();
-
     @NonNull LibraryManager repositoryResolutionMode(@NonNull RepositoryResolutionMode mode);
 
     @NonNull Collection<String> resolveLibrary(@NonNull Library library);
@@ -40,22 +39,19 @@ public interface LibraryManager extends Toggleable<LibraryManager> {
     @NonNull Path download(@NonNull Library library);
 
     @NonNull CompletableFuture<Void> loadAsync(@NonNull Library library);
-
     @NonNull CompletableFuture<Void> loadAsync(@NonNull Collection<Library> libraries);
 
-    void load(@NonNull Library library);
+    @NonNull LibraryManager load(@NonNull Library library);
 
-    void load(@NonNull Collection<Library> libraries);
+    @NonNull LibraryManager load(@NonNull Collection<Library> libraries);
 
-    @NonNull CompletableFuture<Void> unloadAsync(@NonNull Library library);
-
-    @NonNull IsolatedClassLoader globalIsolatedClassLoader();
+    @NonNull IsolatedClassLoader isolatedClassLoader();
 
     @NonNull Optional<IsolatedClassLoader> isolatedClassLoader(@NonNull String loaderId);
 
-    void configureFromJSON(@NonNull InputStream json);
+    @NonNull LibraryManager configureFromJSON(@NonNull InputStream json);
 
-    void configureFromJSON();
+    @NonNull LibraryManager configureFromJSON();
 
-    void configureFromJSON(@NonNull String resourceName);
+    @NonNull LibraryManager configureFromJSON(@NonNull String resourceName);
 }

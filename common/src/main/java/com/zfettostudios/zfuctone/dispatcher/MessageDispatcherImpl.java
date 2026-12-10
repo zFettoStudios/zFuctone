@@ -2,7 +2,7 @@ package com.zfettostudios.zfuctone.dispatcher;
 
 import com.zfettostudios.zfuctone.ZFuctone;
 import com.zfettostudios.zfuctone.formatter.TextFormatter;
-import com.zfettostudios.zfuctone.logging.ZLogger;
+import com.zfettostudios.zfuctone.platform.console.Console;
 import com.zfettostudios.zfuctone.model.context.MessageContext;
 import com.zfettostudios.zfuctone.model.value.destination.ActionBar;
 import com.zfettostudios.zfuctone.model.value.destination.BossBar;
@@ -19,23 +19,22 @@ import org.jspecify.annotations.NonNull;
 import java.util.ArrayList;
 import java.util.List;
 
-public class MessageDispatcherImpl implements MessageDispatcher {
+import static java.util.Objects.requireNonNull;
 
-    private final LazyInstance<TaskScheduler> taskScheduler = LazyInstance.builder(TaskScheduler.class)
-        .get(ZFuctone::taskScheduler)
-        .build();
-    private final LazyInstance<ZLogger> logger = LazyInstance.builder(ZLogger.class)
-        .get(ZFuctone::logger)
-        .build();
-    private final LazyInstance<PlatformPlayerService> playerService = LazyInstance.builder(PlatformPlayerService.class)
-        .get(ZFuctone::playerService)
-        .build();
-    private final LazyInstance<TextFormatter> textFormatter = LazyInstance.builder(TextFormatter.class)
-        .get(ZFuctone::textFormatter)
-        .build();
+public class MessageDispatcherImpl implements MessageDispatcher {
+    private final LazyInstance<TaskScheduler> taskScheduler = LazyInstance.build(TaskScheduler.class,
+        ZFuctone::taskScheduler);
+    private final LazyInstance<Console> console = LazyInstance.build(Console.class,
+        ZFuctone::console);
+    private final LazyInstance<PlatformPlayerService> playerService = LazyInstance.build(PlatformPlayerService.class,
+        ZFuctone::playerService);
+    private final LazyInstance<TextFormatter> textFormatter = LazyInstance.build(TextFormatter.class,
+        ZFuctone::textFormatter);
 
     @Override
     public @NonNull MessageDispatcher dispatch(@NonNull MessageContext context) {
+        requireNonNull(context, "context");
+
         taskScheduler.get().runAsync(() -> {
             List<PlatformPlayer> recipients = collectRecipients(context);
             if (recipients.isEmpty()) return;
@@ -50,9 +49,9 @@ public class MessageDispatcherImpl implements MessageDispatcher {
     private List<PlatformPlayer> collectRecipients(MessageContext context) {
         List<PlatformPlayer> recipients = new ArrayList<>();
 
-        if (context.consoleIsRecipient()) recipients.add(logger.get());
+        if (context.consoleIsRecipient()) recipients.add(console.get());
 
-        if (context.everyone()) recipients.addAll(playerService.get().getPlatformPlayers(context.recipients()));
+        if (context.everyone()) recipients.addAll(playerService.get().getPlayers(context.recipients()));
         else recipients.addAll(List.of(context.recipients()));
 
         return recipients;

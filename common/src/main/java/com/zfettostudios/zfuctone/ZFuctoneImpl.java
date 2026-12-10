@@ -14,15 +14,13 @@ import com.zfettostudios.zfuctone.formatter.TextFormatter;
 import com.zfettostudios.zfuctone.formatter.TextFormatterImpl;
 import com.zfettostudios.zfuctone.handler.ActionsHandler;
 import com.zfettostudios.zfuctone.handler.ActionsHandlerImpl;
-import com.zfettostudios.zfuctone.logging.ZLogger;
-import com.zfettostudios.zfuctone.logging.ZLoggerImpl;
+import com.zfettostudios.zfuctone.platform.console.ConsoleImpl;
+import com.zfettostudios.zfuctone.platform.console.Console;
 import com.zfettostudios.zfuctone.model.constant.type.EventType;
 import com.zfettostudios.zfuctone.model.constant.type.PlatformType;
 import com.zfettostudios.zfuctone.model.event.lifecycle.DisableEvent;
 import com.zfettostudios.zfuctone.model.event.lifecycle.EnableEvent;
 import com.zfettostudios.zfuctone.model.event.lifecycle.ReloadEvent;
-import com.zfettostudios.zfuctone.module.command.zfuctone.ZFuctoneModule;
-import com.zfettostudios.zfuctone.module.command.zfuctone.ZFuctoneModuleImpl;
 import com.zfettostudios.zfuctone.module.controller.ModuleController;
 import com.zfettostudios.zfuctone.module.controller.ModuleControllerImpl;
 import com.zfettostudios.zfuctone.module.integration.flectonepulse.FlectonePulseModule;
@@ -76,7 +74,7 @@ public abstract class ZFuctoneImpl implements ZFuctone {
     @Accessors(fluent = false)
     protected final PlatformType platformType;
     protected final FileFacade fileFacade;
-    protected final ZLogger logger;
+    protected final Console console;
     protected final TaskScheduler taskScheduler;
     protected final PlatformPlayerService playerService;
     protected final PlatformPlayerAdapter playerAdapter;
@@ -112,7 +110,7 @@ public abstract class ZFuctoneImpl implements ZFuctone {
         serverAdapter = builder.buildServerAdapter();
         playerAdapter = builder.buildPlayerAdapter();
 
-        logger = new ZLoggerImpl();
+        console = new ConsoleImpl();
         fileFacade = new FileFacadeImpl(getDataPath());
         taskScheduler = new TaskSchedulerImpl(((FileFacadeImpl) fileFacade).executor());
 
@@ -140,12 +138,12 @@ public abstract class ZFuctoneImpl implements ZFuctone {
 
         fileFacade.enable();
 
-        logger.logEnabling();
+        console.logEnabling();
 
         taskScheduler.start();
         registerTaskScheduler();
 
-        logger.logDescription();
+        console.logDescription();
 
         playerService.enable();
 
@@ -156,7 +154,7 @@ public abstract class ZFuctoneImpl implements ZFuctone {
 
         registerListeners();
 
-        logger.logEnabled();
+        console.logEnabled();
 
         listenerRegistry.run(EnableEvent.class, new EnableEvent(this));
 
@@ -167,7 +165,7 @@ public abstract class ZFuctoneImpl implements ZFuctone {
     public @NonNull ZFuctone disable() {
         listenerRegistry.run(DisableEvent.class, new DisableEvent(this));
 
-        logger.logDisabling();
+        console.logDisabling();
 
         unregisterListeners();
 
@@ -182,7 +180,7 @@ public abstract class ZFuctoneImpl implements ZFuctone {
 
         taskScheduler.shutdown();
 
-        logger.logDisabled();
+        console.logDisabled();
 
         isEnable = false;
         return this;
@@ -194,7 +192,7 @@ public abstract class ZFuctoneImpl implements ZFuctone {
 
         fileFacade.reload();
 
-        logger.logReloading();
+        console.logReloading();
 
         taskScheduler.reload();
 
@@ -204,7 +202,7 @@ public abstract class ZFuctoneImpl implements ZFuctone {
 
         commandConstructor.reload();
 
-        logger.logReloaded();
+        console.logReloaded();
 
         listenerRegistry.run(ReloadEvent.class, new ReloadEvent(this, EventType.END));
 
@@ -244,8 +242,6 @@ public abstract class ZFuctoneImpl implements ZFuctone {
 
         moduleController.register(JoinModule.class, new JoinModuleImpl());
         moduleController.register(QuitModule.class, new QuitModuleImpl());
-
-        moduleController.register(ZFuctoneModule.class, new ZFuctoneModuleImpl());
     }
 
     protected abstract Builder builder();

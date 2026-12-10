@@ -100,7 +100,7 @@ final class DefaultLibraries {
             "adventure-text-serializer-gson",
             "adventure-text-serializer-legacy",
             "adventure-text-serializer-plain",
-            "adventure-text-logger-slf4j"
+            "adventure-text-console-slf4j"
         )) {
             required.add(adventure(relocations, artifact));
         }

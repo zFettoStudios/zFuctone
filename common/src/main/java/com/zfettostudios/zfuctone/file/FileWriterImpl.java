@@ -11,6 +11,8 @@ import java.util.concurrent.CompletableFuture;
 import lombok.RequiredArgsConstructor;
 import org.jspecify.annotations.NonNull;
 
+import static java.util.Objects.requireNonNull;
+
 @RequiredArgsConstructor
 public class FileWriterImpl implements FileWriter {
 
@@ -32,16 +34,21 @@ public class FileWriterImpl implements FileWriter {
 
     @Override
     public <T> @NonNull CompletableFuture<T> saveAsync(@NonNull T file, @NonNull Path pathToFile) {
-        return CompletableFuture.supplyAsync(() -> save(file, pathToFile), fileFacade.executor());
+        return CompletableFuture.supplyAsync(() -> save(requireNonNull(file, "file"),
+            requireNonNull(pathToFile, "pathToFile")), fileFacade.executor());
     }
 
     @Override
     public <T> @NonNull CompletableFuture<T> saveAsync(@NonNull T file) {
+        requireNonNull(file, "file");
+
         return saveAsync(file, fileFacade.getFilePath(file));
     }
 
     @Override
     public @NonNull CompletableFuture<FilePack> saveAsync(@NonNull FilePack files) {
+        requireNonNull(files, "files");
+
         return CompletableFuture.allOf(
             saveAsync(files.config()),
             saveAsync(files.integration()),

@@ -19,9 +19,13 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.UUID;
 
+import static java.util.Objects.requireNonNull;
+
 public class FloodgateModuleImpl extends IntegrationModuleImpl<FloodgateModule> implements FloodgateModule {
-    private final LazyInstance<GeyserModule> geyser = LazyInstance.builder(GeyserModule.class).get(zfuctone -> zfuctone.moduleController().get(GeyserModule.class)).build();
-    private final LazyInstance<FileFacade> fileFacade = LazyInstance.builder(FileFacade.class).get(ZFuctone::fileFacade).build();
+    private final LazyInstance<GeyserModule> geyser = LazyInstance.build(GeyserModule.class,
+        zfuctone -> zfuctone.moduleController().get(GeyserModule.class));
+    private final LazyInstance<FileFacade> fileFacade = LazyInstance.build(FileFacade.class,
+        ZFuctone::fileFacade);
 
     @Override
     public @NonNull String getName() {
@@ -65,6 +69,8 @@ public class FloodgateModuleImpl extends IntegrationModuleImpl<FloodgateModule> 
 
     @Override
     public @NonNull PlayerEdition getEdition(@NonNull UUID uuid) {
+        requireNonNull(uuid, "uuid");
+
         if (isEnable()) {
             if (isBedrockEdition(uuid)) return PlayerEdition.BEDROCK;
             else return PlayerEdition.JAVA;
@@ -75,6 +81,8 @@ public class FloodgateModuleImpl extends IntegrationModuleImpl<FloodgateModule> 
 
     @Override
     public @Nullable String getDisplayEdition(@NonNull PlatformPlayer player) {
+        requireNonNull(player, "player");
+
         if (!isEnable()) return null;
 
         Localization.Message.Player.Edition localization = fileFacade.get().localizationOrDefault(player.getLocale(),
@@ -89,12 +97,16 @@ public class FloodgateModuleImpl extends IntegrationModuleImpl<FloodgateModule> 
 
     @Override
     public @Nullable String getVersion(@NonNull UUID uuid) {
+        requireNonNull(uuid, "uuid");
+
         if (isEnable()) return FloodgateApi.getInstance().getPlayer(uuid).getVersion();
         return null;
     }
 
     @Override
     public @Nullable String getDisplayVersion(@NonNull PlatformPlayer player) {
+        requireNonNull(player, "player");
+
         if (!isEnable()) return null;
 
         int protocol = geyser.get().getProtocolVersion(player.uuid());

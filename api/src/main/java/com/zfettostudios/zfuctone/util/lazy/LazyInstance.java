@@ -14,6 +14,15 @@ public interface LazyInstance<T> {
         return FactoryProvider.utilFactory().builderLazyInstance(type);
     }
 
+    static @NonNull <I> LazyInstance<I> build(@NonNull Class<I> type, @NonNull Supplier<@NonNull I> supplierGet) {
+        return FactoryProvider.utilFactory().buildLazyInstance(type, supplierGet);
+    }
+
+    static @NonNull <I> LazyInstance<I> build(@NonNull Class<I> type,
+                                              @NonNull Function<@NonNull ZFuctone, @NonNull I> functionGet) {
+        return FactoryProvider.utilFactory().buildLazyInstance(type, functionGet);
+    }
+
     interface Builder<T> {
         @NonNull Builder<T> get(@NonNull Supplier<@NonNull T> supplierGet);
         @NonNull Builder<T> get(@NonNull Function<@NonNull ZFuctone, @NonNull T> functionGet);

@@ -16,17 +16,17 @@ public class VelocitySenderMapper implements SenderMapper<CommandSource, Platfor
     @Override
     public @NonNull PlatformPlayer map(@NonNull CommandSource base) {
         Optional<UUID> uuid = base.get(Identity.UUID);
-        if (uuid.isEmpty()) return ZFuctoneProvider.get().logger();
+        if (uuid.isEmpty()) return ZFuctoneProvider.get().console();
 
-        PlatformPlayer player = ZFuctoneProvider.get().playerService().getPlatformPlayer(uuid.get());
-        if (player == null) return ZFuctoneProvider.get().logger();
+        PlatformPlayer player = ZFuctoneProvider.get().playerService().getPlayer(uuid.get());
+        if (player == null) return ZFuctoneProvider.get().console();
 
         return player;
     }
 
     @Override
     public @NonNull CommandSource reverse(@NonNull PlatformPlayer mapped) {
-        if (mapped.isConsole()) return ZFuctoneProvider.get().getLoader(VelocityLoader.class).getServer().getConsoleCommandSource();
+        if (!mapped.isPlayer()) return ZFuctoneProvider.get().getLoader(VelocityLoader.class).getServer().getConsoleCommandSource();
 
         return mapped.getRawPlayer(Player.class);
     }

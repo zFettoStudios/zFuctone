@@ -39,4 +39,9 @@ public class VelocityServerAdapter implements PlatformServerAdapter {
     public boolean isPrimaryThread() {
         return true;
     }
+
+    @Override
+    public @NonNull PlatformServerAdapter consoleExecuteCommand(@NonNull String command) {
+        return null;
+    }
 }

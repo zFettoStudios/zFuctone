@@ -12,17 +12,17 @@ import org.jspecify.annotations.NonNull;
 public class PaperSenderMapper implements SenderMapper<CommandSourceStack, PlatformPlayer> {
     @Override
     public @NonNull PlatformPlayer map(@NonNull CommandSourceStack base) {
-        if (!(base.getSender() instanceof Player player)) return ZFuctoneProvider.get().logger();
+        if (!(base.getSender() instanceof Player player)) return ZFuctoneProvider.get().console();
 
-        PlatformPlayer platformPlayer = ZFuctoneProvider.get().playerService().getPlatformPlayer(player.getUniqueId());
-        if (platformPlayer == null) return ZFuctoneProvider.get().logger();
+        PlatformPlayer platformPlayer = ZFuctoneProvider.get().playerService().getPlayer(player.getUniqueId());
+        if (platformPlayer == null) return ZFuctoneProvider.get().console();
 
         return platformPlayer;
     }
 
     @Override
     public @NonNull CommandSourceStack reverse(@NonNull PlatformPlayer mapped) {
-        if (mapped.isConsole()) return MinecraftServer.getServer().createCommandSourceStack();
+        if (!mapped.isPlayer()) return MinecraftServer.getServer().createCommandSourceStack();
 
         return ((CraftPlayer) mapped.getRawPlayer(Player.class)).getHandle().createCommandSourceStack();
     }

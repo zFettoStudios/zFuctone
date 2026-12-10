@@ -2,8 +2,19 @@ package com.zfettostudios.zfuctone.exception;
 
 import org.jspecify.annotations.NonNull;
 
+import static java.util.Objects.requireNonNull;
+
 public class ReloadException extends Exception {
+
     public ReloadException(@NonNull Throwable cause) {
-        super(cause);
+        super(requireNonNull(cause, "cause"));
+    }
+
+    public ReloadException(@NonNull String message) {
+        super(requireNonNull(message, "message"));
+    }
+
+    public ReloadException(@NonNull String message, @NonNull Throwable cause) {
+        super(requireNonNull(message, "message"), requireNonNull(cause, "cause"));
     }
 }

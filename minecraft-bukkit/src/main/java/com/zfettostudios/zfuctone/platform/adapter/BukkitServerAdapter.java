@@ -48,4 +48,9 @@ public class BukkitServerAdapter implements PlatformServerAdapter {
     public boolean isPrimaryThread() {
         return Bukkit.isPrimaryThread();
     }
+
+    @Override
+    public @NonNull PlatformServerAdapter consoleExecuteCommand(@NonNull String command) {
+        return null;
+    }
 }

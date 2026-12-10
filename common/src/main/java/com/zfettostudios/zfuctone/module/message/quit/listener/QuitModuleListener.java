@@ -6,8 +6,10 @@ import com.zfettostudios.zfuctone.ZFuctone;
 import com.zfettostudios.zfuctone.annotation.event.EventHandler;
 import com.zfettostudios.zfuctone.dispatcher.GetMessage;
 import com.zfettostudios.zfuctone.dispatcher.MessageDispatcher;
+import com.zfettostudios.zfuctone.model.context.MessageContext;
 import com.zfettostudios.zfuctone.model.event.player.PlayerQuitEvent;
 import com.zfettostudios.zfuctone.module.message.quit.QuitModule;
+import com.zfettostudios.zfuctone.platform.entity.PlatformPlayer;
 import com.zfettostudios.zfuctone.service.PlatformPlayerService;
 import com.zfettostudios.zfuctone.util.lazy.LazyInstance;
 
@@ -23,9 +25,14 @@ public class QuitModuleListener {
 
         event.removeQuitMessage();
 
-        messageDispatcher.get().dispatch(event.player(),
-            GetMessage.ofLocalization(localization -> localization.message().quit().format().asString()),
-            quitModule.config().destination(),
-            playerService.get().getPlayers(event.player(), quitModule.config().range()));
+        messageDispatcher.get().dispatch(MessageContext.builder()
+            .sender(event.player())
+            .getMessage(GetMessage.ofLocalization(localization ->
+                localization.message().quit().format().asString()))
+            .destination(quitModule.config().destination())
+            .everyone(true)
+            .consoleIsRecipient(false)
+            .recipients(new PlatformPlayer[0])
+            .build());
     }
 }

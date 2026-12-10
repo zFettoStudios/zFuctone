@@ -39,6 +39,7 @@ public class BukkitLoader extends JavaPlugin {
             libraryManager.enable();
 
             MinecraftPacketProvider.set(SpigotPacketEventsBuilder.build(this));
+            MinecraftPacketProvider.load();
 
             loaded = true;
         } catch (RuntimeException | LinkageError e) {

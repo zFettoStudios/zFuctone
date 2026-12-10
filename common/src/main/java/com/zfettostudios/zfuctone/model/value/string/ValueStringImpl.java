@@ -7,6 +7,8 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 
+import static java.util.Objects.requireNonNull;
+
 @Getter
 public class ValueStringImpl implements ValueString {
     private String string;
@@ -24,19 +26,17 @@ public class ValueStringImpl implements ValueString {
     }
 
     @Override
-    public @NonNull String setString(@NonNull String string) {
-        this.string = string;
+    public @NonNull String setString(@NonNull String input) {
         this.list = null;
 
-        return string;
+        return this.string = requireNonNull(input, "input");
     }
 
     @Override
     public @NonNull List<String> setList(@NonNull List<String> list) {
-        this.list = list;
         this.string = null;
 
-        return list;
+        return this.list = requireNonNull(list);
     }
 
     @Override
@@ -67,6 +67,8 @@ public class ValueStringImpl implements ValueString {
 
     @Override
     public @NonNull ValueString set(@NonNull ValueString valueString) {
+        requireNonNull(valueString, "valueString");
+
         this.string = valueString.getString();
         this.list = valueString.getList();
 

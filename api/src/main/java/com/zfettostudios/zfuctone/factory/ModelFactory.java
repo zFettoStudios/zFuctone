@@ -12,7 +12,7 @@ public interface ModelFactory {
     @NonNull PlaceholderContext buildPlaceholderContext(@NonNull String rawtext);
 
     @NonNull ValueString buildValueString();
-    @NonNull ValueString buildValueString(@NonNull String string);
+    @NonNull ValueString buildValueString(@NonNull String input);
     @NonNull ValueString buildValueString(@NonNull List<String> list);
 
     @NonNull IntegrationHook<?> emptyIntegrationHook();

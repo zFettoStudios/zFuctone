@@ -3,10 +3,11 @@ package com.zfettostudios.zfuctone.handler;
 import com.zfettostudios.zfuctone.ZFuctone;
 import com.zfettostudios.zfuctone.exception.ReloadException;
 import com.zfettostudios.zfuctone.formatter.TextFormatter;
-import com.zfettostudios.zfuctone.logging.ZLogger;
+import com.zfettostudios.zfuctone.model.config.setting.SoundSetting;
+import com.zfettostudios.zfuctone.platform.console.Console;
 import com.zfettostudios.zfuctone.model.value.action.Actions;
 import com.zfettostudios.zfuctone.model.value.action.ExecuteCommandAction;
-import com.zfettostudios.zfuctone.model.value.action.LifecycleCoreComponentAction;
+import com.zfettostudios.zfuctone.model.value.action.CoreComponentAction;
 import com.zfettostudios.zfuctone.model.value.action.PermissionAction;
 import com.zfettostudios.zfuctone.model.value.action.PlaySoundAction;
 import com.zfettostudios.zfuctone.model.value.action.SendMessageAction;
@@ -29,19 +30,21 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
+import static java.util.Objects.requireNonNull;
+
 public class ActionsHandlerImpl implements ActionsHandler {
-    private final LazyInstance<PlatformPlayerService> playerService = LazyInstance.builder(PlatformPlayerService.class)
-        .get(ZFuctone::playerService)
-        .build();
-    private final LazyInstance<ZLogger> logger = LazyInstance.builder(ZLogger.class)
-        .get(ZFuctone::logger)
-        .build();
-    private final LazyInstance<TextFormatter> textFormatter = LazyInstance.builder(TextFormatter.class)
-        .get(ZFuctone::textFormatter)
-        .build();
+    private final LazyInstance<PlatformPlayerService> playerService = LazyInstance.build(PlatformPlayerService.class,
+        ZFuctone::playerService);
+    private final LazyInstance<Console> console = LazyInstance.build(Console.class,
+        ZFuctone::console);
+    private final LazyInstance<TextFormatter> textFormatter = LazyInstance.build(TextFormatter.class,
+        ZFuctone::textFormatter);
 
     @Override
     public @NonNull ActionsHandler handler(@NonNull PlatformPlayer sender, @NonNull Actions actions) {
+        requireNonNull(sender, "sender");
+        requireNonNull(actions, "actions");
+
         if (!actions.enable()) return this;
 
         for (Action action : actions.values()) {
@@ -67,8 +70,8 @@ public class ActionsHandlerImpl implements ActionsHandler {
                     if (action instanceof SudoMessageAction sudoMessageAction)
                         sudoMessage(sender, sudoMessageAction);
                 }
-                case RELOAD_CORE_COMPONENT, DISABLE_CORE_COMPONENT, ENABLE_CORE_COMPONENT -> {
-                    if (action instanceof LifecycleCoreComponentAction lifecycleCoreComponentAction)
+                case CORE_COMPONENT -> {
+                    if (action instanceof CoreComponentAction lifecycleCoreComponentAction)
                         lifecycleCoreComponent(lifecycleCoreComponentAction);
                 }
             }
@@ -77,24 +80,24 @@ public class ActionsHandlerImpl implements ActionsHandler {
         return this;
     }
 
-    private void lifecycleCoreComponent(LifecycleCoreComponentAction action) {
-        if (action.type() == Action.Type.RELOAD_CORE_COMPONENT) {
-            if (action.componentType() == LifecycleCoreComponentAction.ComponentType.ALL) {
-                try {
-                    ZFuctoneProvider.get().reload();
-                } catch (ReloadException e) {
-                    ZFuctoneProvider.get().logger().warn("Reload failed: {}", e.getMessage());
-                }
-            }
-        }
-        else if (action.type() == Action.Type.ENABLE_CORE_COMPONENT) {
-            if (action.componentType() == LifecycleCoreComponentAction.ComponentType.ALL)
-                ZFuctoneProvider.get().enable();
-        }
-        else if (action.type() == Action.Type.DISABLE_CORE_COMPONENT) {
-            if (action.componentType() == LifecycleCoreComponentAction.ComponentType.ALL)
-                ZFuctoneProvider.get().disable();
-        }
+    private void lifecycleCoreComponent(CoreComponentAction action) {
+//        if (action.type() == Action.Type.RELOAD_CORE_COMPONENT) {
+//            if (action.componentType() == CoreComponentAction.ComponentType.ALL) {
+//                try {
+//                    ZFuctoneProvider.get().reload();
+//                } catch (ReloadException e) {
+//                    ZFuctoneProvider.get().console().warn("Reload failed: {}", e.getMessage());
+//                }
+//            }
+//        }
+//        else if (action.type() == Action.Type.ENABLE_CORE_COMPONENT) {
+//            if (action.componentType() == CoreComponentAction.ComponentType.ALL)
+//                ZFuctoneProvider.get().enable();
+//        }
+//        else if (action.type() == Action.Type.DISABLE_CORE_COMPONENT) {
+//            if (action.componentType() == CoreComponentAction.ComponentType.ALL)
+//                ZFuctoneProvider.get().disable();
+//        }
     }
 
     private void sudoMessage(PlatformPlayer sender, SudoMessageAction action) {
@@ -151,10 +154,12 @@ public class ActionsHandlerImpl implements ActionsHandler {
         List<PlatformPlayer> recipients = collectRecipients(action.allPlayersIsRecipients(),
             false, action.recipient());
 
-        for (PlatformPlayer recipient : recipients) recipient.playSound(action);
+        SoundSetting sound = new SoundSetting(action.enable(), action.volume(), action.pitch(),
+            action.category(), action.name());
+
+        for (PlatformPlayer recipient : recipients) recipient.playSound(sound);
     }
 
-    @Deprecated
     private void executeCommand(ExecuteCommandAction action) {
         List<PlatformPlayer> senders = collectRecipients(action.allPlayersIsSenders(),
             action.consoleIsSender(), action.sender());
@@ -176,15 +181,15 @@ public class ActionsHandlerImpl implements ActionsHandler {
                                                    ValueString players) {
         List<PlatformPlayer> recipients = new ArrayList<>();
 
-        if (consoleIsRecipient) recipients.add(logger.get());
+        if (consoleIsRecipient) recipients.add(console.get());
 
         List<PlatformPlayer> resolvedPlayers = players.asList().stream()
-            .map(player -> playerService.get().getPlatformPlayer(player))
+            .map(player -> playerService.get().getPlayer(player))
             .filter(Objects::nonNull)
             .toList();
 
         if (allPlayersIsRecipients)
-            recipients.addAll(playerService.get().getPlatformPlayers(resolvedPlayers.toArray(PlatformPlayer[]::new)));
+            recipients.addAll(playerService.get().getPlayers(resolvedPlayers.toArray(PlatformPlayer[]::new)));
         else recipients.addAll(resolvedPlayers);
 
         return recipients;

@@ -12,15 +12,20 @@ import org.jspecify.annotations.NonNull;
 
 import java.util.function.Function;
 
+import static java.util.Objects.requireNonNull;
+
 @RequiredArgsConstructor
 public class GetMessageImpl implements GetMessage {
-    private final static LazyInstance<FileFacade> fileFacade = LazyInstance.builder(FileFacade.class).get(ZFuctone::fileFacade).build();
+    private static final LazyInstance<FileFacade> fileFacade = LazyInstance.build(FileFacade.class,
+        ZFuctone::fileFacade);
 
     private final Function<PlatformPlayer, String> playerFunction;
     private final Function<Localization, String> localizationFunction;
 
     @Override
     public @NonNull String apply(@NonNull PlatformPlayer player) {
+        requireNonNull(player, "player");
+
         if (playerFunction != null) return playerFunction.apply(player);
 
         if (localizationFunction == null) return "";

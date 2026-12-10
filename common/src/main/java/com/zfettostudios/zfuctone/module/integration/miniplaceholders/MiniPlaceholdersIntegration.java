@@ -25,9 +25,12 @@ import java.util.UUID;
 import java.util.function.Function;
 
 public class MiniPlaceholdersIntegration implements IntegrationHook<MiniPlaceholdersIntegration> {
-    private final LazyInstance<PlaceholderRegistry> placeholderRegistry = LazyInstance.builder(PlaceholderRegistry.class).get(ZFuctone::placeholderRegistry).build();
-    private final LazyInstance<PlatformPlayerService> playerService = LazyInstance.builder(PlatformPlayerService.class).get(ZFuctone::playerService).build();
-    private final LazyInstance<TaskScheduler> taskScheduler = LazyInstance.builder(TaskScheduler.class).get(ZFuctone::taskScheduler).build();
+    private final LazyInstance<PlaceholderRegistry> placeholderRegistry = LazyInstance.build(PlaceholderRegistry.class,
+        ZFuctone::placeholderRegistry);
+    private final LazyInstance<PlatformPlayerService> playerService = LazyInstance.build(PlatformPlayerService.class,
+        ZFuctone::playerService);
+    private final LazyInstance<TaskScheduler> taskScheduler = LazyInstance.build(TaskScheduler.class,
+        ZFuctone::taskScheduler);
 
     private final IntegrationConfig.MiniPlaceholders config = ZFuctoneProvider.get().fileFacade().integration().miniplaceholders();
     private final Expansion expansion = createExpansion();
@@ -56,7 +59,7 @@ public class MiniPlaceholdersIntegration implements IntegrationHook<MiniPlacehol
                     Optional<UUID> uuid = audience.get(Identity.UUID);
                     if (uuid.isEmpty()) return Tag.preProcessParsed("");
 
-                    PlatformPlayer sender = playerService.get().getPlatformPlayer(uuid.get());
+                    PlatformPlayer sender = playerService.get().getPlayer(uuid.get());
                     if (sender == null) return Tag.preProcessParsed("");
 
                     PlaceholderContext placeholderContext = PlaceholderContext.build();

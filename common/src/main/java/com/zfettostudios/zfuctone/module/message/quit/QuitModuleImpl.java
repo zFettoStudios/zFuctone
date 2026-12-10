@@ -41,7 +41,7 @@ public class QuitModuleImpl extends ExtendedModule<QuitModule> implements QuitMo
 
     @Override
     public boolean isEnable() {
-        return config().enable() && !flectonePulseModule.get().shouldZFuctoneQuitModuleDisable();
+        return config().enable();
     }
 
     @Override

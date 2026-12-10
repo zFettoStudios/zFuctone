@@ -10,19 +10,19 @@ import java.util.List;
 import java.util.UUID;
 
 public interface PlatformPlayerService extends Reloadable<PlatformPlayerService> {
-    @Nullable PlatformPlayer getPlatformPlayer(@NonNull UUID uuid);
+    @Nullable PlatformPlayer getPlayer(@NonNull UUID uuid);
 
-    @Nullable PlatformPlayer getPlatformPlayer(@NonNull String nickname);
+    @Nullable PlatformPlayer getPlayer(@NonNull String nickname);
 
-    @NonNull List<PlatformPlayer> getPlatformPlayers();
+    @NonNull List<PlatformPlayer> getPlayers();
 
-    @NonNull List<PlatformPlayer> getPlatformPlayers(@NonNull PlatformPlayer... except);
+    @NonNull List<PlatformPlayer> getPlayers(@NonNull PlatformPlayer... except);
 
-    @NonNull PlatformPlayerService addPlatformPlayer(@NonNull PlatformPlayer platformPlayer);
+    @NonNull PlatformPlayerService addPlayer(@NonNull PlatformPlayer platformPlayer);
 
-    @NonNull PlatformPlayerService removePlatformPlayer(@NonNull UUID uuid);
+    @NonNull PlatformPlayerService removePlayer(@NonNull UUID uuid);
 
-    @NonNull PlatformPlayerService removePlatformPlayer(@NonNull String nickname);
+    @NonNull PlatformPlayerService removePlayer(@NonNull String nickname);
 
     @NonNull PlatformPlayer[] getPlayers(@NonNull PlatformPlayer sender, @NonNull Range range);
 }
