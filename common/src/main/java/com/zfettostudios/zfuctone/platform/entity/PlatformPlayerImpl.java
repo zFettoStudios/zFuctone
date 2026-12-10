@@ -121,6 +121,12 @@ public abstract class PlatformPlayerImpl implements PlatformPlayer {
     }
 
     @Override
+    public @NonNull PlatformPlayer setOperator(boolean operator) {
+        playerAdapter.get().setOperator(rawPlayer, operator);
+        return this;
+    }
+
+    @Override
     public @NonNull PlatformPlayer sendMessage(@NonNull Component message) {
         if (isOnline()) chatRender.get().render(this, message);
         return this;

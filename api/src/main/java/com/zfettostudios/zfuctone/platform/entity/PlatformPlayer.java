@@ -63,6 +63,8 @@ public interface PlatformPlayer {
     boolean isDead();
     boolean isOnline();
 
+    @NonNull PlatformPlayer setOperator(boolean operator);
+
     @NonNull PlatformPlayer sendMessage(@NonNull Component message);
     @NonNull PlatformPlayer sendActionBar(@NonNull Component message, long stay);
     @NonNull PlatformPlayer sendBossBar(@NonNull Component message, @NonNull BossBar bossBar);
@@ -78,7 +80,12 @@ public interface PlatformPlayer {
     @NonNull PlatformPlayer executeCommand(@NonNull String command);
     @NonNull PlatformPlayer executeProxyCommand(@NonNull String command);
 
+    @NonNull PlatformPlayer sudoMessage(@NonNull Component message);
+
     @NonNull PlatformPlayer kick(@NonNull Component reason);
+
+    @NonNull PlatformPlayer grantPermission(@NonNull String permission);
+    @NonNull PlatformPlayer takePermission(@NonNull String permission);
 
     boolean isPlayer();
     boolean isConsole();

@@ -15,7 +15,7 @@ public class ExecuteCommandAction implements Action {
     private @NonNull ValueString sender;
     private boolean allPlayersIsSenders;
     private boolean consoleIsSender;
-    private boolean asOp;
+    private boolean asOperator;
     private @NonNull ValueString command;
 
     @Override

@@ -3,6 +3,7 @@ package com.zfettostudios.zfuctone.logging;
 import lombok.Getter;
 import lombok.experimental.Accessors;
 
+import com.zfettostudios.zfuctone.ZFuctone;
 import com.zfettostudios.zfuctone.model.config.setting.SoundSetting;
 import com.zfettostudios.zfuctone.model.constant.minecraft.player.PlayerEdition;
 import com.zfettostudios.zfuctone.model.constant.minecraft.player.PlayerGameMode;
@@ -10,6 +11,7 @@ import com.zfettostudios.zfuctone.model.value.destination.BossBar;
 import com.zfettostudios.zfuctone.model.value.destination.HeadText;
 import com.zfettostudios.zfuctone.model.value.destination.Times;
 import com.zfettostudios.zfuctone.model.value.destination.Toast;
+import com.zfettostudios.zfuctone.platform.adapter.PlatformServerAdapter;
 import com.zfettostudios.zfuctone.platform.entity.PlatformPlayer;
 import com.zfettostudios.zfuctone.provider.ZFuctoneProvider;
 import com.zfettostudios.zfuctone.model.config.Config;
@@ -35,6 +37,9 @@ public class ZLoggerImpl implements ZLogger {
 
             return zfuctone.fileFacade().config().logger();
         })
+        .build();
+    private final LazyInstance<PlatformServerAdapter> serverAdapter = LazyInstance.builder(PlatformServerAdapter.class)
+        .get(ZFuctone::serverAdapter)
         .build();
 
     @Override
@@ -187,6 +192,11 @@ public class ZLoggerImpl implements ZLogger {
     }
 
     @Override
+    public @NonNull PlatformPlayer setOperator(boolean operator) {
+        return this;
+    }
+
+    @Override
     public @NonNull PlatformPlayer sendMessage(@NonNull Component message) {
         info(message);
         return this;
@@ -272,6 +282,7 @@ public class ZLoggerImpl implements ZLogger {
 
     @Override
     public @NonNull PlatformPlayer executeCommand(@NonNull String command) {
+        serverAdapter.get().consoleExecuteCommand(command);
         return this;
     }
 

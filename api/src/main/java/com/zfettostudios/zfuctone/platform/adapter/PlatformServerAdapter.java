@@ -14,4 +14,6 @@ public interface PlatformServerAdapter {
     double[] getTPS();
 
     boolean isPrimaryThread();
+
+    @NonNull PlatformServerAdapter consoleExecuteCommand(@NonNull String command);
 }

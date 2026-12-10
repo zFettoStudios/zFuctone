@@ -45,4 +45,6 @@ public interface PlatformPlayerAdapter {
     double distance(@NonNull Object first, @NonNull Object second);
 
     int getEntityId(@NonNull Object platformPlayer);
+
+    @NonNull PlatformPlayerAdapter setOperator(@NonNull Object platformPlayer, boolean operator);
 }

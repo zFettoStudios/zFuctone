@@ -19,7 +19,6 @@ public class LifecycleCoreComponentAction implements Action {
     public enum ComponentType {
         ALL,
         FILE,
-        ALL_FILES,
         COMMAND,
         MODULE,
     }

@@ -137,7 +137,7 @@ execute_command:
   sender: "player" # ValueString, if all_players_is_senders: true, this not sender
   all_players_is_senders: false
   console_is_sender: false
-  as_op: false
+  as_operator: false
   command: "" # ValueString
 send_to_server:
   type: "SEND_TO_SERVER"
