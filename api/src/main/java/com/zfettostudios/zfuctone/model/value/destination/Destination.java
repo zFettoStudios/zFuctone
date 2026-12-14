@@ -1,6 +1,6 @@
 package com.zfettostudios.zfuctone.model.value.destination;
 
-import org.jspecify.annotations.NonNull;
+import com.zfettostudios.zfuctone.annotation.NonNull;
 
 public interface Destination {
     @NonNull Type type();

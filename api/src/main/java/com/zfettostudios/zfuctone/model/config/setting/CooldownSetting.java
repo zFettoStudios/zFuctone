@@ -6,8 +6,10 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.experimental.Accessors;
 
-@Getter
-@Setter
+import com.zfettostudios.zfuctone.annotation.NonNull;
+
+@Getter(onMethod_ = @NonNull)
+@Setter(onMethod_ = @NonNull, onParam_ = @NonNull)
 @AllArgsConstructor
 @NoArgsConstructor
 @Accessors(fluent = true)

@@ -3,8 +3,8 @@ package com.zfettostudios.zfuctone.platform.registry;
 import lombok.Getter;
 
 import com.zfettostudios.zfuctone.model.constant.minecraft.world.PermissionType;
-import org.jspecify.annotations.NonNull;
-import org.jspecify.annotations.Nullable;
+import com.zfettostudios.zfuctone.annotation.NonNull;
+import com.zfettostudios.zfuctone.annotation.Nullable;
 
 import java.util.Map;
 import java.util.Set;

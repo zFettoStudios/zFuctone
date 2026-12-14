@@ -10,7 +10,7 @@ import com.zfettostudios.zfuctone.provider.MinecraftPacketProvider;
 import com.zfettostudios.zfuctone.provider.MinecraftRenderProvider;
 import com.zfettostudios.zfuctone.provider.RenderProvider;
 import com.zfettostudios.zfuctone.resolver.ReflectionResolver;
-import org.jspecify.annotations.NonNull;
+import com.zfettostudios.zfuctone.annotation.NonNull;
 
 public abstract class MinecraftZFuctone extends ZFuctoneImpl {
     public MinecraftZFuctone(ReflectionResolver reflectionResolver, PlatformType platformType, LibraryManager libraryManager) {

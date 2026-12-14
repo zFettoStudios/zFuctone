@@ -22,8 +22,8 @@ import com.zfettostudios.zfuctone.model.constant.type.PlatformType;
 import com.zfettostudios.zfuctone.resolver.ReflectionResolver;
 import com.zfettostudios.zfuctone.resolver.ReflectionResolverImpl;
 import com.zfettostudios.zfuctone.util.lazy.LazyInstance;
-import org.jspecify.annotations.NonNull;
-import org.jspecify.annotations.Nullable;
+import com.zfettostudios.zfuctone.annotation.NonNull;
+import com.zfettostudios.zfuctone.annotation.Nullable;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -60,8 +60,8 @@ public class LibraryManagerImpl implements LibraryManager {
     private final String cloudPlatformArtifact;
     private final String packetEventsPlatformArtifact;
 
-    private final LazyInstance<Console> logger = LazyInstance.builder(Console.class).get(ZFuctone::console).instance(new ConsoleImpl()).build();
-    private final LibraryDownloader downloader = new LibraryDownloader(logger);
+    private final LazyInstance<Console> console = LazyInstance.builder(Console.class).get(ZFuctone::console).instance(new ConsoleImpl()).build();
+    private final LibraryDownloader downloader = new LibraryDownloader(console);
     private final ReflectionResolver reflection = new ReflectionResolverImpl();
     private final InstrumentationProvider instrumentation;
     private final ClassPathAppender appender;
@@ -235,7 +235,7 @@ public class LibraryManagerImpl implements LibraryManager {
         if (!enabled || workers == null) return notEnabled();
 
         if (library.resolveTransitiveDependencies()) {
-            logger.get().warn("Dependencies of {} are not resolved automatically, add them to the library list", library);
+            console.get().warn("Dependencies of {} are not resolved automatically, add them to the library list", library);
         }
 
         return downloadAsync(library).thenAcceptAsync(file -> attach(library, file), workers);
@@ -253,7 +253,7 @@ public class LibraryManagerImpl implements LibraryManager {
     private void loadOptional(Collection<Library> libraries) {
         List<CompletableFuture<Void>> futures = libraries.stream()
             .map(library -> loadAsync(library).exceptionally(throwable -> {
-                logger.get().warn("Optional library {} was not loaded: {}", library, rootMessage(throwable));
+                console.get().warn("Optional library {} was not loaded: {}", library, rootMessage(throwable));
                 return null;
             }))
             .toList();
@@ -294,14 +294,14 @@ public class LibraryManagerImpl implements LibraryManager {
                 } catch (DirectoryNotEmptyException ignored) {
                     // the folder still contains used files
                 } catch (IOException e) {
-                    logger.get().warn("Could not delete the unused file {}", path);
+                    console.get().warn("Could not delete the unused file {}", path);
                 }
             }
         } catch (IOException | UncheckedIOException e) {
-            logger.get().warn("Could not clean up the library folder {}", base);
+            console.get().warn("Could not clean up the library folder {}", base);
         }
 
-        if (removed > 0) logger.get().info("Removed {} unused library files", removed);
+        if (removed > 0) console.get().info("Removed {} unused library files", removed);
     }
 
     private static Path sourceMarker(Path file) {
@@ -478,7 +478,7 @@ public class LibraryManagerImpl implements LibraryManager {
             if (group == null) return;
 
             group.loader.close();
-            logger.get().info("Unloaded isolated class loader {}", loaderId == null ? ValueConstant.GLOBAL_CLASS_LOADER_NAME : loaderId);
+            console.get().info("Unloaded isolated class loader {}", loaderId == null ? ValueConstant.GLOBAL_CLASS_LOADER_NAME : loaderId);
         } catch (IOException e) {
             throw new LibraryLoadException("Could not close the isolated class loader", e);
         } finally {

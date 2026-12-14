@@ -1,7 +1,7 @@
 package com.zfettostudios.zfuctone.module.placeholder;
 
 import com.zfettostudios.zfuctone.module.Module;
-import org.jspecify.annotations.NonNull;
+import com.zfettostudios.zfuctone.annotation.NonNull;
 
 public class PlayerPlaceholderModuleImpl extends StandardPlaceholderModuleImpl<PlayerPlaceholderModule> implements PlayerPlaceholderModule {
     @Override

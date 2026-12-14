@@ -18,7 +18,7 @@ import com.zfettostudios.zfuctone.resolver.ReflectionResolver;
 import org.bukkit.Bukkit;
 import org.bukkit.event.HandlerList;
 import org.bukkit.plugin.PluginManager;
-import org.jspecify.annotations.NonNull;
+import com.zfettostudios.zfuctone.annotation.NonNull;
 
 import java.nio.file.Path;
 

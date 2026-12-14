@@ -2,7 +2,7 @@ package com.zfettostudios.zfuctone.platform.adapter;
 
 import com.zfettostudios.zfuctone.model.constant.ValueConstant;
 import net.md_5.bungee.api.ProxyServer;
-import org.jspecify.annotations.NonNull;
+import com.zfettostudios.zfuctone.annotation.NonNull;
 
 public class BungeeCordServerAdapter implements PlatformServerAdapter {
     @Override

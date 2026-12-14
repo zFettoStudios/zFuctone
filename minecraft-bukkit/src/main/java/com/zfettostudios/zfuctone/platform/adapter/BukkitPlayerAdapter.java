@@ -10,14 +10,14 @@ import org.bukkit.Location;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
-import org.jspecify.annotations.NonNull;
-import org.jspecify.annotations.Nullable;
+import com.zfettostudios.zfuctone.annotation.NonNull;
+import com.zfettostudios.zfuctone.annotation.Nullable;
 
 import java.util.UUID;
 
 public class BukkitPlayerAdapter implements PlatformPlayerAdapter {
-    private final LazyInstance<TaskScheduler> taskScheduler = LazyInstance.builder(TaskScheduler.class).get(ZFuctone::taskScheduler).build();
-    private final LazyInstance<PlatformType> platformType = LazyInstance.builder(PlatformType.class).get(ZFuctone::getPlatformType).build();
+    private final LazyInstance<TaskScheduler> taskScheduler = LazyInstance.build(TaskScheduler.class, ZFuctone::taskScheduler);
+    private final LazyInstance<PlatformType> platformType = LazyInstance.build(PlatformType.class, ZFuctone::getPlatformType);
 
     @Override
     public @Nullable <T> T getPlatformPlayer(@NonNull UUID uuid, @NonNull Class<T> target) {

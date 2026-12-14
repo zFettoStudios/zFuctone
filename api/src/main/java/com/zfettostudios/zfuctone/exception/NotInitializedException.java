@@ -1,14 +1,14 @@
 package com.zfettostudios.zfuctone.exception;
 
-import com.zfettostudios.zfuctone.util.StringUtil;
-import org.jspecify.annotations.NonNull;
+import com.zfettostudios.zfuctone.util.Utils;
+import com.zfettostudios.zfuctone.annotation.NonNull;
 
 import static java.util.Objects.requireNonNull;
 
 public class NotInitializedException extends RuntimeException {
 
     public static @NonNull NotInitializedException of(@NonNull String name) {
-        return new NotInitializedException(StringUtil.format("Not initialized {} ", name));
+        return new NotInitializedException(Utils.format("Not initialized {} ", requireNonNull(name, "name")));
     }
 
     public NotInitializedException(@NonNull String message) {

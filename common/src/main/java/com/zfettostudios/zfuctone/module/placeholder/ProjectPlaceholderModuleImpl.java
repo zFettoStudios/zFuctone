@@ -2,7 +2,7 @@ package com.zfettostudios.zfuctone.module.placeholder;
 
 import com.zfettostudios.zfuctone.module.Module;
 import com.zfettostudios.zfuctone.model.constant.BuildConstant;
-import org.jspecify.annotations.NonNull;
+import com.zfettostudios.zfuctone.annotation.NonNull;
 
 public class ProjectPlaceholderModuleImpl extends StandardPlaceholderModuleImpl<ProjectPlaceholderModule> implements ProjectPlaceholderModule {
     @Override

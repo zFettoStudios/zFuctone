@@ -7,18 +7,18 @@ import com.zfettostudios.zfuctone.model.config.setting.PlaceholderSetting;
 import com.zfettostudios.zfuctone.module.ExtendedModule;
 import com.zfettostudios.zfuctone.platform.entity.PlatformPlayer;
 import com.zfettostudios.zfuctone.provider.ZFuctoneProvider;
-import org.jspecify.annotations.NonNull;
+import com.zfettostudios.zfuctone.annotation.NonNull;
 
 import java.util.function.Function;
 
 public abstract class StandardPlaceholderModuleImpl<T> extends ExtendedModule<T> {
     @Override
-    public PlaceholderConfig.@NonNull Standard config() {
+    public @NonNull PlaceholderConfig.Standard config() {
         return ZFuctoneProvider.get().fileFacade().placeholder().standard();
     }
 
     @Override
-    public PermissionConfig.Placeholder.@NonNull Standard permission() {
+    public @NonNull PermissionConfig.Placeholder.Standard permission() {
         return ZFuctoneProvider.get().fileFacade().permission().placeholder().standard();
     }
 

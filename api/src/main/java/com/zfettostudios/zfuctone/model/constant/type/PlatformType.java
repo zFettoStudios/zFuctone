@@ -1,13 +1,14 @@
 package com.zfettostudios.zfuctone.model.constant.type;
 
 import lombok.Getter;
-import org.jspecify.annotations.NonNull;
+import com.zfettostudios.zfuctone.annotation.NonNull;
 import lombok.RequiredArgsConstructor;
+import lombok.Setter;
 import lombok.experimental.Accessors;
 
 import com.zfettostudios.zfuctone.ZFuctone;
 
-@Getter
+@Getter(onMethod_ = @NonNull)
 @Accessors(fluent = true)
 @RequiredArgsConstructor
 public enum PlatformType {
@@ -27,6 +28,8 @@ public enum PlatformType {
     private final boolean isModLoader;
     private final boolean isBackend;
     private final boolean isHytale;
+    @Setter(onMethod_ = @NonNull, onParam_ = @NonNull)
+    @Accessors(fluent = false)
     private Class<?> platformLoaderClass = ZFuctone.class;
 
     PlatformType(@NonNull String platformName, boolean isProxy, boolean isModLoader, boolean isBackend) {
@@ -35,10 +38,5 @@ public enum PlatformType {
         this.isModLoader = isModLoader;
         this.isBackend = isBackend;
         this.isHytale = false;
-    }
-
-    public PlatformType setPlatformLoaderClass(Class<?> platformLoaderClass) {
-        this.platformLoaderClass = platformLoaderClass;
-        return this;
     }
 }

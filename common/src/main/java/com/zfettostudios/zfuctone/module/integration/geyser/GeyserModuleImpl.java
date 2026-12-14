@@ -9,7 +9,7 @@ import com.zfettostudios.zfuctone.model.config.IntegrationConfig;
 import com.zfettostudios.zfuctone.module.integration.IntegrationModuleImpl;
 import org.geysermc.geyser.api.GeyserApi;
 import org.geysermc.geyser.api.connection.GeyserConnection;
-import org.jspecify.annotations.NonNull;
+import com.zfettostudios.zfuctone.annotation.NonNull;
 
 import java.util.UUID;
 
@@ -28,7 +28,7 @@ public class GeyserModuleImpl extends IntegrationModuleImpl<GeyserModule> implem
     }
 
     @Override
-    public IntegrationConfig.@NonNull Geyser config() {
+    public @NonNull IntegrationConfig.Geyser config() {
         return ZFuctoneProvider.get().fileFacade().integration().geyser();
     }
 

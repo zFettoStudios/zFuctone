@@ -4,10 +4,10 @@ import com.velocitypowered.api.proxy.ProxyServer;
 import com.zfettostudios.zfuctone.VelocityLoader;
 import com.zfettostudios.zfuctone.model.constant.ValueConstant;
 import com.zfettostudios.zfuctone.util.lazy.LazyInstance;
-import org.jspecify.annotations.NonNull;
+import com.zfettostudios.zfuctone.annotation.NonNull;
 
 public class VelocityServerAdapter implements PlatformServerAdapter {
-    private final LazyInstance<ProxyServer> server = LazyInstance.builder(ProxyServer.class).get(zfuctone -> zfuctone.getLoader(VelocityLoader.class).getServer()).build();
+    private final LazyInstance<ProxyServer> server = LazyInstance.build(ProxyServer.class, zfuctone -> zfuctone.getLoader(VelocityLoader.class).getServer());
 
     @Override
     public boolean isProjectExists(@NonNull String name) {

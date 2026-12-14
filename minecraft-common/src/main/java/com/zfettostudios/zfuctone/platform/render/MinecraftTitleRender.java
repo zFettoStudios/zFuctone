@@ -4,7 +4,7 @@ import com.zfettostudios.zfuctone.model.value.destination.Times;
 import com.zfettostudios.zfuctone.platform.entity.MinecraftPlatformPlayer;
 import com.zfettostudios.zfuctone.platform.entity.PlatformPlayer;
 import net.kyori.adventure.text.Component;
-import org.jspecify.annotations.NonNull;
+import com.zfettostudios.zfuctone.annotation.NonNull;
 
 public class MinecraftTitleRender implements TitleRender {
     @Override

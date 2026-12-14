@@ -9,8 +9,8 @@ import org.incendo.cloud.CommandManager;
 import org.incendo.cloud.permission.Permission;
 import org.incendo.cloud.permission.PermissionResult;
 import org.incendo.cloud.setting.ManagerSetting;
-import org.jspecify.annotations.NonNull;
-import org.jspecify.annotations.Nullable;
+import com.zfettostudios.zfuctone.annotation.NonNull;
+import com.zfettostudios.zfuctone.annotation.Nullable;
 
 import java.util.Map;
 import java.util.Set;
@@ -38,8 +38,10 @@ public abstract class CommandRegistryImpl implements CommandRegistry {
         Permission permission = commandBuilder.commandPermission();
         String permissionName = permission.permissionString();
 
-        Command<PlatformPlayer> command = commandBuilder.permission(player ->
-            PermissionResult.of(player.hasPermission(permissionName), permission)).build();
+        Command<PlatformPlayer> command = permissionName == null || permissionName.isEmpty()
+            ? commandBuilder.build()
+            : commandBuilder.permission(player ->
+                PermissionResult.of(player.hasPermission(permissionName), permission)).build();
 
         String commandName = command.rootComponent().name();
 

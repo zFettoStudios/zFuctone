@@ -9,9 +9,9 @@ import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerDi
 import com.zfettostudios.zfuctone.model.constant.minecraft.player.PlayerEdition;
 import com.zfettostudios.zfuctone.model.constant.type.LocalizationType;
 import com.zfettostudios.zfuctone.model.value.destination.ScreenText;
-import com.zfettostudios.zfuctone.model.value.string.ValueString;
+import com.zfettostudios.zfuctone.model.value.text.ValueString;
 import net.kyori.adventure.text.Component;
-import org.jspecify.annotations.NonNull;
+import com.zfettostudios.zfuctone.annotation.NonNull;
 
 import java.util.UUID;
 

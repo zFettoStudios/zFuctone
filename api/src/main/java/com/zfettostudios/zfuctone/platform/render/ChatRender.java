@@ -1,7 +1,7 @@
 package com.zfettostudios.zfuctone.platform.render;
 
 import com.zfettostudios.zfuctone.platform.entity.PlatformPlayer;
-import org.jspecify.annotations.NonNull;
+import com.zfettostudios.zfuctone.annotation.NonNull;
 import net.kyori.adventure.text.Component;
 
 public interface ChatRender {

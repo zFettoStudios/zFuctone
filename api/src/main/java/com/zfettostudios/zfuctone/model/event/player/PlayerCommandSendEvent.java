@@ -1,34 +1,22 @@
 package com.zfettostudios.zfuctone.model.event.player;
 
-import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.Setter;
 import lombok.experimental.Accessors;
 
+import com.zfettostudios.zfuctone.model.event.Event;
 import com.zfettostudios.zfuctone.platform.entity.PlatformPlayer;
-import org.jspecify.annotations.NonNull;
+import com.zfettostudios.zfuctone.annotation.NonNull;
 
 import java.util.Collection;
-import java.util.function.Consumer;
 
-@Getter
-@Setter
+@Getter(onMethod_ = @NonNull)
+@Setter(onMethod_ = @NonNull, onParam_ = @NonNull)
 @Accessors(fluent = true)
 @RequiredArgsConstructor
-public class PlayerCommandSendEvent implements PlayerEvent<PlayerCommandSendEvent> {
-    private final @NonNull PlatformPlayer player;
-    @Getter(value = AccessLevel.NONE)
-    private final @NonNull Consumer<String> removeCommand;
+public class PlayerCommandSendEvent implements Event<PlayerCommandSendEvent> {
+    private final PlatformPlayer player;
+    private final Collection<String> commands;
     private boolean cancelled = false;
-
-    public @NonNull PlayerCommandSendEvent removeCommand(@NonNull String command) {
-        removeCommand.accept(command);
-        return this;
-    }
-
-    public @NonNull PlayerCommandSendEvent removeCommands(@NonNull Collection<String> commands) {
-        for (String command : commands) removeCommand.accept(command);
-        return this;
-    }
 }

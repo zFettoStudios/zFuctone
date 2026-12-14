@@ -4,7 +4,7 @@ import com.zfettostudios.zfuctone.exception.NotInitializedException;
 import com.zfettostudios.zfuctone.factory.ModelFactory;
 import com.zfettostudios.zfuctone.factory.PlatformPlayerFactory;
 import com.zfettostudios.zfuctone.factory.UtilFactory;
-import org.jspecify.annotations.NonNull;
+import com.zfettostudios.zfuctone.annotation.NonNull;
 
 public abstract class FactoryProvider {
     protected static ModelFactory modelFactory;

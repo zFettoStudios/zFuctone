@@ -5,10 +5,10 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.experimental.Accessors;
 
-import org.jspecify.annotations.NonNull;
+import com.zfettostudios.zfuctone.annotation.NonNull;
 
-@Getter
-@Setter
+@Getter(onMethod_ = @NonNull)
+@Setter(onMethod_ = @NonNull, onParam_ = @NonNull)
 @Accessors(fluent = true)
 @NoArgsConstructor
 public class ScreenText extends HeadText.Modern implements Destination {
@@ -45,7 +45,7 @@ public class ScreenText extends HeadText.Modern implements Destination {
         this.times = times;
     }
 
-    private @NonNull Times times = new Times(0, 0, 0);
+    private Times times = new Times(0, 0, 0);
 
     @Override
     public @NonNull Type type() {

@@ -1,6 +1,6 @@
 package com.zfettostudios.zfuctone.file.serializer;
 
-import com.zfettostudios.zfuctone.model.value.string.ValueString;
+import com.zfettostudios.zfuctone.model.value.text.ValueString;
 import tools.jackson.core.JacksonException;
 import tools.jackson.core.JsonGenerator;
 import tools.jackson.databind.SerializationContext;

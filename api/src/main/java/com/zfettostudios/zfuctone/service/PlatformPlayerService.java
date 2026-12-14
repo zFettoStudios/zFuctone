@@ -3,8 +3,8 @@ package com.zfettostudios.zfuctone.service;
 import com.zfettostudios.zfuctone.model.lifecycle.Reloadable;
 import com.zfettostudios.zfuctone.model.value.Range;
 import com.zfettostudios.zfuctone.platform.entity.PlatformPlayer;
-import org.jspecify.annotations.NonNull;
-import org.jspecify.annotations.Nullable;
+import com.zfettostudios.zfuctone.annotation.NonNull;
+import com.zfettostudios.zfuctone.annotation.Nullable;
 
 import java.util.List;
 import java.util.UUID;

@@ -1,85 +1,47 @@
 package com.zfettostudios.zfuctone.model.config.localization;
 
 import lombok.Getter;
-import lombok.Setter;
 import lombok.experimental.Accessors;
 
-import com.zfettostudios.zfuctone.model.value.string.ValueString;
+import com.fasterxml.jackson.annotation.JsonAnyGetter;
+import com.fasterxml.jackson.annotation.JsonAnySetter;
+import com.zfettostudios.zfuctone.util.Utils;
+import com.zfettostudios.zfuctone.annotation.NonNull;
+import com.zfettostudios.zfuctone.annotation.Nullable;
 
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
-@Getter
-@Setter
+import static java.util.Objects.requireNonNull;
+
+@Getter(onMethod_ = {@JsonAnyGetter, @NonNull})
 @Accessors(fluent = true)
 public class Localization {
-    private final Message message = new Message();
-    private final Command command = new Command();
-    private final Integration integration = new Integration();
-    private final Placeholder placeholder = new Placeholder();
+    private final Map<String, Object> values = new ConcurrentHashMap<>();
 
-    @Getter
-    @Setter
-    public static class Message {
-        private final Player player = new Player();
-        private final Join join = new Join();
-        private final Quit quit = new Quit();
-
-        @Getter
-        @Setter
-        public static class Player {
-            private final Edition edition = new Edition();
-            private final Version version = new Version();
-
-            @Getter
-            @Setter
-            public static class Edition {
-                private ValueString java = ValueString.build("Java");
-                private ValueString bedrock = ValueString.build("Bedrock");
-            }
-
-            @Getter
-            @Setter
-            public static class Version {
-                private final Map<Integer, ValueString> java = new ConcurrentHashMap<>();
-                private final Map<Integer, ValueString> bedrock = new ConcurrentHashMap<>();
-            }
-        }
-
-        @Getter
-        @Setter
-        public static class Join {
-            private ValueString format;
-        }
-
-        @Getter
-        @Setter
-        public static class Quit {
-            private ValueString format;
-        }
+    public Localization() {
     }
 
-    @Getter
-    @Setter
-    public static class Command {
-        private final ZFuctone zfuctone = new ZFuctone();
+    @JsonAnySetter
+    public void put(@NonNull String key, @NonNull Object value) {
+        requireNonNull(key, "key");
+        requireNonNull(value, "value");
 
-        @Getter
-        @Setter
-        public static class ZFuctone {
-            private ValueString reload;
-            private ValueString failedReload;
-        }
+        values.put(key, value);
     }
 
-    @Getter
-    @Setter
-    public static class Integration {
+    public @Nullable Object get(@NonNull String path) {
+        requireNonNull(path, "path");
+
+        return Utils.get(path, values);
     }
 
-    @Getter
-    @Setter
-    public static class Placeholder {
-        private final Map<String, ValueString> values = new ConcurrentHashMap<>();
+    public Localization set(@NonNull String path, @NonNull Object value) {
+        requireNonNull(path, "path");
+        requireNonNull(value, "value");
+
+        Utils.set(path, value, values);
+
+        return this;
     }
 }

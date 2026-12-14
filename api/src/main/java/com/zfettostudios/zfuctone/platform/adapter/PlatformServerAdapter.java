@@ -1,6 +1,6 @@
 package com.zfettostudios.zfuctone.platform.adapter;
 
-import org.jspecify.annotations.NonNull;
+import com.zfettostudios.zfuctone.annotation.NonNull;
 
 public interface PlatformServerAdapter {
     boolean isProjectExists(@NonNull String name);

@@ -1,6 +1,6 @@
 package com.zfettostudios.zfuctone.exception;
 
-import org.jspecify.annotations.NonNull;
+import com.zfettostudios.zfuctone.annotation.NonNull;
 
 import static java.util.Objects.requireNonNull;
 

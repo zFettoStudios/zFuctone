@@ -1,36 +1,50 @@
 package com.zfettostudios.zfuctone.model.value.command.sub;
 
+import lombok.Builder;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.Accessors;
 
 import com.zfettostudios.zfuctone.model.value.action.Actions;
 import com.zfettostudios.zfuctone.model.value.command.PermissionCommand;
-import com.zfettostudios.zfuctone.model.value.string.ValueString;
-import org.jspecify.annotations.NonNull;
+import com.zfettostudios.zfuctone.model.value.text.ValueString;
+import com.zfettostudios.zfuctone.annotation.NonNull;
 
-import java.util.List;
-
-@Getter
-@Setter
+@Builder
+@Getter(onMethod_ = @NonNull)
+@Setter(onMethod_ = @NonNull, onParam_ = @NonNull)
 @Accessors(fluent = true)
 public class SubCommand {
     private boolean enable;
     private boolean isInput;
-    private @NonNull InputType inputType;
-    private @NonNull ValueString aliases;
+    private InputType inputType;
+    private Range range;
+    private ValueString aliases;
     private boolean displayInTab;
-    private @NonNull String description;
-    private @NonNull PermissionCommand permission;
-    private @NonNull Actions actions;
-    private @NonNull SubCommands subCommands;
+    private String description;
+    private PermissionCommand permission;
+    private Actions actions;
+    private SubCommands subCommands;
 
     public enum InputType {
         STRING,
         STRING_LINE,
-        NUMBER,
+        INTEGER,
+        DOUBLE,
+        LONG,
+        FLOAT,
         BOOLEAN,
         PLAYER,
         WORLD,
+        UUID
+    }
+
+    @Getter(onMethod_ = @NonNull)
+    @Setter(onMethod_ = @NonNull, onParam_ = @NonNull)
+    @Accessors(fluent = true)
+    public static class Range {
+        private boolean enable;
+        private Number min;
+        private Number max;
     }
 }

@@ -16,7 +16,7 @@ import com.zfettostudios.zfuctone.platform.registry.VelocityCommandRegistry;
 import com.zfettostudios.zfuctone.platform.registry.VelocityPermissionRegistry;
 import com.zfettostudios.zfuctone.library.LibraryManager;
 import com.zfettostudios.zfuctone.resolver.ReflectionResolver;
-import org.jspecify.annotations.NonNull;
+import com.zfettostudios.zfuctone.annotation.NonNull;
 
 import java.nio.file.Path;
 import java.time.Duration;

@@ -1,7 +1,7 @@
 package com.zfettostudios.zfuctone.exception;
 
-import com.zfettostudios.zfuctone.util.StringUtil;
-import org.jspecify.annotations.NonNull;
+import com.zfettostudios.zfuctone.util.Utils;
+import com.zfettostudios.zfuctone.annotation.NonNull;
 
 import java.lang.annotation.Annotation;
 
@@ -19,8 +19,9 @@ public class AnnotationNotFoundException extends RuntimeException {
     }
 
     private static @NonNull String format(@NonNull Class<?> target, @NonNull Class<? extends Annotation> annotationClass) {
-        return StringUtil.format("Annotation @{} was not found on {}",
-            requireNonNull(annotationClass, "annotationClass").getName(),
-            requireNonNull(target, "target").getName());
+        requireNonNull(annotationClass, "annotationClass");
+        requireNonNull(target, "target");
+
+        return Utils.format("Annotation @{} was not found on {}", annotationClass.getName(), target.getName());
     }
 }

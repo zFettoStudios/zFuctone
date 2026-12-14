@@ -1,0 +1,28 @@
+package com.zfettostudios.zfuctone.platform.mapper;
+
+import com.zfettostudios.zfuctone.platform.entity.PlatformPlayer;
+import com.zfettostudios.zfuctone.provider.ZFuctoneProvider;
+import org.bukkit.Bukkit;
+import org.bukkit.command.CommandSender;
+import org.bukkit.entity.Player;
+import org.incendo.cloud.SenderMapper;
+import com.zfettostudios.zfuctone.annotation.NonNull;
+
+public class BukkitSenderMapper implements SenderMapper<CommandSender, PlatformPlayer> {
+    @Override
+    public @NonNull PlatformPlayer map(@NonNull CommandSender base) {
+        if (!(base instanceof Player player)) return ZFuctoneProvider.get().console();
+
+        PlatformPlayer platformPlayer = ZFuctoneProvider.get().playerService().getPlayer(player.getUniqueId());
+        if (platformPlayer == null) return ZFuctoneProvider.get().console();
+
+        return platformPlayer;
+    }
+
+    @Override
+    public @NonNull CommandSender reverse(@NonNull PlatformPlayer mapped) {
+        if (mapped.isPlayer()) return mapped.getRawPlayer(Player.class);
+
+        return Bukkit.getConsoleSender();
+    }
+}

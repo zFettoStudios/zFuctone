@@ -7,13 +7,13 @@ import com.zfettostudios.zfuctone.platform.adapter.PlatformPlayerAdapter;
 import com.zfettostudios.zfuctone.platform.entity.MinecraftPlatformPlayer;
 import com.zfettostudios.zfuctone.platform.entity.PlatformPlayer;
 import com.zfettostudios.zfuctone.util.lazy.LazyInstance;
-import org.jspecify.annotations.NonNull;
-import org.jspecify.annotations.Nullable;
+import com.zfettostudios.zfuctone.annotation.NonNull;
+import com.zfettostudios.zfuctone.annotation.Nullable;
 
 import java.util.UUID;
 
 public class MinecraftPlatformPlayerFactory implements PlatformPlayerFactory {
-    private final LazyInstance<PlatformPlayerAdapter> playerAdapter = LazyInstance.builder(PlatformPlayerAdapter.class).get(ZFuctone::playerAdapter).build();
+    private final LazyInstance<PlatformPlayerAdapter> playerAdapter = LazyInstance.build(PlatformPlayerAdapter.class, ZFuctone::playerAdapter);
 
     @Override
     public @Nullable PlatformPlayer build(@NonNull UUID uuid) {

@@ -7,9 +7,10 @@ import lombok.Setter;
 import lombok.experimental.Accessors;
 
 import com.zfettostudios.zfuctone.model.constant.minecraft.world.PermissionType;
+import com.zfettostudios.zfuctone.annotation.NonNull;
 
-@Getter
-@Setter
+@Getter(onMethod_ = @NonNull)
+@Setter(onMethod_ = @NonNull, onParam_ = @NonNull)
 @NoArgsConstructor
 @AllArgsConstructor
 @Accessors(fluent = true)

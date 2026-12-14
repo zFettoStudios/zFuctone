@@ -2,7 +2,7 @@ package com.zfettostudios.zfuctone.util.lazy;
 
 import com.zfettostudios.zfuctone.ZFuctone;
 import com.zfettostudios.zfuctone.provider.FactoryProvider;
-import org.jspecify.annotations.NonNull;
+import com.zfettostudios.zfuctone.annotation.NonNull;
 
 import java.util.function.Function;
 import java.util.function.Supplier;

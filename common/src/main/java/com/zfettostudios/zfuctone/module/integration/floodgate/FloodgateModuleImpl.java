@@ -2,7 +2,7 @@ package com.zfettostudios.zfuctone.module.integration.floodgate;
 
 import com.zfettostudios.zfuctone.ZFuctone;
 import com.zfettostudios.zfuctone.model.config.setting.PermissionSetting;
-import com.zfettostudios.zfuctone.model.value.string.ValueString;
+import com.zfettostudios.zfuctone.model.value.text.ValueString;
 import com.zfettostudios.zfuctone.module.Module;
 import com.zfettostudios.zfuctone.file.FileFacade;
 import com.zfettostudios.zfuctone.model.config.IntegrationConfig;
@@ -14,8 +14,8 @@ import com.zfettostudios.zfuctone.module.integration.geyser.GeyserModule;
 import com.zfettostudios.zfuctone.platform.entity.PlatformPlayer;
 import com.zfettostudios.zfuctone.util.lazy.LazyInstance;
 import org.geysermc.floodgate.api.FloodgateApi;
-import org.jspecify.annotations.NonNull;
-import org.jspecify.annotations.Nullable;
+import com.zfettostudios.zfuctone.annotation.NonNull;
+import com.zfettostudios.zfuctone.annotation.Nullable;
 
 import java.util.UUID;
 
@@ -38,7 +38,7 @@ public class FloodgateModuleImpl extends IntegrationModuleImpl<FloodgateModule> 
     }
 
     @Override
-    public IntegrationConfig.@NonNull Floodgate config() {
+    public @NonNull IntegrationConfig.Floodgate config() {
         return fileFacade.get().integration().floodgate();
     }
 

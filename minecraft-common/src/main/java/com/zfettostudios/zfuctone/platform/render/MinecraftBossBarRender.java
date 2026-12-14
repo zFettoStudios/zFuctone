@@ -8,14 +8,12 @@ import com.zfettostudios.zfuctone.platform.entity.PlatformPlayer;
 import com.zfettostudios.zfuctone.scheduler.TaskScheduler;
 import com.zfettostudios.zfuctone.util.lazy.LazyInstance;
 import net.kyori.adventure.text.Component;
-import org.jspecify.annotations.NonNull;
+import com.zfettostudios.zfuctone.annotation.NonNull;
 
 import java.util.UUID;
 
 public class MinecraftBossBarRender implements BossBarRender {
-    private final LazyInstance<TaskScheduler> taskScheduler = LazyInstance.builder(TaskScheduler.class)
-        .get(ZFuctone::taskScheduler)
-        .build();
+    private final LazyInstance<TaskScheduler> taskScheduler = LazyInstance.build(TaskScheduler.class, ZFuctone::taskScheduler);
 
     @Override
     public @NonNull BossBarRender render(@NonNull PlatformPlayer recipient, @NonNull Component component, @NonNull BossBar bossBar) {

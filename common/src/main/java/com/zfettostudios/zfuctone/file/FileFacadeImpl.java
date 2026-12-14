@@ -14,11 +14,11 @@ import com.zfettostudios.zfuctone.model.config.MessageConfig;
 import com.zfettostudios.zfuctone.model.config.PermissionConfig;
 import com.zfettostudios.zfuctone.model.constant.type.LocalizationType;
 import com.zfettostudios.zfuctone.model.file.FilePack;
-import com.zfettostudios.zfuctone.model.value.command.Command;
+import com.zfettostudios.zfuctone.model.value.command.CommandValue;
 import com.zfettostudios.zfuctone.resolver.ReflectionResolver;
 import com.zfettostudios.zfuctone.util.lazy.LazyInstance;
-import org.jspecify.annotations.NonNull;
-import org.jspecify.annotations.Nullable;
+import com.zfettostudios.zfuctone.annotation.NonNull;
+import com.zfettostudios.zfuctone.annotation.Nullable;
 import tools.jackson.databind.json.JsonMapper;
 import tools.jackson.dataformat.toml.TomlMapper;
 import tools.jackson.dataformat.yaml.YAMLMapper;
@@ -71,7 +71,7 @@ public class FileFacadeImpl implements FileFacade {
     }
 
     @Override
-    public @NonNull Map<String, Command> commands() {
+    public @NonNull Map<String, CommandValue> commands() {
         return files.commands();
     }
 

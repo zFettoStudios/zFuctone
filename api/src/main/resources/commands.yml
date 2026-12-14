@@ -163,4 +163,4 @@ core_component:
   type: "CORE_COMPONENT"
   lifecycle_type: "RELOAD"
   component_type: ""
-  name: "" # sometimes it’s needed
+  arguments: ""

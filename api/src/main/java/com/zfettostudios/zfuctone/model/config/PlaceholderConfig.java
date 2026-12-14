@@ -8,12 +8,13 @@ import com.zfettostudios.zfuctone.annotation.config.FilePath;
 import com.zfettostudios.zfuctone.model.config.setting.EnableSetting;
 import com.zfettostudios.zfuctone.model.config.setting.PlaceholderSetting;
 import com.zfettostudios.zfuctone.model.config.setting.PlaceholderValueSetting;
+import com.zfettostudios.zfuctone.annotation.NonNull;
 
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
-@Getter
-@Setter
+@Getter(onMethod_ = @NonNull)
+@Setter(onMethod_ = @NonNull, onParam_ = @NonNull)
 @Accessors(fluent = true)
 @FilePath(path = "placeholder")
 public class PlaceholderConfig implements EnableSetting {
@@ -21,8 +22,8 @@ public class PlaceholderConfig implements EnableSetting {
     private final Map<String, PlaceholderValueSetting> values = new ConcurrentHashMap<>();
     private final Standard standard = new Standard();
 
-    @Getter
-    @Setter
+    @Getter(onMethod_ = @NonNull)
+    @Setter(onMethod_ = @NonNull, onParam_ = @NonNull)
     public static class Standard implements EnableSetting {
         private Boolean enable = true;
 

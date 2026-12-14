@@ -1,4 +1,4 @@
-name: Pull Request Build / Сборка Pull Request
+name: Pull Request Build
 
 on:
   pull_request:
@@ -14,26 +14,26 @@ permissions:
 
 jobs:
   build:
-    name: Build / Сборка
+    name: Build
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - name: Checkout sources / Получение исходного кода
+      - name: Checkout sources
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
 
-      - name: Setup JDK 26 / Настройка JDK 26
+      - name: Setup JDK 26
         uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad
         with:
           distribution: temurin
           java-version: '26'
 
-      - name: Setup Gradle / Настройка Gradle
+      - name: Setup Gradle
         uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c
 
-      - name: Make Gradle wrapper executable / Права на запуск Gradle wrapper
+      - name: Make Gradle wrapper executable
         run: chmod +x ./gradlew
 
-      - name: Build all targets / Сборка всех целевых модулей
+      - name: Build all targets
         run: >
           ./gradlew --parallel
           :minecraft-bukkit:build

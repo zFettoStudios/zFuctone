@@ -1,8 +1,8 @@
 package com.zfettostudios.zfuctone.platform.registry;
 
 import com.zfettostudios.zfuctone.model.event.Event;
-import org.jspecify.annotations.NonNull;
-import org.jspecify.annotations.Nullable;
+import com.zfettostudios.zfuctone.annotation.NonNull;
+import com.zfettostudios.zfuctone.annotation.Nullable;
 
 import java.lang.reflect.Method;
 import java.util.Map;

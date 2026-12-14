@@ -1,23 +1,25 @@
 package com.zfettostudios.zfuctone.model.value;
 
 import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.experimental.Accessors;
 
-import org.jspecify.annotations.NonNull;
-import org.jspecify.annotations.Nullable;
+import com.zfettostudios.zfuctone.annotation.NonNull;
+import com.zfettostudios.zfuctone.annotation.Nullable;
 
-@Getter
-@Setter
+@Builder
+@Getter(onMethod_ = @NonNull)
+@Setter(onMethod_ = @NonNull, onParam_ = @NonNull)
 @Accessors(fluent = true)
 @AllArgsConstructor
 @NoArgsConstructor
 public class Range {
-    private @NonNull Type type = Type.SERVER;
-    private @Nullable String value = null;
-    private int blocks = 0;
+    @Builder.Default private Type type = Type.SERVER;
+    @Builder.Default private @Nullable String value = null;
+    @Builder.Default private int blocks = 0;
 
     public enum Type {
         PERMISSION,

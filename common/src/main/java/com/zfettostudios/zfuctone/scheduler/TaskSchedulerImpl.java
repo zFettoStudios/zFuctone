@@ -10,7 +10,7 @@ import com.zfettostudios.zfuctone.model.config.Config;
 import com.zfettostudios.zfuctone.platform.adapter.PlatformServerAdapter;
 import com.zfettostudios.zfuctone.provider.ZFuctoneProvider;
 import com.zfettostudios.zfuctone.util.lazy.LazyInstance;
-import org.jspecify.annotations.NonNull;
+import com.zfettostudios.zfuctone.annotation.NonNull;
 
 import java.time.Duration;
 import java.util.Queue;
@@ -29,9 +29,9 @@ import java.util.function.Supplier;
 public class TaskSchedulerImpl implements TaskScheduler {
     private final static Duration DEFAULT_AWAIT_TIMEOUT = Duration.ofSeconds(3);
 
-    private final LazyInstance<PlatformServerAdapter> serverAdapter = LazyInstance.builder(PlatformServerAdapter.class).get(ZFuctone::serverAdapter).build();
-    private final LazyInstance<FileFacade> fileFacade = LazyInstance.builder(FileFacade.class).get(ZFuctone::fileFacade).build();
-    private final LazyInstance<Console> logger = LazyInstance.builder(Console.class).get(ZFuctone::console).build();
+    private final LazyInstance<PlatformServerAdapter> serverAdapter = LazyInstance.build(PlatformServerAdapter.class, ZFuctone::serverAdapter);
+    private final LazyInstance<FileFacade> fileFacade = LazyInstance.build(FileFacade.class, ZFuctone::fileFacade);
+    private final LazyInstance<Console> console = LazyInstance.build(Console.class, ZFuctone::console);
 
     private final AtomicLong currentTick = new AtomicLong(0L);
     private final ConcurrentNavigableMap<Long, Queue<TaskEntry>> scheduledTasks = new ConcurrentSkipListMap<>();
@@ -85,10 +85,10 @@ public class TaskSchedulerImpl implements TaskScheduler {
         try {
             return future.get(timeout.toMillis(), TimeUnit.MILLISECONDS);
         } catch (TimeoutException e) {
-            logger.get().warn("Timeout awaiting task \"{}\"", description);
+            console.get().warn("Timeout awaiting task \"{}\"", description);
             return fallback;
         } catch (Exception e) {
-            logger.get().warn("Error awaiting task \"{}\"", description);
+            console.get().warn("Error awaiting task \"{}\"", description);
             return fallback;
         }
     }
@@ -218,7 +218,7 @@ public class TaskSchedulerImpl implements TaskScheduler {
 
     private CompletableFuture<Void> scheduleRunnable(Runnable runnable, long delay, long period, boolean async) {
         if (isDisabled()) {
-            logger.get().warn("Attempted to schedule task while taskScheduler is disabled");
+            console.get().warn("Attempted to schedule task while taskScheduler is disabled");
             return CompletableFuture.completedFuture(null);
         }
 
@@ -234,7 +234,7 @@ public class TaskSchedulerImpl implements TaskScheduler {
 
     private <T> CompletableFuture<T> scheduleSupplier(Supplier<T> supplier, long delay, long period, boolean async) {
         if (isDisabled()) {
-            logger.get().warn("Attempted to schedule supplier while taskScheduler is disabled");
+            console.get().warn("Attempted to schedule supplier while taskScheduler is disabled");
             return CompletableFuture.completedFuture(null);
         }
 
@@ -259,7 +259,7 @@ public class TaskSchedulerImpl implements TaskScheduler {
             try {
                 task.execute();
             } catch (Throwable throwable) {
-                logger.get().warn("Error executing task", throwable);
+                console.get().warn("Error executing task", throwable);
             } finally {
                 if (task.isRepeating()) {
                     if (!task.isCancelled() && !isDisabled()) {

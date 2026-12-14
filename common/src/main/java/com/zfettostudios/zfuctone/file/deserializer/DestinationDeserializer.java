@@ -9,7 +9,7 @@ import com.zfettostudios.zfuctone.model.value.destination.ScreenText;
 import com.zfettostudios.zfuctone.model.value.destination.Times;
 import com.zfettostudios.zfuctone.model.value.destination.Title;
 import com.zfettostudios.zfuctone.model.value.destination.Toast;
-import com.zfettostudios.zfuctone.model.value.string.ValueString;
+import com.zfettostudios.zfuctone.model.value.text.ValueString;
 import tools.jackson.core.JacksonException;
 import tools.jackson.core.JsonParser;
 import tools.jackson.core.JsonToken;
@@ -36,7 +36,7 @@ public class DestinationDeserializer extends ValueDeserializer<Destination> {
             case TITLE -> parseTitle(node);
             case TOAST -> parseToast(node, context);
             case HEAD_TEXT -> parseHeadText(node, context);
-            case SCREEN_TEXT -> new ScreenText();
+            case SCREEN_TEXT -> parseScreenText(node, context);
         };
     }
 
@@ -89,6 +89,31 @@ public class DestinationDeserializer extends ValueDeserializer<Destination> {
             node.path("distance").asDouble(defaults.distance()),
             parseTimes(node.path("times"), defaults.times()),
             parseModern(node.path("modern"), defaults.modern(), context)
+        );
+    }
+
+    private ScreenText parseScreenText(JsonNode node, DeserializationContext context) {
+        ScreenText defaults = new ScreenText();
+
+        return new ScreenText(
+            node.path("enable").asBoolean(defaults.enable()),
+            parseTimes(node.path("times"), defaults.times()),
+            node.path("has_shadow").asBoolean(defaults.hasShadow()),
+            node.path("see_through").asBoolean(defaults.seeThrough()),
+            node.path("disable_see_through_when_sneaking").asBoolean(defaults.disableSeeThroughWhenSneaking()),
+            node.path("background").asString(defaults.background()),
+            (float) node.path("offset_x").asDouble(defaults.offsetX()),
+            (float) node.path("offset_y").asDouble(defaults.offsetY()),
+            (float) node.path("offset_z").asDouble(defaults.offsetZ()),
+            (float) node.path("scale").asDouble(defaults.scale()),
+            node.path("scale_with_player").asBoolean(defaults.scaleWithPlayer()),
+            (float) node.path("space").asDouble(defaults.space()),
+            parseEnumOrDefault(
+                node.path("billboard"),
+                HeadText.Modern.Billboard.class,
+                defaults.billboard(),
+                context
+            )
         );
     }
 

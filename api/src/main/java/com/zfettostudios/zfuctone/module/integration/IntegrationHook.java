@@ -1,7 +1,7 @@
 package com.zfettostudios.zfuctone.module.integration;
 
 import com.zfettostudios.zfuctone.provider.FactoryProvider;
-import org.jspecify.annotations.NonNull;
+import com.zfettostudios.zfuctone.annotation.NonNull;
 
 public interface IntegrationHook<R> {
     static @NonNull IntegrationHook<?> empty() {

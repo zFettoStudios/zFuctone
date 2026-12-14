@@ -6,16 +6,17 @@ import lombok.Setter;
 import lombok.experimental.Accessors;
 
 import com.zfettostudios.zfuctone.model.constant.type.EventType;
+import com.zfettostudios.zfuctone.model.event.Event;
 import com.zfettostudios.zfuctone.module.Module;
-import org.jspecify.annotations.NonNull;
+import com.zfettostudios.zfuctone.annotation.NonNull;
 
-@Getter
-@Setter
+@Getter(onMethod_ = @NonNull)
+@Setter(onMethod_ = @NonNull, onParam_ = @NonNull)
 @Accessors(fluent = true)
 @RequiredArgsConstructor
-public class ModuleEnableEvent implements ModuleEvent<ModuleEnableEvent> {
-    private final @NonNull Module<?> module;
-    private final @NonNull Class<? extends Module<?>> moduleClass;
-    private final @NonNull EventType type;
+public class ModuleEnableEvent implements Event<ModuleEnableEvent> {
+    private final Module<?> module;
+    private final Class<? extends Module<?>> moduleClass;
+    private final EventType type;
     private boolean cancelled = false;
 }

@@ -7,7 +7,7 @@ import com.zfettostudios.zfuctone.model.config.IntegrationConfig;
 import com.zfettostudios.zfuctone.module.integration.IntegrationModuleImpl;
 import net.luckperms.api.LuckPermsProvider;
 import net.luckperms.api.model.user.User;
-import org.jspecify.annotations.NonNull;
+import com.zfettostudios.zfuctone.annotation.NonNull;
 
 import java.util.UUID;
 
@@ -30,7 +30,7 @@ public class LuckPermsModuleImpl extends IntegrationModuleImpl<LuckPermsModule> 
     }
 
     @Override
-    public IntegrationConfig.@NonNull LuckPerms config() {
+    public @NonNull IntegrationConfig.LuckPerms config() {
         return ZFuctoneProvider.get().fileFacade().integration().luckperms();
     }
 

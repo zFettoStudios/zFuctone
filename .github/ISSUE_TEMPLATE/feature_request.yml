@@ -1,0 +1,26 @@
+name: Feature Request / Запрос функции
+description: Suggest an improvement or new feature / Предложить улучшение или новую функцию
+title: "[FEAT] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / Проблема
+      description: What problem are you trying to solve? / Какую задачу вы пытаетесь решить?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution / Предлагаемое решение
+      description: What should zFuctone do? / Что должен делать zFuctone?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered / Рассмотренные альтернативы
+      description: Any alternative solutions or features you have considered? / Какие ещё варианты решения вы рассматривали?
+    validations:
+      required: false

@@ -2,8 +2,8 @@ package com.zfettostudios.zfuctone.module.controller;
 
 import com.zfettostudios.zfuctone.model.lifecycle.Reloadable;
 import com.zfettostudios.zfuctone.module.Module;
-import org.jspecify.annotations.NonNull;
-import org.jspecify.annotations.Nullable;
+import com.zfettostudios.zfuctone.annotation.NonNull;
+import com.zfettostudios.zfuctone.annotation.Nullable;
 
 import java.util.Map;
 

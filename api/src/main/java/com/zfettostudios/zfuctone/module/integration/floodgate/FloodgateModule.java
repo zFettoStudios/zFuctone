@@ -4,8 +4,8 @@ import com.zfettostudios.zfuctone.model.config.IntegrationConfig;
 import com.zfettostudios.zfuctone.model.constant.minecraft.player.PlayerEdition;
 import com.zfettostudios.zfuctone.module.integration.IntegrationModule;
 import com.zfettostudios.zfuctone.platform.entity.PlatformPlayer;
-import org.jspecify.annotations.NonNull;
-import org.jspecify.annotations.Nullable;
+import com.zfettostudios.zfuctone.annotation.NonNull;
+import com.zfettostudios.zfuctone.annotation.Nullable;
 
 import java.util.UUID;
 
@@ -15,5 +15,5 @@ public interface FloodgateModule extends IntegrationModule<FloodgateModule> {
     @Nullable String getVersion(@NonNull UUID uuid);
     @Nullable String getDisplayVersion(@NonNull PlatformPlayer player);
 
-    IntegrationConfig.@NonNull Floodgate config();
+    @NonNull IntegrationConfig.Floodgate config();
 }

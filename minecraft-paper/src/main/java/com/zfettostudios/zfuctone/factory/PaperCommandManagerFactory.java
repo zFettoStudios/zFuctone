@@ -3,7 +3,7 @@ package com.zfettostudios.zfuctone.factory;
 import lombok.experimental.UtilityClass;
 
 import com.zfettostudios.zfuctone.platform.entity.PlatformPlayer;
-import com.zfettostudios.zfuctone.platform.registry.cloud.mapper.PaperSenderMapper;
+import com.zfettostudios.zfuctone.platform.cloud.mapper.PaperSenderMapper;
 import com.zfettostudios.zfuctone.provider.ZFuctoneProvider;
 import org.bukkit.command.CommandSender;
 import org.bukkit.plugin.java.JavaPlugin;

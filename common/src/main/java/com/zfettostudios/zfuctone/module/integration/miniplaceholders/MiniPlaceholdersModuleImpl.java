@@ -14,7 +14,7 @@ import io.github.miniplaceholders.api.MiniPlaceholders;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
-import org.jspecify.annotations.NonNull;
+import com.zfettostudios.zfuctone.annotation.NonNull;
 
 import static java.util.Objects.requireNonNull;
 
@@ -37,12 +37,12 @@ public class MiniPlaceholdersModuleImpl extends IntegrationModuleImpl<MiniPlaceh
     }
 
     @Override
-    public IntegrationConfig.@NonNull MiniPlaceholders config() {
+    public @NonNull IntegrationConfig.MiniPlaceholders config() {
         return ZFuctoneProvider.get().fileFacade().integration().miniplaceholders();
     }
 
     @Override
-    public PermissionConfig.Integration.@NonNull MiniPlaceholders permission() {
+    public @NonNull PermissionConfig permission() {
         return ZFuctoneProvider.get().fileFacade().permission().integration().miniplaceholders();
     }
 

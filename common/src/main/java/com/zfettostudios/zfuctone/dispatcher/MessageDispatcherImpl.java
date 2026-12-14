@@ -14,7 +14,7 @@ import com.zfettostudios.zfuctone.scheduler.TaskScheduler;
 import com.zfettostudios.zfuctone.service.PlatformPlayerService;
 import com.zfettostudios.zfuctone.util.lazy.LazyInstance;
 import net.kyori.adventure.text.Component;
-import org.jspecify.annotations.NonNull;
+import com.zfettostudios.zfuctone.annotation.NonNull;
 
 import java.util.ArrayList;
 import java.util.List;

@@ -7,7 +7,7 @@ import com.grack.nanojson.JsonObject;
 import com.grack.nanojson.JsonParser;
 import com.grack.nanojson.JsonParserException;
 import com.zfettostudios.zfuctone.exception.LibraryLoadException;
-import org.jspecify.annotations.Nullable;
+import com.zfettostudios.zfuctone.annotation.Nullable;
 
 import java.io.InputStream;
 import java.util.ArrayList;

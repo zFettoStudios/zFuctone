@@ -7,7 +7,7 @@ import com.zfettostudios.zfuctone.library.maven.MavenMetadata;
 import com.zfettostudios.zfuctone.platform.console.Console;
 import com.zfettostudios.zfuctone.model.constant.ValueConstant;
 import com.zfettostudios.zfuctone.util.lazy.LazyInstance;
-import org.jspecify.annotations.Nullable;
+import com.zfettostudios.zfuctone.annotation.Nullable;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -44,10 +44,10 @@ final class LibraryDownloader {
         .build();
     private final Semaphore requestPermits = new Semaphore(MAX_CONCURRENT_REQUESTS);
     private final Map<String, CachedSnapshotVersion> snapshotCache = new ConcurrentHashMap<>();
-    private final LazyInstance<Console> logger;
+    private final LazyInstance<Console> console;
 
-    LibraryDownloader(LazyInstance<Console> logger) {
-        this.logger = logger;
+    LibraryDownloader(LazyInstance<Console> console) {
+        this.console = console;
     }
 
     static void moveAtomically(Path source, Path target) throws IOException {
@@ -87,13 +87,13 @@ final class LibraryDownloader {
                 if (!transfer(url, temporary)) continue;
 
                 if (checksum != null && !checksumMatches(temporary, checksum)) {
-                    logger.get().warn("*** INVALID CHECKSUM *** Library: {}, URL: {}", description, url);
+                    console.get().warn("*** INVALID CHECKSUM *** Library: {}, URL: {}", description, url);
                     continue;
                 }
 
                 moveIntoPlace(temporary, destination);
                 rememberSource(destination, url);
-                logger.get().info("Downloaded {}", url);
+                console.get().info("Downloaded {}", url);
                 return Optional.of(destination);
             } catch (IOException ignored) {
                 // A mirror may not host the artifact; try the next repository silently.

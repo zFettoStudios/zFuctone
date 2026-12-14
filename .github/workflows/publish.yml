@@ -1,4 +1,4 @@
-name: Build and Publish / Сборка и публикация
+name: Build and Publish
 
 on:
   push:
@@ -14,25 +14,25 @@ permissions:
 
 jobs:
   build:
-    name: Build / Сборка
+    name: Build
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout sources / Получение исходного кода
+      - name: Checkout sources
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
 
-      - name: Setup JDK 26 / Настройка JDK 26
+      - name: Setup JDK 26
         uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad
         with:
           distribution: temurin
           java-version: '26'
 
-      - name: Setup Gradle / Настройка Gradle
+      - name: Setup Gradle
         uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c
 
-      - name: Grant execute permission to Gradle wrapper / Выдать права на запуск wrapper
+      - name: Grant execute permission to Gradle wrapper
         run: chmod +x ./gradlew
 
-      - name: Build all targets / Сборка всех целевых модулей
+      - name: Build all targets
         run: >
           ./gradlew --parallel
           :minecraft-bukkit:build
@@ -41,7 +41,10 @@ jobs:
           :minecraft-core:build
           :hytale:build
 
-      - name: Upload Bukkit artifact / Загрузка артефакта Bukkit
+      - name: Submit dependency graph
+        uses: gradle/actions/dependency-submission@8da46b539cd8fe6ab27ca75128919a18d757604c
+
+      - name: Upload Bukkit artifact
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: zFuctone Bukkit
@@ -49,7 +52,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-      - name: Upload Velocity artifact / Загрузка артефакта Velocity
+      - name: Upload Velocity artifact
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: zFuctone Velocity
@@ -57,7 +60,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-      - name: Upload BungeeCord artifact / Загрузка артефакта BungeeCord
+      - name: Upload BungeeCord artifact
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: zFuctone BungeeCord
@@ -65,7 +68,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-      - name: Upload Core artifact / Загрузка артефакта ядра
+      - name: Upload Core artifact
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: zFuctone Core
@@ -73,7 +76,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-      - name: Upload Hytale artifact / Загрузка артефакта Hytale
+      - name: Upload Hytale artifact
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: zFuctone Hytale
@@ -81,7 +84,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-      - name: Upload all artifacts / Загрузка всех артефактов
+      - name: Upload all artifacts
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: zFuctone All
@@ -90,16 +93,16 @@ jobs:
           retention-days: 14
 
   release:
-    name: Create GitHub Release / Создание GitHub релиза
+    name: Create GitHub Release
     needs: build
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout sources / Получение исходного кода
+      - name: Checkout sources
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           fetch-depth: 0
 
-      - name: Check version / Проверка версии
+      - name: Check version
         id: check_version
         run: |
           set -euo pipefail
@@ -118,16 +121,16 @@ jobs:
             echo "is_release=true" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Download compiled artifacts / Скачивание скомпилированных артефактов
+      - name: Download compiled artifacts
         if: steps.check_version.outputs.is_release == 'true'
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           path: build/compiled
           merge-multiple: true
 
-      - name: Create GitHub Release / Создание GitHub релиза
+      - name: Create GitHub Release
         if: steps.check_version.outputs.is_release == 'true'
-        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3
+        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3
         with:
           tag_name: v${{ steps.check_version.outputs.version }}
           name: Release ${{ steps.check_version.outputs.version }}

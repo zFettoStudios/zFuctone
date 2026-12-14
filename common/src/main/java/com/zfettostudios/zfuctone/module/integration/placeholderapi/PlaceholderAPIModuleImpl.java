@@ -5,7 +5,7 @@ import com.zfettostudios.zfuctone.module.Module;
 import com.zfettostudios.zfuctone.provider.ZFuctoneProvider;
 import com.zfettostudios.zfuctone.model.config.IntegrationConfig;
 import com.zfettostudios.zfuctone.module.integration.IntegrationModuleImpl;
-import org.jspecify.annotations.NonNull;
+import com.zfettostudios.zfuctone.annotation.NonNull;
 
 public abstract class PlaceholderAPIModuleImpl extends IntegrationModuleImpl<PlaceholderAPIModule> implements PlaceholderAPIModule {
     public boolean isEnable() {
@@ -17,12 +17,12 @@ public abstract class PlaceholderAPIModuleImpl extends IntegrationModuleImpl<Pla
     }
 
     @Override
-    public IntegrationConfig.@NonNull PlaceholderAPI config() {
+    public @NonNull IntegrationConfig.PlaceholderAPI config() {
         return ZFuctoneProvider.get().fileFacade().integration().placeholderapi();
     }
 
     @Override
-    public PermissionConfig.Integration.@NonNull PlaceholderAPI permission() {
+    public @NonNull PermissionConfig.Integration.PlaceholderAPI permission() {
         return ZFuctoneProvider.get().fileFacade().permission().integration().placeholderapi();
     }
 

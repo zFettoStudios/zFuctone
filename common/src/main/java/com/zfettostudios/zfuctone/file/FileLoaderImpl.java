@@ -3,7 +3,7 @@ package com.zfettostudios.zfuctone.file;
 import com.zfettostudios.zfuctone.exception.FileLoadException;
 import com.zfettostudios.zfuctone.model.config.localization.Localization;
 import com.zfettostudios.zfuctone.model.file.FilePack;
-import com.zfettostudios.zfuctone.model.value.command.Command;
+import com.zfettostudios.zfuctone.model.value.command.CommandValue;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -17,7 +17,9 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Supplier;
 import lombok.RequiredArgsConstructor;
-import org.jspecify.annotations.NonNull;
+import com.zfettostudios.zfuctone.annotation.NonNull;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.JsonNode;
 
 import static java.util.Objects.requireNonNull;
 
@@ -64,7 +66,7 @@ public class FileLoaderImpl implements FileLoader {
             loadAsync(files.permission()),
             loadAsync(files.placeholder()),
             loadMapAsync(files.localizations(), fileFacade.localizationsPath(), Localization::new),
-            loadMapAsync(files.commands(), fileFacade.commandsPath(), Command::new)
+            loadCommandsAsync(files.commands(), fileFacade.commandsPath())
         ).thenApply(_ -> files);
     }
 
@@ -108,6 +110,59 @@ public class FileLoaderImpl implements FileLoader {
             });
     }
 
+    private CompletableFuture<Void> loadCommandsAsync(Map<String, CommandValue> targetMap, Path directory) {
+        return CompletableFuture.runAsync(() -> createDirectory(directory), fileFacade.executor())
+            .thenComposeAsync(_ -> {
+                List<CompletableFuture<Void>> futures = new ArrayList<>();
+                Map<String, CommandValue> loadedEntries = new ConcurrentHashMap<>();
+
+                for (Path file : listYamlFiles(directory)) {
+                    futures.add(CompletableFuture.runAsync(
+                        () -> loadCommandFile(file, directory, loadedEntries), fileFacade.executor()));
+                }
+
+                return CompletableFuture.allOf(futures.toArray(CompletableFuture[]::new))
+                    .thenRun(() -> {
+                        targetMap.clear();
+                        targetMap.putAll(loadedEntries);
+                    });
+            }, fileFacade.executor());
+    }
+
+    private void loadCommandFile(Path file, Path directory, Map<String, CommandValue> loadedEntries) {
+        try {
+            JsonNode root = fileFacade.yamlMapper().readTree(file.toFile());
+            if (root == null || root.isNull()) return;
+
+            String baseKey = commandKey(directory, file);
+
+            if (root.isArray()) {
+                int index = 0;
+                for (JsonNode element : root) {
+                    CommandValue command = new CommandValue();
+                    fileFacade.yamlMapper().readerForUpdating(command).readValue(element);
+                    loadedEntries.put(baseKey + "/" + index, command);
+                    index++;
+                }
+                return;
+            }
+
+            CommandValue command = new CommandValue();
+            fileFacade.yamlMapper().readerForUpdating(command).readValue(file.toFile());
+            loadedEntries.put(baseKey, command);
+        } catch (IOException | JacksonException e) {
+            throw new FileLoadException(file, e);
+        }
+    }
+
+    private String commandKey(Path directory, Path file) {
+        String relative = directory.relativize(file).toString().replace('\\', '/');
+        int slash = relative.lastIndexOf('/');
+        int dot = relative.lastIndexOf('.');
+        String stem = dot > slash ? relative.substring(0, dot) : relative;
+        return stem.toLowerCase(Locale.ROOT);
+    }
+
     private void createDirectory(Path directory) {
         try {
             Files.createDirectories(directory);
@@ -120,7 +175,7 @@ public class FileLoaderImpl implements FileLoader {
         if (!Files.isDirectory(directory)) {
             return List.of();
         }
-        try (var stream = Files.list(directory)) {
+        try (var stream = Files.walk(directory)) {
             return stream.filter(Files::isRegularFile)
                 .filter(path -> path.getFileName().toString().toLowerCase(Locale.ROOT).endsWith(".yml"))
                 .toList();

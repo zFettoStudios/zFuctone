@@ -7,9 +7,10 @@ import lombok.Setter;
 import lombok.experimental.Accessors;
 
 import com.zfettostudios.zjtime.TimeUnit;
+import com.zfettostudios.zfuctone.annotation.NonNull;
 
-@Getter
-@Setter
+@Getter(onMethod_ = @NonNull)
+@Setter(onMethod_ = @NonNull, onParam_ = @NonNull)
 @AllArgsConstructor
 @NoArgsConstructor
 @Accessors(fluent = true)

@@ -2,7 +2,7 @@ package com.zfettostudios.zfuctone.platform.registry;
 
 import com.zfettostudios.zfuctone.VelocityLoader;
 import com.zfettostudios.zfuctone.platform.entity.PlatformPlayer;
-import com.zfettostudios.zfuctone.platform.registry.cloud.mapper.VelocitySenderMapper;
+import com.zfettostudios.zfuctone.platform.cloud.mapper.VelocitySenderMapper;
 import com.zfettostudios.zfuctone.provider.ZFuctoneProvider;
 import org.incendo.cloud.CommandManager;
 import org.incendo.cloud.execution.ExecutionCoordinator;

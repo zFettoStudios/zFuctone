@@ -5,14 +5,14 @@ import com.velocitypowered.api.proxy.ProxyServer;
 import com.zfettostudios.zfuctone.VelocityLoader;
 import com.zfettostudios.zfuctone.model.constant.minecraft.player.PlayerGameMode;
 import com.zfettostudios.zfuctone.util.lazy.LazyInstance;
-import org.jspecify.annotations.NonNull;
-import org.jspecify.annotations.Nullable;
+import com.zfettostudios.zfuctone.annotation.NonNull;
+import com.zfettostudios.zfuctone.annotation.Nullable;
 
 import java.util.Locale;
 import java.util.UUID;
 
 public class VelocityPlayerAdapter implements PlatformPlayerAdapter {
-    private final LazyInstance<ProxyServer> server = LazyInstance.builder(ProxyServer.class).get(zfuctone -> zfuctone.getLoader(VelocityLoader.class).getServer()).build();
+    private final LazyInstance<ProxyServer> server = LazyInstance.build(ProxyServer.class, zfuctone -> zfuctone.getLoader(VelocityLoader.class).getServer());
 
     @Override
     public @Nullable <T> T getPlatformPlayer(@NonNull UUID uuid, @NonNull Class<T> target) {

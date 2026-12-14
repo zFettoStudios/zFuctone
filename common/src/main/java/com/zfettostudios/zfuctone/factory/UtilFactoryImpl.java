@@ -1,13 +1,13 @@
 package com.zfettostudios.zfuctone.factory;
 
 import com.zfettostudios.zfuctone.ZFuctone;
-import com.zfettostudios.zfuctone.dispatcher.GetMessage;
-import com.zfettostudios.zfuctone.dispatcher.GetMessageImpl;
+import com.zfettostudios.zfuctone.util.GetMessage;
+import com.zfettostudios.zfuctone.util.GetMessageImpl;
 import com.zfettostudios.zfuctone.model.config.localization.Localization;
 import com.zfettostudios.zfuctone.platform.entity.PlatformPlayer;
 import com.zfettostudios.zfuctone.util.lazy.LazyInstance;
 import com.zfettostudios.zfuctone.util.lazy.LazyInstanceImpl;
-import org.jspecify.annotations.NonNull;
+import com.zfettostudios.zfuctone.annotation.NonNull;
 
 import java.util.function.Function;
 import java.util.function.Supplier;
@@ -16,7 +16,7 @@ import static java.util.Objects.requireNonNull;
 
 public class UtilFactoryImpl implements UtilFactory {
     @Override
-    public <I> LazyInstance.@NonNull Builder<I> builderLazyInstance(@NonNull Class<I> type) {
+    public <I> @NonNull LazyInstance.Builder<I> builderLazyInstance(@NonNull Class<I> type) {
         return new LazyInstanceImpl.BuilderImpl<>(type);
     }
 

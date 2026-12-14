@@ -29,28 +29,28 @@ import com.zfettostudios.zfuctone.platform.render.TitleRender;
 import com.zfettostudios.zfuctone.platform.render.ToastRender;
 import com.zfettostudios.zfuctone.util.lazy.LazyInstance;
 import net.kyori.adventure.text.Component;
-import org.jspecify.annotations.NonNull;
+import com.zfettostudios.zfuctone.annotation.NonNull;
 
 import java.util.UUID;
 
 @Getter
 @RequiredArgsConstructor
 public abstract class PlatformPlayerImpl implements PlatformPlayer {
-    protected static final LazyInstance<PlatformPlayerAdapter> playerAdapter = LazyInstance.builder(PlatformPlayerAdapter.class).get(ZFuctone::playerAdapter).build();
-    protected static final LazyInstance<FileFacade> fileFacade = LazyInstance.builder(FileFacade.class).get(ZFuctone::fileFacade).build();
-    protected static final LazyInstance<FloodgateModule> floodgateModule = LazyInstance.builder(FloodgateModule.class).get(zfuctone -> zfuctone.moduleController().get(FloodgateModule.class)).build();
-    protected static final LazyInstance<ViaVersionModule> viaVersionModule = LazyInstance.builder(ViaVersionModule.class).get(zfuctone -> zfuctone.moduleController().get(ViaVersionModule.class)).build();
-    protected static final LazyInstance<LuckPermsModule> luckPermsModule = LazyInstance.builder(LuckPermsModule.class).get(zfuctone -> zfuctone.moduleController().get(LuckPermsModule.class)).build();
-    protected static final LazyInstance<GeyserModule> geyserModule = LazyInstance.builder(GeyserModule.class).get(zfuctone -> zfuctone.moduleController().get(GeyserModule.class)).build();
+    protected static final LazyInstance<PlatformPlayerAdapter> playerAdapter = LazyInstance.build(PlatformPlayerAdapter.class, ZFuctone::playerAdapter);
+    protected static final LazyInstance<FileFacade> fileFacade = LazyInstance.build(FileFacade.class, ZFuctone::fileFacade);
+    protected static final LazyInstance<FloodgateModule> floodgateModule = LazyInstance.build(FloodgateModule.class, zfuctone -> zfuctone.moduleController().get(FloodgateModule.class));
+    protected static final LazyInstance<ViaVersionModule> viaVersionModule = LazyInstance.build(ViaVersionModule.class, zfuctone -> zfuctone.moduleController().get(ViaVersionModule.class));
+    protected static final LazyInstance<LuckPermsModule> luckPermsModule = LazyInstance.build(LuckPermsModule.class, zfuctone -> zfuctone.moduleController().get(LuckPermsModule.class));
+    protected static final LazyInstance<GeyserModule> geyserModule = LazyInstance.build(GeyserModule.class, zfuctone -> zfuctone.moduleController().get(GeyserModule.class));
 
-    protected static final LazyInstance<ActionBarRender> actionBarRender = LazyInstance.builder(ActionBarRender.class).get(zfuctone -> zfuctone.renderProvider().actionBarRender()).build();
-    protected static final LazyInstance<BossBarRender> bossBarRender = LazyInstance.builder(BossBarRender.class).get(zfuctone -> zfuctone.renderProvider().bossBarRender()).build();
-    protected static final LazyInstance<BrandRender> brandRender = LazyInstance.builder(BrandRender.class).get(zfuctone -> zfuctone.renderProvider().brandRender()).build();
-    protected static final LazyInstance<TitleRender> titleRender = LazyInstance.builder(TitleRender.class).get(zfuctone -> zfuctone.renderProvider().titleRender()).build();
-    protected static final LazyInstance<TabListRender> tabListRender = LazyInstance.builder(TabListRender.class).get(zfuctone -> zfuctone.renderProvider().tabListRender()).build();
-    protected static final LazyInstance<ToastRender> toastRender = LazyInstance.builder(ToastRender.class).get(zfuctone -> zfuctone.renderProvider().toastRender()).build();
-    protected static final LazyInstance<ChatRender> chatRender = LazyInstance.builder(ChatRender.class).get(zfuctone -> zfuctone.renderProvider().chatRender()).build();
-    protected static final LazyInstance<SoundPlayer> soundPlayer = LazyInstance.builder(SoundPlayer.class).get(ZFuctone::soundPlayer).build();
+    protected static final LazyInstance<ActionBarRender> actionBarRender = LazyInstance.build(ActionBarRender.class, zfuctone -> zfuctone.renderProvider().actionBarRender());
+    protected static final LazyInstance<BossBarRender> bossBarRender = LazyInstance.build(BossBarRender.class, zfuctone -> zfuctone.renderProvider().bossBarRender());
+    protected static final LazyInstance<BrandRender> brandRender = LazyInstance.build(BrandRender.class, zfuctone -> zfuctone.renderProvider().brandRender());
+    protected static final LazyInstance<TitleRender> titleRender = LazyInstance.build(TitleRender.class, zfuctone -> zfuctone.renderProvider().titleRender());
+    protected static final LazyInstance<TabListRender> tabListRender = LazyInstance.build(TabListRender.class, zfuctone -> zfuctone.renderProvider().tabListRender());
+    protected static final LazyInstance<ToastRender> toastRender = LazyInstance.build(ToastRender.class, zfuctone -> zfuctone.renderProvider().toastRender());
+    protected static final LazyInstance<ChatRender> chatRender = LazyInstance.build(ChatRender.class, zfuctone -> zfuctone.renderProvider().chatRender());
+    protected static final LazyInstance<SoundPlayer> soundPlayer = LazyInstance.build(SoundPlayer.class, ZFuctone::soundPlayer);
 
     @Accessors(fluent = true)
     protected final UUID uuid;

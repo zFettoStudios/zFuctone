@@ -1,7 +1,7 @@
 package com.zfettostudios.zfuctone.file;
 
 import com.zfettostudios.zfuctone.model.file.FilePack;
-import org.jspecify.annotations.NonNull;
+import com.zfettostudios.zfuctone.annotation.NonNull;
 
 import java.nio.file.Path;
 import java.util.concurrent.CompletableFuture;

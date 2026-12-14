@@ -14,6 +14,6 @@ public class CommandConstructorListener {
 
     @EventHandler
     public void onCommandSend(PlayerCommandSendEvent event) {
-        for (List<String> aliases : commandConstructor.getNotDisplayInTabAliases()) event.removeCommands(aliases);
+        for (List<String> aliases : commandConstructor.getNotDisplayInTabAliases()) event.commands().removeAll(aliases);
     }
 }

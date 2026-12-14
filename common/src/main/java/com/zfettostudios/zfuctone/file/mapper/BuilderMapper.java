@@ -7,6 +7,7 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonSetter;
 import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.annotation.PropertyAccessor;
+import com.zfettostudios.zfuctone.file.deserializer.ActionDeserializer;
 import com.zfettostudios.zfuctone.file.deserializer.BooleanDeserializer;
 import com.zfettostudios.zfuctone.file.deserializer.DestinationDeserializer;
 import com.zfettostudios.zfuctone.file.deserializer.ListDeserializer;
@@ -21,7 +22,6 @@ import com.zfettostudios.zfuctone.file.serializer.DestinationSerializer;
 import com.zfettostudios.zfuctone.file.serializer.RangeSerializer;
 import com.zfettostudios.zfuctone.file.serializer.TimeUnitSerializer;
 import com.zfettostudios.zfuctone.file.serializer.ValueStringSerializer;
-import com.zfettostudios.zfuctone.model.config.CommandConfig;
 import com.zfettostudios.zfuctone.model.config.Config;
 import com.zfettostudios.zfuctone.model.config.IntegrationConfig;
 import com.zfettostudios.zfuctone.model.config.MessageConfig;
@@ -29,8 +29,9 @@ import com.zfettostudios.zfuctone.model.config.PermissionConfig;
 import com.zfettostudios.zfuctone.model.config.PlaceholderConfig;
 import com.zfettostudios.zfuctone.model.config.localization.Localization;
 import com.zfettostudios.zfuctone.model.value.Range;
+import com.zfettostudios.zfuctone.model.value.action.Action;
 import com.zfettostudios.zfuctone.model.value.destination.Destination;
-import com.zfettostudios.zfuctone.model.value.string.ValueString;
+import com.zfettostudios.zfuctone.model.value.text.ValueString;
 import com.zfettostudios.zjtime.TimeUnit;
 import org.snakeyaml.engine.v2.api.LoadSettings;
 import tools.jackson.core.json.JsonFactory;
@@ -76,6 +77,7 @@ public class BuilderMapper {
             .addDeserializer(Set.class, new SetDeserializer())
             .addDeserializer(Map.class, new MapDeserializer())
             .addDeserializer(ValueString.class, new ValueStringDeserializer())
+            .addDeserializer(Action.class, new ActionDeserializer())
             .addDeserializer(Destination.class, new DestinationDeserializer())
             .addDeserializer(Range.class, new RangeDeserializer())
             .addSerializer(TimeUnit.class, new TimeUnitSerializer())
@@ -85,7 +87,6 @@ public class BuilderMapper {
 
         CONFIG_ROOTS = List.of(
             Config.class,
-            CommandConfig.class,
             IntegrationConfig.class,
             MessageConfig.class,
             PermissionConfig.class,

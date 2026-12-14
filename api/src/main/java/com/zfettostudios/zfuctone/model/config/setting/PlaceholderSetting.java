@@ -5,15 +5,21 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.experimental.Accessors;
 
-@Getter
-@Setter
+import com.zfettostudios.zfuctone.annotation.NonNull;
+
+import static java.util.Objects.requireNonNull;
+
+@Getter(onMethod_ = @NonNull)
+@Setter(onMethod_ = @NonNull, onParam_ = @NonNull)
 @NoArgsConstructor
 @Accessors(fluent = true)
 public class PlaceholderSetting implements EnableSetting {
     private Boolean enable;
     private String name;
 
-    public PlaceholderSetting(String name) {
+    public PlaceholderSetting(@NonNull String name) {
+        requireNonNull(name, "name");
+
         this.enable = true;
         this.name = name;
     }

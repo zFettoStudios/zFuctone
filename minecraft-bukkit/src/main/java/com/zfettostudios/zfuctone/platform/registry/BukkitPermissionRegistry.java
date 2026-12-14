@@ -8,7 +8,7 @@ import org.bukkit.permissions.PermissionDefault;
 import org.bukkit.plugin.PluginManager;
 
 public class BukkitPermissionRegistry extends PermissionRegistryImpl {
-    private final LazyInstance<PluginManager> pm = LazyInstance.builder(PluginManager.class).get(Bukkit::getPluginManager).build();
+    private final LazyInstance<PluginManager> pm = LazyInstance.build(PluginManager.class, Bukkit::getPluginManager);
 
     @Override
     protected void registerPermission(String permission, PermissionType type) {

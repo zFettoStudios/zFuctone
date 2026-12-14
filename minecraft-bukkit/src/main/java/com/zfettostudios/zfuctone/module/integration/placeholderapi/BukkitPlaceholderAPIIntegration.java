@@ -1,10 +1,10 @@
 package com.zfettostudios.zfuctone.module.integration.placeholderapi;
 
 import com.zfettostudios.zfuctone.ZFuctone;
+import com.zfettostudios.zfuctone.model.context.FormattingContext;
 import com.zfettostudios.zfuctone.provider.ZFuctoneProvider;
 import com.zfettostudios.zfuctone.model.config.IntegrationConfig;
 import com.zfettostudios.zfuctone.model.constant.BuildConstant;
-import com.zfettostudios.zfuctone.model.context.PlaceholderContext;
 import com.zfettostudios.zfuctone.module.integration.IntegrationHook;
 import com.zfettostudios.zfuctone.platform.entity.PlatformPlayer;
 import com.zfettostudios.zfuctone.platform.registry.PlaceholderRegistry;
@@ -15,17 +15,17 @@ import me.clip.placeholderapi.expansion.PlaceholderExpansion;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
-import org.jspecify.annotations.NonNull;
-import org.jspecify.annotations.Nullable;
+import com.zfettostudios.zfuctone.annotation.NonNull;
+import com.zfettostudios.zfuctone.annotation.Nullable;
 
 import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
 
 public class BukkitPlaceholderAPIIntegration extends PlaceholderExpansion implements IntegrationHook<BukkitPlaceholderAPIIntegration> {
-    private final LazyInstance<PlaceholderRegistry> placeholderRegistry = LazyInstance.builder(PlaceholderRegistry.class).get(ZFuctone::placeholderRegistry).build();
-    private final LazyInstance<PlatformPlayerService> playerService = LazyInstance.builder(PlatformPlayerService.class).get(ZFuctone::playerService).build();
-    private final LazyInstance<TaskScheduler> taskScheduler = LazyInstance.builder(TaskScheduler.class).get(ZFuctone::taskScheduler).build();
+    private final LazyInstance<PlaceholderRegistry> placeholderRegistry = LazyInstance.build(PlaceholderRegistry.class, ZFuctone::placeholderRegistry);
+    private final LazyInstance<PlatformPlayerService> playerService = LazyInstance.build(PlatformPlayerService.class, ZFuctone::playerService);
+    private final LazyInstance<TaskScheduler> taskScheduler = LazyInstance.build(TaskScheduler.class, ZFuctone::taskScheduler);
 
     private final IntegrationConfig.PlaceholderAPI config = ZFuctoneProvider.get().fileFacade().integration().placeholderapi();
     private String identifier;
@@ -72,7 +72,7 @@ public class BukkitPlaceholderAPIIntegration extends PlaceholderExpansion implem
     @Override
     public @Nullable String onPlaceholderRequest(Player player, @NotNull String params) {
         params = params.toLowerCase();
-        PlaceholderContext context = PlaceholderContext.build(params);
+        FormattingContext context = FormattingContext.build(params);
 
         if (player == null) return null;
 
@@ -81,8 +81,8 @@ public class BukkitPlaceholderAPIIntegration extends PlaceholderExpansion implem
 
         context.setSender(platformPlayer);
 
-        for (Map<String, Function<PlaceholderContext, String>> modulePlaceholders : placeholderRegistry.get().getPlaceholders().values()) {
-            for (Map.Entry<String, Function<PlaceholderContext, String>> entry : modulePlaceholders.entrySet())
+        for (Map<String, Function<FormattingContext, String>> modulePlaceholders : placeholderRegistry.get().getPlaceholders().values()) {
+            for (Map.Entry<String, Function<FormattingContext, String>> entry : modulePlaceholders.entrySet())
                 if (params.equals(entry.getKey())) return entry.getValue().apply(context);
         }
 

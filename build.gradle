@@ -47,8 +47,6 @@ subprojects {
     }
 
     dependencies {
-        implementation libraries.annotation.jspecify
-
         compileOnly libraries.annotation.lombok.core
         annotationProcessor libraries.annotation.lombok.processor
 

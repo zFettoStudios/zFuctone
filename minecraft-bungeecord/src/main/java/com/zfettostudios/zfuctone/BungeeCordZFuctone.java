@@ -16,7 +16,7 @@ import com.zfettostudios.zfuctone.platform.registry.PermissionRegistry;
 import com.zfettostudios.zfuctone.resolver.ReflectionResolver;
 import com.zfettostudios.zfuctone.library.LibraryManager;
 import net.md_5.bungee.api.plugin.PluginManager;
-import org.jspecify.annotations.NonNull;
+import com.zfettostudios.zfuctone.annotation.NonNull;
 
 import java.nio.file.Path;
 import java.util.concurrent.TimeUnit;

@@ -6,43 +6,45 @@ import lombok.experimental.Accessors;
 
 import com.zfettostudios.zfuctone.annotation.config.FilePath;
 import com.zfettostudios.zfuctone.model.config.setting.EnableSetting;
-import com.zfettostudios.zfuctone.model.config.setting.SoundSetting;
-import com.zfettostudios.zfuctone.model.value.Range;
-import com.zfettostudios.zfuctone.model.value.destination.Destination;
-import com.zfettostudios.zfuctone.model.value.destination.DestinationImpl;
+import com.zfettostudios.zfuctone.annotation.NonNull;
 
-@Getter
-@Setter
+@Getter(onMethod_ = @NonNull)
+@Setter(onMethod_ = @NonNull, onParam_ = @NonNull)
 @Accessors(fluent = true)
 @FilePath(path = "message")
 public class MessageConfig implements EnableSetting {
     private Boolean enable = true;
     private final Format format = new Format();
-    private final Join join = new Join();
-    private final Quit quit = new Quit();
+    private final Player player = new Player();
 
-    @Getter
-    @Setter
+    @Getter(onMethod_ = @NonNull)
+    @Setter(onMethod_ = @NonNull, onParam_ = @NonNull)
     public static class Format implements EnableSetting {
         private Boolean enable = true;
         private Boolean convertLegacyColor = true;
     }
 
-    @Getter
-    @Setter
-    public static class Join implements EnableSetting {
+    @Getter(onMethod_ = @NonNull)
+    @Setter(onMethod_ = @NonNull, onParam_ = @NonNull)
+    public static class Player implements EnableSetting {
         private Boolean enable = true;
-        private Destination destination = new DestinationImpl();
-        private Range range = new Range();
-        private final SoundSetting sound = new SoundSetting();
-    }
+        private final Edition edition = new Edition();
+        private final Version version = new Version();
 
-    @Getter
-    @Setter
-    public static class Quit implements EnableSetting {
-        private Boolean enable = true;
-        private Destination destination = new DestinationImpl();
-        private Range range = new Range();
-        private final SoundSetting sound = new SoundSetting();
+        @Getter(onMethod_ = @NonNull)
+        @Setter(onMethod_ = @NonNull, onParam_ = @NonNull)
+        public static class Edition implements EnableSetting {
+            private Boolean enable = true;
+            private String java = "player.edition.java";
+            private String bedrock = "player.edition.bedrock";
+        }
+
+        @Getter(onMethod_ = @NonNull)
+        @Setter(onMethod_ = @NonNull, onParam_ = @NonNull)
+        public static class Version implements EnableSetting {
+            private Boolean enable = true;
+            private String java = "player.version.java";
+            private String bedrock = "player.version.bedrock";
+        }
     }
 }

@@ -13,7 +13,7 @@ import java.util.concurrent.TimeUnit;
 
 @UtilityClass
 public class FoliaPlayerAdapter {
-    private final LazyInstance<JavaPlugin> plugin = LazyInstance.builder(JavaPlugin.class).get(zfuctone -> zfuctone.getLoader(JavaPlugin.class)).build();
+    private final LazyInstance<JavaPlugin> plugin = LazyInstance.build(JavaPlugin.class, zfuctone -> zfuctone.getLoader(JavaPlugin.class));
 
     public String getWorldName(Player player) {
         if (Bukkit.isOwnedByCurrentRegion(player)) return player.getWorld().getName();

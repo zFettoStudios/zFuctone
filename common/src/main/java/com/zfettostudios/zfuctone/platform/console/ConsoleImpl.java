@@ -21,7 +21,7 @@ import com.zfettostudios.zfuctone.util.lazy.LazyInstance;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.logger.slf4j.ComponentLogger;
 import net.kyori.adventure.text.minimessage.MiniMessage;
-import org.jspecify.annotations.NonNull;
+import com.zfettostudios.zfuctone.annotation.NonNull;
 
 import java.util.UUID;
 
@@ -39,9 +39,7 @@ public class ConsoleImpl implements Console {
             return zfuctone.fileFacade().config().logger();
         })
         .build();
-    private final LazyInstance<PlatformServerAdapter> serverAdapter = LazyInstance.builder(PlatformServerAdapter.class)
-        .get(ZFuctone::serverAdapter)
-        .build();
+    private final LazyInstance<PlatformServerAdapter> serverAdapter = LazyInstance.build(PlatformServerAdapter.class, ZFuctone::serverAdapter);
 
     @Override
     public @NonNull Console logEnabling() {

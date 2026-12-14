@@ -1,6 +1,6 @@
 package com.zfettostudios.zfuctone.model.event;
 
-import org.jspecify.annotations.NonNull;
+import com.zfettostudios.zfuctone.annotation.NonNull;
 
 public interface Event<T> {
     boolean cancelled();

@@ -23,7 +23,6 @@ ext.libraries = [
     ],
 
     annotation: [
-        jspecify: "org.jspecify:jspecify:$jspecify_version",
         lombok: [
             core: "org.projectlombok:lombok:$lombok_version",
             processor: "org.projectlombok:lombok:$lombok_version"

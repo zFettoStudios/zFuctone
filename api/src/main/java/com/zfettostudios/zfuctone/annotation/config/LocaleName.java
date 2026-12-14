@@ -1,6 +1,6 @@
 package com.zfettostudios.zfuctone.annotation.config;
 
-import org.jspecify.annotations.NonNull;
+import com.zfettostudios.zfuctone.annotation.NonNull;
 
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;

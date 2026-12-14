@@ -1,6 +1,6 @@
 package com.zfettostudios.zfuctone.exception;
 
-import org.jspecify.annotations.NonNull;
+import com.zfettostudios.zfuctone.annotation.NonNull;
 
 import java.nio.file.Path;
 
@@ -9,12 +9,17 @@ import static java.util.Objects.requireNonNull;
 public class FileWriteException extends RuntimeException {
 
     public FileWriteException(@NonNull String file, @NonNull Throwable cause) {
-        super(buildMessage(requireNonNull(file, "file"), requireNonNull(cause, "cause")), cause);
+        requireNonNull(file, "file");
+        requireNonNull(cause, "cause");
+
+        super(buildMessage(file, cause), cause);
     }
 
     public FileWriteException(@NonNull Path path, @NonNull Throwable cause) {
-        super(buildMessage(requireNonNull(path, "path").toString(), requireNonNull(cause, "cause")),
-            cause);
+        requireNonNull(path, "path");
+        requireNonNull(cause, "cause");
+
+        super(buildMessage(path.toString(), cause), cause);
     }
 
     public FileWriteException(@NonNull String message) {
@@ -23,6 +28,7 @@ public class FileWriteException extends RuntimeException {
 
     private static String buildMessage(@NonNull String target, @NonNull Throwable cause) {
         String detail = cause.getMessage();
+
         return detail == null || detail.isBlank()
             ? "Failed to write " + target
             : "Failed to write " + target + ": " + detail;

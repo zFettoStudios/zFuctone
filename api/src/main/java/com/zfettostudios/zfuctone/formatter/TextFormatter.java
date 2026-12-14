@@ -1,13 +1,9 @@
 package com.zfettostudios.zfuctone.formatter;
 
-import com.zfettostudios.zfuctone.model.value.string.ValueString;
-import com.zfettostudios.zfuctone.platform.entity.PlatformPlayer;
-import net.kyori.adventure.text.Component;
-import org.jspecify.annotations.NonNull;
+import com.zfettostudios.zfuctone.model.context.FormattingContext;
+import com.zfettostudios.zfuctone.annotation.NonNull;
+import com.zfettostudios.zfuctone.model.value.text.Component;
 
 public interface TextFormatter {
-    @NonNull Component formatting(@NonNull PlatformPlayer sender, @NonNull PlatformPlayer recipient,
-                                  @NonNull String input);
-    @NonNull Component formatting(@NonNull PlatformPlayer sender, @NonNull PlatformPlayer recipient,
-                                  @NonNull ValueString input);
+    @NonNull Component formatting(@NonNull FormattingContext context);
 }

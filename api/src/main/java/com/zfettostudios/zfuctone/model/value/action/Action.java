@@ -1,6 +1,6 @@
 package com.zfettostudios.zfuctone.model.value.action;
 
-import org.jspecify.annotations.NonNull;
+import com.zfettostudios.zfuctone.annotation.NonNull;
 
 public interface Action {
     boolean enable();
@@ -13,7 +13,7 @@ public interface Action {
         PLAY_SOUND,
         EXECUTE_COMMAND,
         SEND_TO_SERVER,
-        GRANT_PERMISSION,
+        GIVE_PERMISSION,
         TAKE_PERMISSION,
         SUDO_MESSAGE,
         CORE_COMPONENT

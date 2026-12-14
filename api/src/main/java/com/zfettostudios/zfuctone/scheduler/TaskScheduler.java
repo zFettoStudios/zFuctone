@@ -1,6 +1,6 @@
 package com.zfettostudios.zfuctone.scheduler;
 
-import org.jspecify.annotations.NonNull;
+import com.zfettostudios.zfuctone.annotation.NonNull;
 
 import java.time.Duration;
 import java.util.concurrent.CompletableFuture;

@@ -3,7 +3,7 @@ package com.zfettostudios.zfuctone.handler;
 import com.zfettostudios.zfuctone.ZFuctone;
 import com.zfettostudios.zfuctone.exception.ReloadException;
 import com.zfettostudios.zfuctone.formatter.TextFormatter;
-import com.zfettostudios.zfuctone.model.config.setting.SoundSetting;
+import com.zfettostudios.zfuctone.model.context.FormattingContext;
 import com.zfettostudios.zfuctone.platform.console.Console;
 import com.zfettostudios.zfuctone.model.value.action.Actions;
 import com.zfettostudios.zfuctone.model.value.action.ExecuteCommandAction;
@@ -11,19 +11,21 @@ import com.zfettostudios.zfuctone.model.value.action.CoreComponentAction;
 import com.zfettostudios.zfuctone.model.value.action.PermissionAction;
 import com.zfettostudios.zfuctone.model.value.action.PlaySoundAction;
 import com.zfettostudios.zfuctone.model.value.action.SendMessageAction;
+import com.zfettostudios.zfuctone.model.value.action.SendToServerAction;
 import com.zfettostudios.zfuctone.model.value.action.SudoMessageAction;
 import com.zfettostudios.zfuctone.model.value.destination.ActionBar;
 import com.zfettostudios.zfuctone.model.value.destination.BossBar;
 import com.zfettostudios.zfuctone.model.value.destination.Destination;
+import com.zfettostudios.zfuctone.model.value.destination.HeadText;
+import com.zfettostudios.zfuctone.model.value.destination.ScreenText;
 import com.zfettostudios.zfuctone.model.value.destination.Title;
 import com.zfettostudios.zfuctone.model.value.destination.Toast;
-import com.zfettostudios.zfuctone.model.value.string.ValueString;
+import com.zfettostudios.zfuctone.model.value.text.ValueString;
 import com.zfettostudios.zfuctone.platform.entity.PlatformPlayer;
 import com.zfettostudios.zfuctone.provider.ZFuctoneProvider;
 import com.zfettostudios.zfuctone.service.PlatformPlayerService;
 import com.zfettostudios.zfuctone.util.lazy.LazyInstance;
 import net.kyori.adventure.text.Component;
-import org.jspecify.annotations.NonNull;
 import com.zfettostudios.zfuctone.model.value.action.Action;
 
 import java.util.ArrayList;
@@ -41,11 +43,12 @@ public class ActionsHandlerImpl implements ActionsHandler {
         ZFuctone::textFormatter);
 
     @Override
-    public @NonNull ActionsHandler handler(@NonNull PlatformPlayer sender, @NonNull Actions actions) {
-        requireNonNull(sender, "sender");
-        requireNonNull(actions, "actions");
+    public ActionsHandler process(Actions actions, FormattingContext context) {
+        requireNonNull(actions);
+        requireNonNull(context);
 
-        if (!actions.enable()) return this;
+        PlatformPlayer sender = context.getSender();
+        if (sender == null || !actions.enable()) return this;
 
         for (Action action : actions.values()) {
             if (!action.enable()) continue;
@@ -62,13 +65,17 @@ public class ActionsHandlerImpl implements ActionsHandler {
                     if (action instanceof ExecuteCommandAction executeCommandAction)
                         executeCommand(executeCommandAction);
                 }
-                case GRANT_PERMISSION, TAKE_PERMISSION -> {
+                case GIVE_PERMISSION, TAKE_PERMISSION -> {
                     if (action instanceof PermissionAction permissionAction)
                         permissionAction(permissionAction);
                 }
                 case SUDO_MESSAGE -> {
                     if (action instanceof SudoMessageAction sudoMessageAction)
                         sudoMessage(sender, sudoMessageAction);
+                }
+                case SEND_TO_SERVER -> {
+                    if (action instanceof SendToServerAction sendToServerAction)
+                        sendToServer(sendToServerAction);
                 }
                 case CORE_COMPONENT -> {
                     if (action instanceof CoreComponentAction lifecycleCoreComponentAction)
@@ -81,31 +88,71 @@ public class ActionsHandlerImpl implements ActionsHandler {
     }
 
     private void lifecycleCoreComponent(CoreComponentAction action) {
-//        if (action.type() == Action.Type.RELOAD_CORE_COMPONENT) {
-//            if (action.componentType() == CoreComponentAction.ComponentType.ALL) {
-//                try {
-//                    ZFuctoneProvider.get().reload();
-//                } catch (ReloadException e) {
-//                    ZFuctoneProvider.get().console().warn("Reload failed: {}", e.getMessage());
-//                }
-//            }
-//        }
-//        else if (action.type() == Action.Type.ENABLE_CORE_COMPONENT) {
-//            if (action.componentType() == CoreComponentAction.ComponentType.ALL)
-//                ZFuctoneProvider.get().enable();
-//        }
-//        else if (action.type() == Action.Type.DISABLE_CORE_COMPONENT) {
-//            if (action.componentType() == CoreComponentAction.ComponentType.ALL)
-//                ZFuctoneProvider.get().disable();
-//        }
+        if (action.lifecycleType() == null) return;
+
+        ZFuctone zfuctone = ZFuctoneProvider.get();
+        CoreComponentAction.ComponentType componentType = action.componentType() != null
+            ? action.componentType()
+            : CoreComponentAction.ComponentType.ALL;
+
+        try {
+            switch (action.lifecycleType()) {
+                case RELOAD -> {
+                    switch (componentType) {
+                        case ALL -> zfuctone.reload();
+                        case FILE -> zfuctone.fileFacade().reload();
+                        case COMMAND -> {
+                            zfuctone.commandConstructor().reload();
+                            zfuctone.fileFacade().commands().values()
+                                .forEach(command -> zfuctone.commandConstructor().register(command));
+                        }
+                        case MODULE -> zfuctone.moduleController().reload();
+                    }
+                }
+                case ENABLE -> {
+                    switch (componentType) {
+                        case ALL -> zfuctone.enable();
+                        case FILE -> zfuctone.fileFacade().enable();
+                        case COMMAND -> {
+                            zfuctone.commandConstructor().enable();
+                            zfuctone.fileFacade().commands().values()
+                                .forEach(command -> zfuctone.commandConstructor().register(command));
+                        }
+                        case MODULE -> zfuctone.moduleController().enable();
+                    }
+                }
+                case DISABLE -> {
+                    switch (componentType) {
+                        case ALL -> zfuctone.disable();
+                        case FILE -> zfuctone.fileFacade().disable();
+                        case COMMAND -> zfuctone.commandConstructor().disable();
+                        case MODULE -> zfuctone.moduleController().disable();
+                    }
+                }
+            }
+        } catch (ReloadException e) {
+            console.get().warn("Reload failed: {}", e.getMessage());
+        }
+    }
+
+    private void sendToServer(SendToServerAction action) {
+        List<PlatformPlayer> targets = collectRecipients(action.allPlayersIsTargets(),
+            false, action.target());
     }
 
     private void sudoMessage(PlatformPlayer sender, SudoMessageAction action) {
         List<PlatformPlayer> senders = collectRecipients(action.allPlayersIsSenders(),
             false, action.sender());
 
-        for (PlatformPlayer player : senders)
-            player.sudoMessage(textFormatter.get().formatting(sender, player, action.message()));
+        for (PlatformPlayer player : senders) {
+            FormattingContext formattingContext = FormattingContext.build();
+
+            formattingContext.setSender(sender);
+            formattingContext.setRecipient(player);
+            formattingContext.setRawText(action.message());
+
+            player.sudoMessage(textFormatter.get().formatting(formattingContext));
+        }
     }
 
     private void permissionAction(PermissionAction action) {
@@ -113,8 +160,8 @@ public class ActionsHandlerImpl implements ActionsHandler {
             false, action.target());
 
         for (PlatformPlayer target : targets) {
-            if (action.type() == Action.Type.GRANT_PERMISSION) target.grantPermission(action.permission());
-            else target.takePermission(action.permission());
+            if (action.type() == Action.Type.GIVE_PERMISSION) target.givePermission(ValueString.build(action.permission()));
+            else target.takePermission(ValueString.build(action.permission()));
         }
     }
 
@@ -146,6 +193,12 @@ public class ActionsHandlerImpl implements ActionsHandler {
                 case TOAST -> {
                     if (destination instanceof Toast toast) recipient.sendToast(component, toast);
                 }
+                case HEAD_TEXT -> {
+                    if (destination instanceof HeadText headText) recipient.sendHeadText(component, headText);
+                }
+                case SCREEN_TEXT -> {
+                    if (destination instanceof ScreenText screenText) recipient.sendScreenText(component, screenText);
+                }
             }
         }
     }
@@ -161,6 +214,8 @@ public class ActionsHandlerImpl implements ActionsHandler {
     }
 
     private void executeCommand(ExecuteCommandAction action) {
+        if (action.command() == null) return;
+
         List<PlatformPlayer> senders = collectRecipients(action.allPlayersIsSenders(),
             action.consoleIsSender(), action.sender());
 
@@ -171,7 +226,8 @@ public class ActionsHandlerImpl implements ActionsHandler {
 
             if (action.asOperator() && isNotOperator) sender.setOperator(true);
 
-            for (String command : commands) sender.executeCommand(command.replace("/", ""));
+            for (String command : commands)
+                sender.executeCommand(command.startsWith("/") ? command.substring(1) : command);
 
             if (action.asOperator() && isNotOperator) sender.setOperator(false);
         }
@@ -182,6 +238,8 @@ public class ActionsHandlerImpl implements ActionsHandler {
         List<PlatformPlayer> recipients = new ArrayList<>();
 
         if (consoleIsRecipient) recipients.add(console.get());
+
+        if (players == null) return recipients;
 
         List<PlatformPlayer> resolvedPlayers = players.asList().stream()
             .map(player -> playerService.get().getPlayer(player))

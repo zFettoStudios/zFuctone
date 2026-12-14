@@ -10,7 +10,7 @@ import net.flectone.pulse.FlectonePulseAPI;
 import net.flectone.pulse.module.message.join.JoinModule;
 import net.flectone.pulse.module.message.quit.QuitModule;
 import net.flectone.pulse.platform.controller.ModuleController;
-import org.jspecify.annotations.NonNull;
+import com.zfettostudios.zfuctone.annotation.NonNull;
 
 import static java.util.Objects.requireNonNull;
 
@@ -26,7 +26,7 @@ public class FlectonePulseModuleImpl extends IntegrationModuleImpl<FlectonePulse
     }
 
     @Override
-    public IntegrationConfig.@NonNull FlectonePulse config() {
+    public @NonNull IntegrationConfig.FlectonePulse config() {
         return ZFuctoneProvider.get().fileFacade().integration().flectonepulse();
     }
 

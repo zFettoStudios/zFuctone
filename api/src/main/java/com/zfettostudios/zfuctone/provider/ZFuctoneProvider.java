@@ -1,7 +1,7 @@
 package com.zfettostudios.zfuctone.provider;
 
 import com.zfettostudios.zfuctone.exception.NotInitializedException;
-import org.jspecify.annotations.NonNull;
+import com.zfettostudios.zfuctone.annotation.NonNull;
 import lombok.experimental.UtilityClass;
 
 import com.zfettostudios.zfuctone.ZFuctone;

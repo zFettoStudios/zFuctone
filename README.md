@@ -1,5 +1,9 @@
 # zFuctone
 
+[![Publish](https://github.com/zFettoStudios/zFuctone/actions/workflows/publish.yml/badge.svg)](https://github.com/zFettoStudios/zFuctone/actions/workflows/publish.yml)
+[![Pull Request Build](https://github.com/zFettoStudios/zFuctone/actions/workflows/pull-request.yml/badge.svg)](https://github.com/zFettoStudios/zFuctone/actions/workflows/pull-request.yml)
+[![Latest Release](https://img.shields.io/github/v/release/zFettoStudios/zFuctone)](https://github.com/zFettoStudios/zFuctone/releases)
+
 **A powerful cross-platform core for easily creating your own Minecraft extensions.**
 
 `zFuctone` provides a unified, asynchronous, and platform-agnostic API that allows developers to write modular extensions once and run them across backend servers and proxies without platform-specific boilerplate.
@@ -42,6 +46,6 @@ Inspired by the **[FlectonePulse](https://github.com/Flectone/FlectonePulse)** p
 ## Built on these projects
 
 - 📦 **[Jackson](https://github.com/FasterXML/jackson)** - data serialization
-- 🧙 **[PacketEvents](https://github.com/retrooper/packetevents)** – packet-level event handling
+- 🧙 **[PacketEvents](https://github.com/Flectone/PacketEventsModern)** – packet-level event handling
 - 🎨 **[Adventure](https://github.com/KyoriPowered/adventure)** – text component formatting
 - ⌨️ **[Cloud](https://github.com/Incendo/cloud)** – commands with tab completion

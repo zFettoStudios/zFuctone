@@ -1,0 +1,18 @@
+name: Question / Вопрос
+description: Ask how something works / Спросить, как что-то работает
+title: "[QUESTION] "
+labels: ["question"]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question / Ваш вопрос
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context / Контекст
+      description: What are you trying to do? Relevant config or code snippet if needed. / Что вы пытаетесь сделать? Подойдёт фрагмент конфига или кода.
+    validations:
+      required: false

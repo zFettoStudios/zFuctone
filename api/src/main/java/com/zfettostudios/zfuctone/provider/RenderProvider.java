@@ -9,7 +9,7 @@ import com.zfettostudios.zfuctone.platform.render.ScreenTextRender;
 import com.zfettostudios.zfuctone.platform.render.TabListRender;
 import com.zfettostudios.zfuctone.platform.render.TitleRender;
 import com.zfettostudios.zfuctone.platform.render.ToastRender;
-import org.jspecify.annotations.NonNull;
+import com.zfettostudios.zfuctone.annotation.NonNull;
 
 public interface RenderProvider {
     @NonNull ActionBarRender actionBarRender();

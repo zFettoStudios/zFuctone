@@ -1,17 +1,18 @@
 package com.zfettostudios.zfuctone.platform.entity;
 
-import com.zfettostudios.zfuctone.model.config.setting.SoundSetting;
 import com.zfettostudios.zfuctone.model.constant.minecraft.player.PlayerEdition;
 import com.zfettostudios.zfuctone.model.constant.minecraft.player.PlayerGameMode;
+import com.zfettostudios.zfuctone.model.value.Sound;
 import com.zfettostudios.zfuctone.model.value.destination.BossBar;
 import com.zfettostudios.zfuctone.model.value.destination.HeadText;
 import com.zfettostudios.zfuctone.model.value.destination.ScreenText;
 import com.zfettostudios.zfuctone.model.value.destination.Times;
 import com.zfettostudios.zfuctone.model.value.destination.Toast;
+import com.zfettostudios.zfuctone.model.value.text.ValueString;
 import com.zfettostudios.zfuctone.provider.FactoryProvider;
 import net.kyori.adventure.text.Component;
-import org.jspecify.annotations.NonNull;
-import org.jspecify.annotations.Nullable;
+import com.zfettostudios.zfuctone.annotation.NonNull;
+import com.zfettostudios.zfuctone.annotation.Nullable;
 
 import java.util.UUID;
 
@@ -77,17 +78,17 @@ public interface PlatformPlayer {
     @NonNull PlatformPlayer sendHeadText(@NonNull Component message, @NonNull HeadText headText);
     @NonNull PlatformPlayer sendScreenText(@NonNull Component message, @NonNull ScreenText screenText);
 
-    @NonNull PlatformPlayer playSound(@NonNull SoundSetting sound);
+    @NonNull PlatformPlayer playSound(@NonNull Sound sound);
 
-    @NonNull PlatformPlayer executeCommand(@NonNull String command);
-    @NonNull PlatformPlayer executeProxyCommand(@NonNull String command);
+    @NonNull PlatformPlayer executeCommand(@NonNull ValueString command);
+    @NonNull PlatformPlayer executeProxyCommand(@NonNull ValueString command);
 
     @NonNull PlatformPlayer sudoMessage(@NonNull Component message);
 
     @NonNull PlatformPlayer kick(@NonNull Component reason);
 
-    @NonNull PlatformPlayer grantPermission(@NonNull String permission);
-    @NonNull PlatformPlayer takePermission(@NonNull String permission);
+    @NonNull PlatformPlayer givePermission(@NonNull ValueString permission);
+    @NonNull PlatformPlayer takePermission(@NonNull ValueString permission);
 
     boolean isPlayer();
 

@@ -1,24 +1,22 @@
 package com.zfettostudios.zfuctone.model.value.action;
 
+import lombok.Builder;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.Accessors;
 
-import com.zfettostudios.zfuctone.model.constant.minecraft.world.SoundCategory;
-import com.zfettostudios.zfuctone.model.value.string.ValueString;
-import org.jspecify.annotations.NonNull;
+import com.zfettostudios.zfuctone.model.value.Sound;
+import com.zfettostudios.zfuctone.model.value.text.ValueString;
+import com.zfettostudios.zfuctone.annotation.NonNull;
 
-@Getter
-@Setter
+@Builder
+@Getter(onMethod_ = @NonNull)
+@Setter(onMethod_ = @NonNull, onParam_ = @NonNull)
 @Accessors(fluent = true)
-public class PlaySoundAction implements Action {
+public class PlaySoundAction extends Sound implements Action {
     private boolean enable;
-    private @NonNull ValueString recipient;
+    private ValueString recipient;
     private boolean allPlayersIsRecipients;
-    private float volume;
-    private float pitch;
-    private @NonNull SoundCategory category;
-    private @NonNull String name;
 
     @Override
     public @NonNull Type type() {

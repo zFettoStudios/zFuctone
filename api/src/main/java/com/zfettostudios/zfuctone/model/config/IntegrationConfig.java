@@ -7,12 +7,15 @@ import lombok.experimental.Accessors;
 import com.zfettostudios.zfuctone.annotation.config.FilePath;
 import com.zfettostudios.zfuctone.model.config.setting.EnableSetting;
 import com.zfettostudios.zfuctone.model.constant.BuildConstant;
+import com.zfettostudios.zfuctone.annotation.NonNull;
 
 import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
 
-@Getter
-@Setter
+@Getter(onMethod_ = @NonNull)
+@Setter(onMethod_ = @NonNull, onParam_ = @NonNull)
 @Accessors(fluent = true)
 @FilePath(path = "integration")
 public class IntegrationConfig implements EnableSetting {
@@ -26,71 +29,63 @@ public class IntegrationConfig implements EnableSetting {
     private final LuckPerms luckperms = new LuckPerms();
     private final SkinsRestorer skinsrestorer = new SkinsRestorer();
 
-    @Getter
-    @Setter
+    @Getter(onMethod_ = @NonNull)
+    @Setter(onMethod_ = @NonNull, onParam_ = @NonNull)
     public static class PlaceholderAPI implements EnableSetting {
         private Boolean enable = true;
         private String identifier = BuildConstant.PROJECT_NAME.toLowerCase();
         private Boolean processNestedPlaceholders = true;
     }
 
-    @Getter
-    @Setter
+    @Getter(onMethod_ = @NonNull)
+    @Setter(onMethod_ = @NonNull, onParam_ = @NonNull)
     public static class MiniPlaceholders implements EnableSetting {
         private Boolean enable = true;
         private String identifier = BuildConstant.PROJECT_NAME.toLowerCase();
     }
 
-    @Getter
-    @Setter
+
+    @Getter(onMethod_ = @NonNull)
+    @Setter(onMethod_ = @NonNull, onParam_ = @NonNull)
     public static class Floodgate implements EnableSetting {
         private Boolean enable = true;
     }
 
-    @Getter
-    @Setter
+    @Getter(onMethod_ = @NonNull)
+    @Setter(onMethod_ = @NonNull, onParam_ = @NonNull)
     public static class Geyser implements EnableSetting {
         private Boolean enable = true;
     }
 
-    @Getter
-    @Setter
+    @Getter(onMethod_ = @NonNull)
+    @Setter(onMethod_ = @NonNull, onParam_ = @NonNull)
     public static class ViaVersion implements EnableSetting {
         private Boolean enable = true;
     }
 
-    @Getter
-    @Setter
+    @Getter(onMethod_ = @NonNull)
+    @Setter(onMethod_ = @NonNull, onParam_ = @NonNull)
     public static class SkinsRestorer implements EnableSetting {
         private Boolean enable = true;
         private Boolean loadMojangSkin = true;
     }
 
-    @Getter
-    @Setter
+    @Getter(onMethod_ = @NonNull)
+    @Setter(onMethod_ = @NonNull, onParam_ = @NonNull)
     public static class LuckPerms implements EnableSetting {
         private Boolean enable = true;
-        private Boolean useWeightForTabSort = true;
         private final List<String> tabGroupOrder = new CopyOnWriteArrayList<>();
         private final List<String> groupOrder = new CopyOnWriteArrayList<>();
     }
 
-    @Getter
-    @Setter
+    @Getter(onMethod_ = @NonNull)
+    @Setter(onMethod_ = @NonNull, onParam_ = @NonNull)
     public static class FlectonePulse implements EnableSetting {
         private Boolean enable = true;
-        private final Message message = new Message();
+        private final Map<String, ModuleSetting> modules = new ConcurrentHashMap<>();
 
-        @Getter
-        @Setter
-        public static class Message implements EnableSetting {
-            private Boolean enable = true;
-            private final ModuleSetting join = new ModuleSetting();
-            private final ModuleSetting quit = new ModuleSetting();
-        }
-
-        @Getter
-        @Setter
+        @Getter(onMethod_ = @NonNull)
+        @Setter(onMethod_ = @NonNull, onParam_ = @NonNull)
         public static class ModuleSetting {
             private Boolean disableFlectonepulseModule = true;
             private Boolean disableZfuctoneModule = false;

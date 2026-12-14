@@ -36,10 +36,6 @@ import com.zfettostudios.zfuctone.module.integration.miniplaceholders.MiniPlaceh
 import com.zfettostudios.zfuctone.module.integration.placeholderapi.PlaceholderAPIModule;
 import com.zfettostudios.zfuctone.module.integration.viaversion.ViaVersionModule;
 import com.zfettostudios.zfuctone.module.integration.viaversion.ViaVersionModuleImpl;
-import com.zfettostudios.zfuctone.module.message.join.JoinModule;
-import com.zfettostudios.zfuctone.module.message.join.JoinModuleImpl;
-import com.zfettostudios.zfuctone.module.message.quit.QuitModule;
-import com.zfettostudios.zfuctone.module.message.quit.QuitModuleImpl;
 import com.zfettostudios.zfuctone.module.placeholder.CustomPlaceholderModule;
 import com.zfettostudios.zfuctone.module.placeholder.CustomPlaceholderModuleImpl;
 import com.zfettostudios.zfuctone.module.placeholder.PlayerPlaceholderModule;
@@ -64,7 +60,7 @@ import com.zfettostudios.zfuctone.scheduler.TaskScheduler;
 import com.zfettostudios.zfuctone.scheduler.TaskSchedulerImpl;
 import com.zfettostudios.zfuctone.service.PlatformPlayerService;
 import com.zfettostudios.zfuctone.service.PlatformPlayerServiceImpl;
-import org.jspecify.annotations.NonNull;
+import com.zfettostudios.zfuctone.annotation.NonNull;
 
 import java.nio.file.Path;
 
@@ -136,9 +132,9 @@ public abstract class ZFuctoneImpl implements ZFuctone {
     public @NonNull ZFuctone enable() {
         isEnable = true;
 
-        fileFacade.enable();
-
         console.logEnabling();
+
+        fileFacade.enable();
 
         taskScheduler.start();
         registerTaskScheduler();
@@ -190,9 +186,9 @@ public abstract class ZFuctoneImpl implements ZFuctone {
     public @NonNull ZFuctone reload() {
         listenerRegistry.run(ReloadEvent.class, new ReloadEvent(this, EventType.START));
 
-        fileFacade.reload();
-
         console.logReloading();
+
+        fileFacade.reload();
 
         taskScheduler.reload();
 
@@ -201,6 +197,7 @@ public abstract class ZFuctoneImpl implements ZFuctone {
         moduleController.reload();
 
         commandConstructor.reload();
+        fileFacade.commands().values().forEach(commandConstructor::register);
 
         console.logReloaded();
 
@@ -239,9 +236,6 @@ public abstract class ZFuctoneImpl implements ZFuctone {
         moduleController.register(PlayerPlaceholderModule.class, new PlayerPlaceholderModuleImpl());
         moduleController.register(ServerPlaceholderModule.class, builder.buildServerPlaceholderModule());
         moduleController.register(CustomPlaceholderModule.class, new CustomPlaceholderModuleImpl());
-
-        moduleController.register(JoinModule.class, new JoinModuleImpl());
-        moduleController.register(QuitModule.class, new QuitModuleImpl());
     }
 
     protected abstract Builder builder();

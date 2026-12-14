@@ -7,10 +7,10 @@ import com.zfettostudios.zfuctone.provider.ZFuctoneProvider;
 import com.zfettostudios.zfuctone.util.lazy.LazyInstance;
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.java.JavaPlugin;
-import org.jspecify.annotations.NonNull;
+import com.zfettostudios.zfuctone.annotation.NonNull;
 
 public class BukkitServerAdapter implements PlatformServerAdapter {
-    private final LazyInstance<PlatformType> platformType = LazyInstance.builder(PlatformType.class).get(ZFuctone::getPlatformType).build();
+    private final LazyInstance<PlatformType> platformType = LazyInstance.build(PlatformType.class, ZFuctone::getPlatformType);
 
     @Override
     public boolean isProjectExists(@NonNull String name) {

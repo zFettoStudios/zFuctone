@@ -1,0 +1,81 @@
+name: Bug Report / Отчёт об ошибке
+description: Report a bug in zFuctone / Сообщить об ошибке в zFuctone
+title: "[BUG] "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform / Платформа
+      description: Where does the bug happen? / Где происходит ошибка?
+      options:
+        - Bukkit / Spigot
+        - Paper / Purpur
+        - Folia
+        - Velocity
+        - BungeeCord / Waterfall
+        - Hytale
+        - Other (specify below) / Другое (указать ниже)
+    validations:
+      required: true
+  - type: input
+    id: platform_other
+    attributes:
+      label: Other platform (if not in the list above) / Другая платформа (если её нет в списке выше)
+      description: Write the exact platform name if you chose "Other" above. / Напишите точное название платформы, если выбрали «Другое» выше.
+      placeholder: e.g. Sponge custom fork, offline-mode build, ... / например, кастомная сборка Sponge, offline-mode сборка, ...
+    validations:
+      required: false
+  - type: input
+    id: server_version
+    attributes:
+      label: Server version / Версия сервера
+      description: "Example: Paper 1.21.11, Velocity 3.4.0 / Пример: Paper 1.21.11, Velocity 3.4.0"
+      placeholder: e.g. Paper 1.21.11 / например, Paper 1.21.11
+    validations:
+      required: true
+  - type: input
+    id: java_version
+    attributes:
+      label: Java version / Версия Java
+      placeholder: e.g. 21 / например, 21
+    validations:
+      required: true
+  - type: input
+    id: plugin_version
+    attributes:
+      label: zFuctone version / Версия zFuctone
+      placeholder: e.g. 0.1.0 or latest build from master / например, 0.1.0 или последняя сборка из master
+    validations:
+      required: true
+  - type: textarea
+    id: what_happened
+    attributes:
+      label: What happened? / Что произошло?
+      description: Describe the bug and what you expected instead. / Опишите ошибку и что вы ожидали вместо этого.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / Шаги для воспроизведения
+      description: "1. ... 2. ... 3. ..."
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / stack traces / Логи / стектрейсы
+      description: Attach a latest.log fragment or server console output. Remove tokens, passwords and server IPs if needed. / Приложите фрагмент latest.log или вывод консоли сервера. Уберите токены, пароли и IP сервера при необходимости.
+      render: shell
+    validations:
+      required: false
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Checklist / Чеклист
+      options:
+        - label: I am using the latest build of zFuctone / Я использую последнюю сборку zFuctone
+          required: true
+        - label: I have removed secrets (tokens, passwords, IPs) from the logs above / Я убрал секреты (токены, пароли, IP) из логов выше
+          required: true

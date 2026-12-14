@@ -22,7 +22,7 @@ import com.zfettostudios.zfuctone.provider.RenderProvider;
 import com.zfettostudios.zfuctone.resolver.ReflectionResolver;
 import com.zfettostudios.zfuctone.scheduler.TaskScheduler;
 import com.zfettostudios.zfuctone.service.PlatformPlayerService;
-import org.jspecify.annotations.NonNull;
+import com.zfettostudios.zfuctone.annotation.NonNull;
 
 public interface ZFuctone extends Toggleable<ZFuctone> {
     @NonNull <L> L getLoader(Class<L> loaderClass);

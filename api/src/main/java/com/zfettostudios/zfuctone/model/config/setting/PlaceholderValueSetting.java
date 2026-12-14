@@ -5,17 +5,22 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.experimental.Accessors;
 
-import com.zfettostudios.zfuctone.model.value.string.ValueString;
+import com.zfettostudios.zfuctone.model.value.text.ValueString;
+import com.zfettostudios.zfuctone.annotation.NonNull;
 
-@Getter
-@Setter
+import static java.util.Objects.requireNonNull;
+
+@Getter(onMethod_ = @NonNull)
+@Setter(onMethod_ = @NonNull, onParam_ = @NonNull)
 @NoArgsConstructor
 @Accessors(fluent = true)
 public class PlaceholderValueSetting implements EnableSetting {
     private Boolean enable;
     private ValueString value;
 
-    public PlaceholderValueSetting(ValueString value) {
+    public PlaceholderValueSetting(@NonNull ValueString value) {
+        requireNonNull(value, "value");
+
         this.enable = true;
         this.value = value;
     }

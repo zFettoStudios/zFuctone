@@ -1,12 +1,12 @@
 package com.zfettostudios.zfuctone.factory;
 
-import com.zfettostudios.zfuctone.model.context.PlaceholderContext;
-import com.zfettostudios.zfuctone.model.context.PlaceholderContextImpl;
-import com.zfettostudios.zfuctone.model.value.string.ValueString;
-import com.zfettostudios.zfuctone.model.value.string.ValueStringImpl;
+import com.zfettostudios.zfuctone.model.context.FormattingContext;
+import com.zfettostudios.zfuctone.model.context.FormattingContextImpl;
+import com.zfettostudios.zfuctone.model.value.text.ValueString;
+import com.zfettostudios.zfuctone.model.value.text.ValueStringImpl;
 import com.zfettostudios.zfuctone.module.integration.IntegrationHook;
 import com.zfettostudios.zfuctone.module.integration.IntegrationHookEmpty;
-import org.jspecify.annotations.NonNull;
+import com.zfettostudios.zfuctone.annotation.NonNull;
 
 import java.util.List;
 
@@ -16,13 +16,8 @@ public class ModelFactoryImpl implements ModelFactory {
     private final IntegrationHookEmpty emptyIntegrationHook = new IntegrationHookEmpty();
 
     @Override
-    public @NonNull PlaceholderContext buildPlaceholderContext() {
-        return new PlaceholderContextImpl();
-    }
-
-    @Override
-    public @NonNull PlaceholderContext buildPlaceholderContext(@NonNull String rawtext) {
-        return new PlaceholderContextImpl(requireNonNull(rawtext, "rawtext"));
+    public @NonNull FormattingContext buildFormattingContext() {
+        return new FormattingContextImpl();
     }
 
     @Override
