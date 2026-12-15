@@ -1,4 +1,4 @@
-package com.zfettostudios.zfuctone.formatter.format;
+package com.zfettostudios.zfuctone.formatting.format;
 
 public enum TextDecoration {
     OBFUSCATED,

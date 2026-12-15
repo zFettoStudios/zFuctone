@@ -9,7 +9,7 @@ import com.zfettostudios.zfuctone.annotation.Nullable;
 
 import java.util.UUID;
 
-public interface FloodgateModule extends IntegrationModule<FloodgateModule> {
+public interface FloodgateModule extends IntegrationModule {
     @NonNull PlayerEdition getEdition(@NonNull UUID uuid);
     @Nullable String getDisplayEdition(@NonNull PlatformPlayer player);
     @Nullable String getVersion(@NonNull UUID uuid);

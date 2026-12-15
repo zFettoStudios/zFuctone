@@ -1,9 +1,10 @@
-package com.zfettostudios.zfuctone.formatter;
+package com.zfettostudios.zfuctone.formatting;
 
 import com.zfettostudios.zfuctone.model.context.FormattingContext;
 import com.zfettostudios.zfuctone.annotation.NonNull;
 import com.zfettostudios.zfuctone.model.value.text.Component;
 
 public interface TextFormatter {
-    @NonNull Component formatting(@NonNull FormattingContext context);
+    @NonNull Component format(@NonNull FormattingContext context);
+    @NonNull String formatOnlyPlaceholders(@NonNull FormattingContext context);
 }

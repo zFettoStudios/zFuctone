@@ -19,7 +19,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.Consumer;
 
-import static java.util.Objects.requireNonNull;
+import static com.zfettostudios.zfuctone.util.Utils.requireNonNull;
 
 @Getter
 @Accessors(fluent = true)

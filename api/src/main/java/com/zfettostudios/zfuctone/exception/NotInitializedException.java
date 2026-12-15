@@ -3,7 +3,7 @@ package com.zfettostudios.zfuctone.exception;
 import com.zfettostudios.zfuctone.util.Utils;
 import com.zfettostudios.zfuctone.annotation.NonNull;
 
-import static java.util.Objects.requireNonNull;
+import static com.zfettostudios.zfuctone.util.Utils.requireNonNull;
 
 public class NotInitializedException extends RuntimeException {
 

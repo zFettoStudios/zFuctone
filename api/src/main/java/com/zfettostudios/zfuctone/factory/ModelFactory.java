@@ -1,7 +1,7 @@
 package com.zfettostudios.zfuctone.factory;
 
 import com.zfettostudios.zfuctone.annotation.Nullable;
-import com.zfettostudios.zfuctone.formatter.resolver.TagResolver;
+import com.zfettostudios.zfuctone.formatting.resolver.TagResolver;
 import com.zfettostudios.zfuctone.model.context.FormattingContext;
 import com.zfettostudios.zfuctone.model.value.text.Component;
 import com.zfettostudios.zfuctone.model.value.text.ValueString;

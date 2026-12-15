@@ -3,6 +3,7 @@ package com.zfettostudios.zfuctone.provider;
 import lombok.Getter;
 import lombok.experimental.Accessors;
 
+import com.zfettostudios.zfuctone.platform.GameComponents;
 import com.zfettostudios.zfuctone.platform.render.ActionBarRender;
 import com.zfettostudios.zfuctone.platform.render.BossBarRender;
 import com.zfettostudios.zfuctone.platform.render.BrandRender;
@@ -24,7 +25,7 @@ import com.zfettostudios.zfuctone.platform.render.ToastRender;
 
 @Getter
 @Accessors(fluent = true)
-public class MinecraftRenderProvider implements RenderProvider {
+public class MinecraftGameComponents implements GameComponents {
     private final ChatRender chatRender = new MinecraftChatRender();
     private final ActionBarRender actionBarRender = new MinecraftActionBarRender();
     private final BossBarRender bossBarRender = new MinecraftBossBarRender();

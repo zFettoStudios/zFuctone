@@ -5,6 +5,7 @@ import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.Accessors;
 
+import com.zfettostudios.zfuctone.model.constant.type.LifecycleType;
 import com.zfettostudios.zfuctone.model.value.text.ValueString;
 import com.zfettostudios.zfuctone.annotation.NonNull;
 
@@ -24,11 +25,5 @@ public class CoreComponentAction implements Action {
         FILE,
         COMMAND,
         MODULE
-    }
-
-    public enum LifecycleType {
-        RELOAD,
-        ENABLE,
-        DISABLE
     }
 }

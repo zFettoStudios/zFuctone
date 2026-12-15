@@ -11,7 +11,7 @@ import com.zfettostudios.zfuctone.annotation.NonNull;
 
 import java.util.function.Function;
 
-public abstract class StandardPlaceholderModuleImpl<T> extends ExtendedModule<T> {
+public abstract class StandardPlaceholderModuleImpl<T> extends ExtendedModule {
     @Override
     public @NonNull PlaceholderConfig.Standard config() {
         return ZFuctoneProvider.get().fileFacade().placeholder().standard();

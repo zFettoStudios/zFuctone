@@ -13,7 +13,7 @@ import com.zfettostudios.zfuctone.annotation.Nullable;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
-import static java.util.Objects.requireNonNull;
+import static com.zfettostudios.zfuctone.util.Utils.requireNonNull;
 
 @Getter(onMethod_ = {@JsonAnyGetter})
 @Accessors(fluent = true)
@@ -33,15 +33,10 @@ public class PermissionConfig {
     }
 
     public @Nullable Object get(@NonNull String path) {
-        requireNonNull(path, "path");
-
         return Utils.get(path, values);
     }
 
-    public PermissionConfig set(@NonNull String path, @NonNull Object value) {
-        requireNonNull(path, "path");
-        requireNonNull(value, "value");
-
+    public @NonNull PermissionConfig set(@NonNull String path, @NonNull Object value) {
         Utils.set(path, value, values);
 
         return this;

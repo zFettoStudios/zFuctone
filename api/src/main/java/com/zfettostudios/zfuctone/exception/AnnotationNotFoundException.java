@@ -5,7 +5,7 @@ import com.zfettostudios.zfuctone.annotation.NonNull;
 
 import java.lang.annotation.Annotation;
 
-import static java.util.Objects.requireNonNull;
+import static com.zfettostudios.zfuctone.util.Utils.requireNonNull;
 
 public class AnnotationNotFoundException extends RuntimeException {
 

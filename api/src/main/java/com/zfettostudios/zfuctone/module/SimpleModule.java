@@ -2,14 +2,13 @@ package com.zfettostudios.zfuctone.module;
 
 import com.zfettostudios.zfuctone.ZFuctone;
 import com.zfettostudios.zfuctone.model.constant.type.EventType;
-import com.zfettostudios.zfuctone.model.event.lifecycle.module.ModuleDisableEvent;
-import com.zfettostudios.zfuctone.model.event.lifecycle.module.ModuleEnableEvent;
-import com.zfettostudios.zfuctone.model.event.lifecycle.module.ModuleReloadEvent;
+import com.zfettostudios.zfuctone.model.constant.type.LifecycleType;
+import com.zfettostudios.zfuctone.model.event.lifecycle.ModuleLifecycleEvent;
 import com.zfettostudios.zfuctone.platform.registry.ListenerRegistry;
 import com.zfettostudios.zfuctone.util.lazy.LazyInstance;
 import com.zfettostudios.zfuctone.annotation.NonNull;
 
-public abstract class SimpleModule<T> implements Module<T> {
+public abstract class SimpleModule implements Module {
     protected static final LazyInstance<ListenerRegistry> listenerRegistry = LazyInstance.build(ListenerRegistry.class,
         ZFuctone::listenerRegistry);
 
@@ -24,36 +23,42 @@ public abstract class SimpleModule<T> implements Module<T> {
     }
 
     @Override
-    public @NonNull T enable() {
-        listenerRegistry.get().run(ModuleEnableEvent.class, new ModuleEnableEvent(this, moduleClass(), EventType.START));
+    public @NonNull SimpleModule enable() {
+        listenerRegistry.get().run(ModuleLifecycleEvent.class,
+            new ModuleLifecycleEvent(this, EventType.START, LifecycleType.ENABLE));
 
         onEnable();
 
-        listenerRegistry.get().run(ModuleEnableEvent.class, new ModuleEnableEvent(this, moduleClass(), EventType.END));
+        listenerRegistry.get().run(ModuleLifecycleEvent.class,
+            new ModuleLifecycleEvent(this, EventType.END, LifecycleType.ENABLE));
 
-        return get();
+        return this;
     }
 
     @Override
-    public @NonNull T disable() {
-        listenerRegistry.get().run(ModuleDisableEvent.class, new ModuleDisableEvent(this, moduleClass(), EventType.START));
+    public @NonNull SimpleModule disable() {
+        listenerRegistry.get().run(ModuleLifecycleEvent.class,
+            new ModuleLifecycleEvent(this, EventType.START, LifecycleType.DISABLE));
 
         onDisable();
 
-        listenerRegistry.get().run(ModuleDisableEvent.class, new ModuleDisableEvent(this, moduleClass(), EventType.END));
+        listenerRegistry.get().run(ModuleLifecycleEvent.class,
+            new ModuleLifecycleEvent(this, EventType.END, LifecycleType.DISABLE));
 
-        return get();
+        return this;
     }
 
     @Override
-    public @NonNull T reload() {
-        listenerRegistry.get().run(ModuleReloadEvent.class, new ModuleReloadEvent(this, moduleClass(), EventType.START));
+    public @NonNull SimpleModule reload() {
+        listenerRegistry.get().run(ModuleLifecycleEvent.class,
+            new ModuleLifecycleEvent(this, EventType.START, LifecycleType.RELOAD));
 
         onReload();
 
-        listenerRegistry.get().run(ModuleReloadEvent.class, new ModuleReloadEvent(this, moduleClass(), EventType.END));
+        listenerRegistry.get().run(ModuleLifecycleEvent.class,
+            new ModuleLifecycleEvent(this, EventType.END, LifecycleType.RELOAD));
 
-        return get();
+        return this;
     }
 
     protected void onEnable() {

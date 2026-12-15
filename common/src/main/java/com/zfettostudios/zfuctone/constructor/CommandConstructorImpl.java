@@ -10,7 +10,6 @@ import com.zfettostudios.zfuctone.model.constant.context.ContextKey;
 import com.zfettostudios.zfuctone.model.constant.context.ContextType;
 import com.zfettostudios.zfuctone.model.context.FormattingContext;
 import com.zfettostudios.zfuctone.model.value.command.CommandValue;
-import com.zfettostudios.zfuctone.model.value.command.PermissionCommand;
 import com.zfettostudios.zfuctone.model.value.command.sub.SubCommand;
 import com.zfettostudios.zfuctone.model.value.command.sub.SubCommands;
 import com.zfettostudios.zfuctone.platform.cloud.parser.PlayerParser;
@@ -33,7 +32,6 @@ import org.incendo.cloud.parser.standard.IntegerParser;
 import org.incendo.cloud.parser.standard.LongParser;
 import org.incendo.cloud.parser.standard.StringParser;
 import org.incendo.cloud.parser.standard.UUIDParser;
-import org.incendo.cloud.context.CommandContext;
 
 import java.util.Collections;
 import java.util.IdentityHashMap;
@@ -42,7 +40,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.CopyOnWriteArrayList;
 
-import static java.util.Objects.requireNonNull;
+import static com.zfettostudios.zfuctone.util.Utils.requireNonNull;
 
 public class CommandConstructorImpl implements CommandConstructor {
     private final LazyInstance<CommandRegistry> commandRegistry = LazyInstance.build(CommandRegistry.class,
@@ -86,11 +84,8 @@ public class CommandConstructorImpl implements CommandConstructor {
     }
 
     private void registerCommand(CommandValue command, List<String> aliases) {
-        requireNonNull(command, "command");
-        requireNonNull(aliases, "aliases");
-
         String name = aliases.getFirst();
-        List<String> tail = Utils.tailAfterFirst(aliases);
+        String[] tail = Utils.tailAfter(aliases, 0);
 
         boolean hasDescription = command.description() != null && !command.description().isEmpty();
 
@@ -98,11 +93,8 @@ public class CommandConstructorImpl implements CommandConstructor {
 
         commandRegistry.get().register(CommandConstructor.class, manager -> {
             Command.Builder<PlatformPlayer> builder = hasDescription
-                ? manager.commandBuilder(name, Description.description(command.description()),
-                tail.toArray(new String[0]))
-
-                : manager.commandBuilder(name, tail.toArray(new String[0]));
-
+                ? manager.commandBuilder(name, Description.description(command.description()), tail)
+                : manager.commandBuilder(name, tail);
 
             registerSubCommands(manager, builder, command, command.subCommands());
 
@@ -115,9 +107,18 @@ public class CommandConstructorImpl implements CommandConstructor {
         return builder.handler(context -> {
             PlatformPlayer sender = context.sender();
 
-            FormattingContext formattingContext = buildCommandContext(command, sender, context);
+            FormattingContext formattingContext = FormattingContext.build();
 
-            if (isPermissionAbsent(sender, command.permission())) {
+            formattingContext.setType(ContextType.COMMAND);
+            formattingContext.setSender(sender);
+            formattingContext.set(ContextKey.COMMAND_VALUE, command);
+            formattingContext.set(ContextKey.COMMAND_CONTEXT, context);
+
+            boolean isPermissionAbsent = command.permission() != null && command.permission().name() != null
+                && !command.permission().name().isEmpty() && !command.permission().enable()
+                && !sender.hasPermission(command.permission().name());
+
+            if (isPermissionAbsent) {
                 if (command.permission().actionsInAbsence() != null)
                     actionsHandler.get().process(command.permission().actionsInAbsence(), formattingContext);
 
@@ -126,25 +127,6 @@ public class CommandConstructorImpl implements CommandConstructor {
 
             if (command.actions() != null) actionsHandler.get().process(command.actions(), formattingContext);
         });
-    }
-
-    private FormattingContext buildCommandContext(CommandValue command, PlatformPlayer sender,
-                                                  CommandContext<PlatformPlayer> context) {
-        FormattingContext formattingContext = FormattingContext.build();
-
-        formattingContext.setType(ContextType.COMMAND);
-        formattingContext.set(ContextKey.COMMAND_VALUE, command);
-        formattingContext.setSender(sender);
-        formattingContext.set(ContextKey.COMMAND_CONTEXT, context);
-
-        return formattingContext;
-    }
-
-    private boolean isPermissionAbsent(PlatformPlayer sender, PermissionCommand permission) {
-        if (permission == null || permission.name() == null
-            || permission.name().isEmpty() || !permission.enable()) return false;
-
-        return !sender.hasPermission(permission.name());
     }
 
     @Override
@@ -168,15 +150,15 @@ public class CommandConstructorImpl implements CommandConstructor {
             if (aliases == null || aliases.isEmpty()) continue;
 
             String name = aliases.getFirst();
-            List<String> tail = Utils.tailAfterFirst(aliases);
+            String[] tail = Utils.tailAfter(aliases, 0);
 
             Command.Builder<PlatformPlayer> builder;
 
             if (sub.isInput()) builder = applyArgument(parent, sub);
             else {
                 builder = sub.description() != null && !sub.description().isEmpty()
-                    ? parent.literal(name, Description.description(sub.description()), tail.toArray(new String[0]))
-                    : parent.literal(name, tail.toArray(new String[0]));
+                    ? parent.literal(name, Description.description(sub.description()), tail)
+                    : parent.literal(name, tail);
             }
 
             if (builder == null) continue;

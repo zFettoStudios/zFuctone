@@ -11,7 +11,7 @@ import java.util.concurrent.CompletableFuture;
 import lombok.RequiredArgsConstructor;
 import com.zfettostudios.zfuctone.annotation.NonNull;
 
-import static java.util.Objects.requireNonNull;
+import static com.zfettostudios.zfuctone.util.Utils.requireNonNull;
 
 @RequiredArgsConstructor
 public class FileWriterImpl implements FileWriter {

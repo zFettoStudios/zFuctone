@@ -14,7 +14,7 @@ import com.zfettostudios.zfuctone.model.event.Event;
 @Setter(onMethod_ = @NonNull, onParam_ = @NonNull)
 @Accessors(fluent = true)
 @RequiredArgsConstructor
-public class MessageFormatterEvent implements Event<MessageFormatterEvent> {
+public class MessageFormatterEvent implements Event {
     private final EventType type;
     private final FormattingContext context;
     private boolean cancelled = false;

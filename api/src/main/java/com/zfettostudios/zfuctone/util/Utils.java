@@ -4,6 +4,7 @@ import com.zfettostudios.zfuctone.ZFuctone;
 import com.zfettostudios.zfuctone.annotation.config.FilePath;
 import com.zfettostudios.zfuctone.annotation.config.LocaleName;
 import com.zfettostudios.zfuctone.exception.AnnotationNotFoundException;
+import com.zfettostudios.zfuctone.model.constant.EmptyArraysConstant;
 import com.zfettostudios.zfuctone.model.constant.ValueConstant;
 import com.zfettostudios.zfuctone.resolver.ReflectionResolver;
 import com.zfettostudios.zfuctone.util.lazy.LazyInstance;
@@ -17,25 +18,30 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
-import static java.util.Objects.requireNonNull;
-
 @UtilityClass
 public class Utils {
     private final LazyInstance<ReflectionResolver> reflectionResolver = LazyInstance.build(ReflectionResolver.class,
         ZFuctone::reflectionResolver);
 
-    public @NonNull List<String> tailAfterFirst(List<String> aliases) {
+    public <T> @NonNull T requireNonNull(@Nullable T object, @NonNull String name) {
+        if (name == null) throw new NullPointerException("argument name was passed as null");
+        if (object == null) throw new NullPointerException(format("argument {} was passed as null", name));
+
+        return object;
+    }
+
+    public @NonNull String[] tailAfter(@NonNull List<String> aliases, int index) {
         requireNonNull(aliases, "aliases");
+        if (index < 0) throw new IndexOutOfBoundsException("index: " + index);
 
+        int start = index + 1;
         int size = aliases.size();
-        if (size <= 1) return List.of();
+        if (size <= start) return new String[0];
 
-        if (size == 2) return List.of(aliases.get(1));
+        String[] slice = new String[size - start];
+        for (int i = start; i < size; i++) slice[i - start] = aliases.get(i);
 
-        String[] slice = new String[size - 1];
-        for (int i = 1; i < size; i++) slice[i - 1] = aliases.get(i);
-
-        return List.of(slice);
+        return slice;
     }
 
     public @NonNull String format(@NonNull String format, @NonNull Object... arguments) {
@@ -83,7 +89,7 @@ public class Utils {
         requireNonNull(path, "path");
 
         int length = path.length();
-        if (length == 0) return ValueConstant.EMPTY_ARRAY_STRING;
+        if (length == 0) return EmptyArraysConstant.STRING;
 
         if (path.indexOf('[') < 0) return splitByDotFast(path, length);
 
@@ -122,7 +128,7 @@ public class Utils {
 
         if (start < length) result = append(result, size++, path.substring(start, length));
 
-        return size == 0 ? ValueConstant.EMPTY_ARRAY_STRING
+        return size == 0 ? EmptyArraysConstant.STRING
             : (size == result.length ? result : Arrays.copyOf(result, size));
     }
 
@@ -143,7 +149,7 @@ public class Utils {
 
         if (start < length) result = append(result, size++, path.substring(start, length));
 
-        return size == 0 ? ValueConstant.EMPTY_ARRAY_STRING
+        return size == 0 ? EmptyArraysConstant.STRING
             : (size == result.length ? result : Arrays.copyOf(result, size));
     }
 

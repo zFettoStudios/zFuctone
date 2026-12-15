@@ -23,7 +23,7 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Function;
 
-public class CustomPlaceholderModuleImpl extends ExtendedModule<CustomPlaceholderModule> implements CustomPlaceholderModule {
+public class CustomPlaceholderModuleImpl extends ExtendedModule implements CustomPlaceholderModule {
     private static final ThreadLocal<Set<String>> RESOLVING = ThreadLocal.withInitial(LinkedHashSet::new);
     private static final Set<String> REPORTED_CYCLES = ConcurrentHashMap.newKeySet();
 

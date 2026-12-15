@@ -13,10 +13,10 @@ import com.zfettostudios.zfuctone.annotation.NonNull;
 
 import java.util.UUID;
 
-import static java.util.Objects.requireNonNull;
+import static com.zfettostudios.zfuctone.util.Utils.requireNonNull;
 
 @RequiredArgsConstructor
-public class GeyserModuleImpl extends IntegrationModuleImpl<GeyserModule> implements GeyserModule {
+public class GeyserModuleImpl extends IntegrationModuleImpl implements GeyserModule {
     @Override
     public @NonNull String getName() {
         return "Geyser";

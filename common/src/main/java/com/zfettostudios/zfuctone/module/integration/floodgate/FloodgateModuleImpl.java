@@ -19,9 +19,9 @@ import com.zfettostudios.zfuctone.annotation.Nullable;
 
 import java.util.UUID;
 
-import static java.util.Objects.requireNonNull;
+import static com.zfettostudios.zfuctone.util.Utils.requireNonNull;
 
-public class FloodgateModuleImpl extends IntegrationModuleImpl<FloodgateModule> implements FloodgateModule {
+public class FloodgateModuleImpl extends IntegrationModuleImpl implements FloodgateModule {
     private final LazyInstance<GeyserModule> geyser = LazyInstance.build(GeyserModule.class,
         zfuctone -> zfuctone.moduleController().get(GeyserModule.class));
     private final LazyInstance<FileFacade> fileFacade = LazyInstance.build(FileFacade.class,

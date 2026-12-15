@@ -4,7 +4,7 @@ import com.zfettostudios.zfuctone.module.Module;
 import com.zfettostudios.zfuctone.model.constant.BuildConstant;
 import com.zfettostudios.zfuctone.annotation.NonNull;
 
-public class ProjectPlaceholderModuleImpl extends StandardPlaceholderModuleImpl<ProjectPlaceholderModule> implements ProjectPlaceholderModule {
+public class ProjectPlaceholderModuleImpl extends StandardPlaceholderModuleImpl implements ProjectPlaceholderModule {
     @Override
     public @NonNull ProjectPlaceholderModule get() {
         return this;

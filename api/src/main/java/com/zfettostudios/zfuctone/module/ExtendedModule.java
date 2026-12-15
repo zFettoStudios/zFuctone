@@ -2,16 +2,15 @@ package com.zfettostudios.zfuctone.module;
 
 import com.zfettostudios.zfuctone.ZFuctone;
 import com.zfettostudios.zfuctone.model.constant.type.EventType;
-import com.zfettostudios.zfuctone.model.event.lifecycle.module.ModuleDisableEvent;
-import com.zfettostudios.zfuctone.model.event.lifecycle.module.ModuleEnableEvent;
-import com.zfettostudios.zfuctone.model.event.lifecycle.module.ModuleReloadEvent;
+import com.zfettostudios.zfuctone.model.constant.type.LifecycleType;
+import com.zfettostudios.zfuctone.model.event.lifecycle.ModuleLifecycleEvent;
 import com.zfettostudios.zfuctone.platform.registry.CommandRegistry;
 import com.zfettostudios.zfuctone.platform.registry.PermissionRegistry;
 import com.zfettostudios.zfuctone.platform.registry.PlaceholderRegistry;
 import com.zfettostudios.zfuctone.util.lazy.LazyInstance;
 import com.zfettostudios.zfuctone.annotation.NonNull;
 
-public abstract class ExtendedModule<T> extends SimpleModule<T> {
+public abstract class ExtendedModule extends SimpleModule {
     protected static final LazyInstance<PermissionRegistry> permissionRegistry = LazyInstance.build(PermissionRegistry.class,
         ZFuctone::permissionRegistry);
     protected static final LazyInstance<PlaceholderRegistry> placeholderRegistry = LazyInstance.build(PlaceholderRegistry.class,
@@ -20,8 +19,9 @@ public abstract class ExtendedModule<T> extends SimpleModule<T> {
         ZFuctone::commandRegistry);
 
     @Override
-    public @NonNull T enable() {
-        listenerRegistry.get().run(ModuleEnableEvent.class, new ModuleEnableEvent(this, moduleClass(), EventType.START));
+    public @NonNull ExtendedModule enable() {
+        listenerRegistry.get().run(ModuleLifecycleEvent.class,
+            new ModuleLifecycleEvent(this, EventType.START, LifecycleType.ENABLE));
 
         if (isEnable()) {
             onEnable();
@@ -30,38 +30,42 @@ public abstract class ExtendedModule<T> extends SimpleModule<T> {
             registerListeners();
         }
 
-        listenerRegistry.get().run(ModuleEnableEvent.class, new ModuleEnableEvent(this, moduleClass(), EventType.END));
+        listenerRegistry.get().run(ModuleLifecycleEvent.class,
+            new ModuleLifecycleEvent(this, EventType.END, LifecycleType.ENABLE));
 
-        return get();
+        return this;
     }
 
     @Override
-    public @NonNull T disable() {
-        listenerRegistry.get().run(ModuleDisableEvent.class, new ModuleDisableEvent(this, moduleClass(), EventType.START));
+    public @NonNull ExtendedModule disable() {
+        listenerRegistry.get().run(ModuleLifecycleEvent.class,
+            new ModuleLifecycleEvent(this, EventType.START, LifecycleType.DISABLE));
 
         onDisable();
 
         unregisterAll();
         unregisterListeners();
 
-        listenerRegistry.get().run(ModuleDisableEvent.class, new ModuleDisableEvent(this, moduleClass(), EventType.END));
+        listenerRegistry.get().run(ModuleLifecycleEvent.class,
+            new ModuleLifecycleEvent(this, EventType.END, LifecycleType.DISABLE));
 
-        return get();
+        return this;
     }
 
     @Override
-    public @NonNull T reload() {
-        listenerRegistry.get().run(ModuleReloadEvent.class, new ModuleReloadEvent(this, moduleClass(), EventType.START));
-
+    public @NonNull ExtendedModule reload() {
+        listenerRegistry.get().run(ModuleLifecycleEvent.class,
+            new ModuleLifecycleEvent(this, EventType.START, LifecycleType.RELOAD));
         unregisterAll();
 
         onReload();
 
         if (isEnable()) registerAll();
 
-        listenerRegistry.get().run(ModuleReloadEvent.class, new ModuleReloadEvent(this, moduleClass(), EventType.END));
+        listenerRegistry.get().run(ModuleLifecycleEvent.class,
+            new ModuleLifecycleEvent(this, EventType.END, LifecycleType.RELOAD));
 
-        return get();
+        return this;
     }
 
     private void registerAll() {

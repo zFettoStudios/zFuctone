@@ -18,7 +18,7 @@ import tools.jackson.dataformat.yaml.YAMLMapper;
 import java.nio.file.Path;
 import java.util.Map;
 
-public interface FileFacade extends Reloadable<FileFacade> {
+public interface FileFacade extends Reloadable {
     @NonNull Path dataDirectoryPath();
     @NonNull Path localizationsPath();
     @NonNull Path commandsPath();

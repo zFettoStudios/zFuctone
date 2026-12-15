@@ -8,22 +8,21 @@ import com.zfettostudios.zfuctone.model.value.destination.HeadText;
 import com.zfettostudios.zfuctone.model.value.destination.ScreenText;
 import com.zfettostudios.zfuctone.model.value.destination.Times;
 import com.zfettostudios.zfuctone.model.value.destination.Toast;
+import com.zfettostudios.zfuctone.model.value.text.Component;
 import com.zfettostudios.zfuctone.model.value.text.ValueString;
 import com.zfettostudios.zfuctone.provider.FactoryProvider;
-import net.kyori.adventure.text.Component;
 import com.zfettostudios.zfuctone.annotation.NonNull;
 import com.zfettostudios.zfuctone.annotation.Nullable;
 
 import java.util.UUID;
 
 public interface PlatformPlayer {
-
     static @Nullable PlatformPlayer build(@NonNull UUID uuid) {
-        return FactoryProvider.playerFactory().build(uuid);
+        return FactoryProvider.generalFactory().buildPlatformPlayer(uuid);
     }
 
     static @Nullable PlatformPlayer build(@NonNull Object rawPlayer) {
-        return FactoryProvider.playerFactory().build(rawPlayer);
+        return FactoryProvider.generalFactory().buildPlatformPlayer(rawPlayer);
     }
 
     int getEntityId();
@@ -91,7 +90,4 @@ public interface PlatformPlayer {
     @NonNull PlatformPlayer takePermission(@NonNull ValueString permission);
 
     boolean isPlayer();
-
-    @NonNull String getTabHeader();
-    @NonNull String getTabFooter();
 }

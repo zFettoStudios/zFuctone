@@ -4,16 +4,16 @@ import com.alessiodp.libby.Library;
 import com.alessiodp.libby.RepositoryResolutionMode;
 import com.alessiodp.libby.classloader.IsolatedClassLoader;
 import com.alessiodp.libby.relocation.Relocation;
+import com.zfettostudios.zfuctone.annotation.Nullable;
 import com.zfettostudios.zfuctone.model.lifecycle.Toggleable;
 import com.zfettostudios.zfuctone.annotation.NonNull;
 
 import java.io.InputStream;
 import java.nio.file.Path;
 import java.util.Collection;
-import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 
-public interface LibraryManager extends Toggleable<LibraryManager> {
+public interface LibraryManager extends Toggleable {
 
     @NonNull Path directoryPath();
 
@@ -22,9 +22,7 @@ public interface LibraryManager extends Toggleable<LibraryManager> {
     @NonNull LibraryManager addRepository(@NonNull String repository);
 
     @NonNull LibraryManager addMavenLocal();
-
     @NonNull LibraryManager addMavenCentral();
-
     @NonNull LibraryManager addJitPack();
 
     @NonNull RepositoryResolutionMode repositoryResolutionMode();
@@ -32,7 +30,7 @@ public interface LibraryManager extends Toggleable<LibraryManager> {
 
     @NonNull Collection<String> resolveLibrary(@NonNull Library library);
 
-    @NonNull Path relocate(@NonNull Path path, @NonNull String relativeOutput,
+    @NonNull LibraryManager relocate(@NonNull Path path, @NonNull String relativeOutput,
                            @NonNull Collection<Relocation> relocations);
 
     @NonNull CompletableFuture<Path> downloadAsync(@NonNull Library library);
@@ -42,7 +40,7 @@ public interface LibraryManager extends Toggleable<LibraryManager> {
 
     @NonNull IsolatedClassLoader isolatedClassLoader();
 
-    @NonNull Optional<IsolatedClassLoader> isolatedClassLoader(@NonNull String loaderId);
+    @Nullable IsolatedClassLoader isolatedClassLoader(@NonNull String loaderId);
 
     @NonNull LibraryManager configureFromJSON(@NonNull InputStream json);
 

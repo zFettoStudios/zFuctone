@@ -15,25 +15,23 @@ public interface FormattingContext {
         return FactoryProvider.modelFactory().buildFormattingContext();
     }
 
-    @NonNull <T> T set(@NonNull ContextKey key, @NonNull T value);
+    @NonNull FormattingContext set(@NonNull ContextKey key, @NonNull Object value);
 
     @Nullable <T> T get(@NonNull ContextKey key, @NonNull Class<T> target);
 
     @Nullable Object get(@NonNull ContextKey key);
 
-    @Nullable <T> T remove(@NonNull ContextKey key, @NonNull Class<T> target);
+    @Nullable FormattingContext remove(@NonNull ContextKey key);
 
-    @Nullable Object remove(@NonNull ContextKey key);
-
-    @NonNull PlatformPlayer setSender(@NonNull PlatformPlayer sender);
+    @NonNull FormattingContext setSender(@NonNull PlatformPlayer sender);
 
     @Nullable PlatformPlayer getSender();
 
-    @NonNull PlatformPlayer setRecipient(@NonNull PlatformPlayer recipient);
+    @NonNull FormattingContext setRecipient(@NonNull PlatformPlayer recipient);
 
     @Nullable PlatformPlayer getRecipient();
 
-    @NonNull ValueString setRawText(@NonNull ValueString rawText);
+    @NonNull FormattingContext setRawText(@NonNull ValueString rawText);
 
     @Nullable ValueString getRawText();
 
@@ -42,4 +40,6 @@ public interface FormattingContext {
     @NonNull ContextType getType();
 
     @NonNull FormattingContext setType(@NonNull ContextType type);
+
+    @NonNull FormattingContext copy();
 }

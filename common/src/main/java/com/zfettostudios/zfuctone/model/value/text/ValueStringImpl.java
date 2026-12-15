@@ -7,7 +7,7 @@ import com.zfettostudios.zfuctone.annotation.Nullable;
 
 import java.util.List;
 
-import static java.util.Objects.requireNonNull;
+import static com.zfettostudios.zfuctone.util.Utils.requireNonNull;
 
 @Getter
 public class ValueStringImpl implements ValueString {

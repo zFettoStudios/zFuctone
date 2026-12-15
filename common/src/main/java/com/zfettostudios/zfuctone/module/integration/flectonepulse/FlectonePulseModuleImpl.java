@@ -12,9 +12,9 @@ import net.flectone.pulse.module.message.quit.QuitModule;
 import net.flectone.pulse.platform.controller.ModuleController;
 import com.zfettostudios.zfuctone.annotation.NonNull;
 
-import static java.util.Objects.requireNonNull;
+import static com.zfettostudios.zfuctone.util.Utils.requireNonNull;
 
-public class FlectonePulseModuleImpl extends IntegrationModuleImpl<FlectonePulseModule> implements FlectonePulseModule {
+public class FlectonePulseModuleImpl extends IntegrationModuleImpl implements FlectonePulseModule {
     @Override
     public String getName() {
         return "FlectonePulse";

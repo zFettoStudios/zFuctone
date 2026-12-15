@@ -12,7 +12,7 @@ import com.zfettostudios.zfuctone.annotation.Nullable;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
-import static java.util.Objects.requireNonNull;
+import static com.zfettostudios.zfuctone.util.Utils.requireNonNull;
 
 @Getter(onMethod_ = {@JsonAnyGetter, @NonNull})
 @Accessors(fluent = true)
@@ -20,6 +20,7 @@ public class Localization {
     private final Map<String, Object> values = new ConcurrentHashMap<>();
 
     public Localization() {
+
     }
 
     @JsonAnySetter
@@ -31,12 +32,10 @@ public class Localization {
     }
 
     public @Nullable Object get(@NonNull String path) {
-        requireNonNull(path, "path");
-
         return Utils.get(path, values);
     }
 
-    public Localization set(@NonNull String path, @NonNull Object value) {
+    public @NonNull Localization set(@NonNull String path, @NonNull Object value) {
         requireNonNull(path, "path");
         requireNonNull(value, "value");
 

@@ -9,7 +9,7 @@ import com.zfettostudios.zfuctone.annotation.Nullable;
 import java.util.List;
 import java.util.UUID;
 
-public interface PlatformPlayerService extends Reloadable<PlatformPlayerService> {
+public interface PlatformPlayerService extends Reloadable {
     @Nullable PlatformPlayer getPlayer(@NonNull UUID uuid);
 
     @Nullable PlatformPlayer getPlayer(@NonNull String nickname);

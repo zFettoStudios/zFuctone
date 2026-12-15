@@ -8,6 +8,8 @@ import com.zfettostudios.zfuctone.annotation.NonNull;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
+import static com.zfettostudios.zfuctone.util.Utils.requireNonNull;
+
 @RequiredArgsConstructor(access = AccessLevel.PRIVATE)
 public class ContextKey {
     private static final Map<String, ContextKey> VALUES = new ConcurrentHashMap<>();
@@ -20,8 +22,8 @@ public class ContextKey {
 
     private final String key;
 
-    public static @NonNull ContextKey of(String key) {
-        return VALUES.computeIfAbsent(key, ContextKey::new);
+    public static @NonNull ContextKey of(@NonNull String key) {
+        return VALUES.computeIfAbsent(requireNonNull(key, "key"), ContextKey::new);
     }
 
     public static @NonNull Map<String, ContextKey> values() {

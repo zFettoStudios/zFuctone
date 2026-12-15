@@ -16,9 +16,9 @@ import com.zfettostudios.zfuctone.annotation.Nullable;
 
 import java.util.UUID;
 
-import static java.util.Objects.requireNonNull;
+import static com.zfettostudios.zfuctone.util.Utils.requireNonNull;
 
-public class ViaVersionModuleImpl extends IntegrationModuleImpl<ViaVersionModule> implements ViaVersionModule {
+public class ViaVersionModuleImpl extends IntegrationModuleImpl implements ViaVersionModule {
     private final LazyInstance<FileFacade> fileFacade = LazyInstance.build(FileFacade.class,
         ZFuctone::fileFacade);
 

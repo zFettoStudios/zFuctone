@@ -16,6 +16,7 @@ public interface Action {
         GIVE_PERMISSION,
         TAKE_PERMISSION,
         SUDO_MESSAGE,
-        CORE_COMPONENT
+        CORE_COMPONENT,
+        CONDITION
     }
 }

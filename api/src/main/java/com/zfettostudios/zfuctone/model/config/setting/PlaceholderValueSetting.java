@@ -8,7 +8,7 @@ import lombok.experimental.Accessors;
 import com.zfettostudios.zfuctone.model.value.text.ValueString;
 import com.zfettostudios.zfuctone.annotation.NonNull;
 
-import static java.util.Objects.requireNonNull;
+import static com.zfettostudios.zfuctone.util.Utils.requireNonNull;
 
 @Getter(onMethod_ = @NonNull)
 @Setter(onMethod_ = @NonNull, onParam_ = @NonNull)

@@ -12,7 +12,7 @@ import com.zfettostudios.zfuctone.annotation.NonNull;
 
 import java.util.function.Function;
 
-import static java.util.Objects.requireNonNull;
+import static com.zfettostudios.zfuctone.util.Utils.requireNonNull;
 
 @RequiredArgsConstructor
 public class GetMessageImpl implements GetMessage {

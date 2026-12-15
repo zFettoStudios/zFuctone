@@ -1,6 +1,7 @@
 package com.zfettostudios.zfuctone.factory;
 
 import com.zfettostudios.zfuctone.ZFuctone;
+import com.zfettostudios.zfuctone.model.value.text.ValueString;
 import com.zfettostudios.zfuctone.util.GetMessage;
 import com.zfettostudios.zfuctone.model.config.localization.Localization;
 import com.zfettostudios.zfuctone.platform.entity.PlatformPlayer;
@@ -16,6 +17,8 @@ public interface UtilFactory {
     <I> @NonNull LazyInstance<I> buildLazyInstance(@NonNull Class<I> type,
                                                    @NonNull Function<@NonNull ZFuctone, @NonNull I> getInstance);
 
-    @NonNull GetMessage buildGetMessageOfPlayer(@NonNull Function<@NonNull PlatformPlayer, @NonNull String> getMessage);
-    @NonNull GetMessage buildGetMessageOfLocalization(@NonNull Function<@NonNull Localization, @NonNull String> getMessage);
+    @NonNull GetMessage buildGetMessageOfPlayer(@NonNull Function<@NonNull PlatformPlayer,
+        @NonNull ValueString> getMessage);
+    @NonNull GetMessage buildGetMessageOfLocalization(@NonNull Function<@NonNull Localization,
+        @NonNull ValueString> getMessage);
 }

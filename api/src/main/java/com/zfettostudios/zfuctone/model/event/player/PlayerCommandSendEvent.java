@@ -15,7 +15,7 @@ import java.util.Collection;
 @Setter(onMethod_ = @NonNull, onParam_ = @NonNull)
 @Accessors(fluent = true)
 @RequiredArgsConstructor
-public class PlayerCommandSendEvent implements Event<PlayerCommandSendEvent> {
+public class PlayerCommandSendEvent implements Event {
     private final PlatformPlayer player;
     private final Collection<String> commands;
     private boolean cancelled = false;

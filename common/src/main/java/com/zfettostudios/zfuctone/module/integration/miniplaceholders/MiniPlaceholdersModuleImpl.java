@@ -16,9 +16,9 @@ import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
 import com.zfettostudios.zfuctone.annotation.NonNull;
 
-import static java.util.Objects.requireNonNull;
+import static com.zfettostudios.zfuctone.util.Utils.requireNonNull;
 
-public class MiniPlaceholdersModuleImpl extends IntegrationModuleImpl<MiniPlaceholdersModule> implements MiniPlaceholdersModule {
+public class MiniPlaceholdersModuleImpl extends IntegrationModuleImpl implements MiniPlaceholdersModule {
     private final IntegrationHook<?> integration;
     private final LazyInstance<TaskScheduler> taskScheduler = LazyInstance.build(TaskScheduler.class,
         ZFuctone::taskScheduler);

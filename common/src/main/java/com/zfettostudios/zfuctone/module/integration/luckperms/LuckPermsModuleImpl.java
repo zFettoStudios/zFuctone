@@ -11,9 +11,9 @@ import com.zfettostudios.zfuctone.annotation.NonNull;
 
 import java.util.UUID;
 
-import static java.util.Objects.requireNonNull;
+import static com.zfettostudios.zfuctone.util.Utils.requireNonNull;
 
-public class LuckPermsModuleImpl extends IntegrationModuleImpl<LuckPermsModule> implements LuckPermsModule {
+public class LuckPermsModuleImpl extends IntegrationModuleImpl implements LuckPermsModule {
     @Override
     public @NonNull LuckPermsModule get() {
         return this;

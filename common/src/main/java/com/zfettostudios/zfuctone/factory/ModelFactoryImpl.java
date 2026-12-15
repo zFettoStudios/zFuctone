@@ -10,7 +10,7 @@ import com.zfettostudios.zfuctone.annotation.NonNull;
 
 import java.util.List;
 
-import static java.util.Objects.requireNonNull;
+import static com.zfettostudios.zfuctone.util.Utils.requireNonNull;
 
 public class ModelFactoryImpl implements ModelFactory {
     private final IntegrationHookEmpty emptyIntegrationHook = new IntegrationHookEmpty();

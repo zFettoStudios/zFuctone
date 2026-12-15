@@ -2,10 +2,10 @@ package com.zfettostudios.zfuctone.model.event;
 
 import com.zfettostudios.zfuctone.annotation.NonNull;
 
-public interface Event<T> {
+public interface Event {
     boolean cancelled();
 
-    @NonNull T cancelled(boolean cancelled);
+    @NonNull Event cancelled(boolean cancelled);
 
     enum Priority {
         LOWEST,

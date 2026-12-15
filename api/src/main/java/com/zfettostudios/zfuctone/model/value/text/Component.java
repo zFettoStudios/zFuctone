@@ -1,8 +1,8 @@
 package com.zfettostudios.zfuctone.model.value.text;
 
 import com.zfettostudios.zfuctone.annotation.NonNull;
-import com.zfettostudios.zfuctone.formatter.format.TextColor;
-import com.zfettostudios.zfuctone.formatter.format.TextDecoration;
+import com.zfettostudios.zfuctone.formatting.format.TextColor;
+import com.zfettostudios.zfuctone.formatting.format.TextDecoration;
 import com.zfettostudios.zfuctone.provider.FactoryProvider;
 
 import java.util.Collection;

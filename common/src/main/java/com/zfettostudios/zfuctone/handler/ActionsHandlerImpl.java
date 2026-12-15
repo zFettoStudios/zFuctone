@@ -2,7 +2,7 @@ package com.zfettostudios.zfuctone.handler;
 
 import com.zfettostudios.zfuctone.ZFuctone;
 import com.zfettostudios.zfuctone.exception.ReloadException;
-import com.zfettostudios.zfuctone.formatter.TextFormatter;
+import com.zfettostudios.zfuctone.formatting.TextFormatter;
 import com.zfettostudios.zfuctone.model.context.FormattingContext;
 import com.zfettostudios.zfuctone.platform.console.Console;
 import com.zfettostudios.zfuctone.model.value.action.Actions;
@@ -32,7 +32,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-import static java.util.Objects.requireNonNull;
+import static com.zfettostudios.zfuctone.util.Utils.requireNonNull;
 
 public class ActionsHandlerImpl implements ActionsHandler {
     private final LazyInstance<PlatformPlayerService> playerService = LazyInstance.build(PlatformPlayerService.class,

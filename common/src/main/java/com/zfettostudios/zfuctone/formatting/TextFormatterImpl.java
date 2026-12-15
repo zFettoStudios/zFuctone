@@ -1,4 +1,4 @@
-package com.zfettostudios.zfuctone.formatter;
+package com.zfettostudios.zfuctone.formatting;
 
 import com.zfettostudios.zfuctone.model.value.text.ValueString;
 import com.zfettostudios.zfuctone.module.integration.miniplaceholders.MiniPlaceholdersModule;
@@ -8,7 +8,7 @@ import com.zfettostudios.zfuctone.util.lazy.LazyInstance;
 import net.kyori.adventure.text.Component;
 import com.zfettostudios.zfuctone.annotation.NonNull;
 
-import static java.util.Objects.requireNonNull;
+import static com.zfettostudios.zfuctone.util.Utils.requireNonNull;
 
 public class TextFormatterImpl implements TextFormatter {
     private final LazyInstance<MiniPlaceholdersModule> miniPlaceholders = LazyInstance.build(MiniPlaceholdersModule.class,

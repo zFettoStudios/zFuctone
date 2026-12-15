@@ -1,4 +1,4 @@
-package com.zfettostudios.zfuctone.formatter.resolver;
+package com.zfettostudios.zfuctone.formatting.resolver;
 
 import com.zfettostudios.zfuctone.annotation.NonNull;
 import com.zfettostudios.zfuctone.annotation.Nullable;

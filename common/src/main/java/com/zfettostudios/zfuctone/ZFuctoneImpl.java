@@ -10,8 +10,8 @@ import com.zfettostudios.zfuctone.dispatcher.MessageDispatcher;
 import com.zfettostudios.zfuctone.dispatcher.MessageDispatcherImpl;
 import com.zfettostudios.zfuctone.file.FileFacade;
 import com.zfettostudios.zfuctone.file.FileFacadeImpl;
-import com.zfettostudios.zfuctone.formatter.TextFormatter;
-import com.zfettostudios.zfuctone.formatter.TextFormatterImpl;
+import com.zfettostudios.zfuctone.formatting.TextFormatter;
+import com.zfettostudios.zfuctone.formatting.TextFormatterImpl;
 import com.zfettostudios.zfuctone.handler.ActionsHandler;
 import com.zfettostudios.zfuctone.handler.ActionsHandlerImpl;
 import com.zfettostudios.zfuctone.platform.console.ConsoleImpl;
@@ -52,7 +52,7 @@ import com.zfettostudios.zfuctone.platform.registry.ListenerRegistryImpl;
 import com.zfettostudios.zfuctone.platform.registry.PermissionRegistry;
 import com.zfettostudios.zfuctone.platform.registry.PlaceholderRegistry;
 import com.zfettostudios.zfuctone.platform.registry.PlaceholderRegistryImpl;
-import com.zfettostudios.zfuctone.provider.RenderProvider;
+import com.zfettostudios.zfuctone.platform.GameComponents;
 import com.zfettostudios.zfuctone.provider.ZFuctoneProvider;
 import com.zfettostudios.zfuctone.library.LibraryManager;
 import com.zfettostudios.zfuctone.resolver.ReflectionResolver;
@@ -83,7 +83,7 @@ public abstract class ZFuctoneImpl implements ZFuctone {
     protected final PlaceholderRegistry placeholderRegistry;
     protected final ListenerRegistry listenerRegistry;
     protected final CommandRegistry commandRegistry;
-    protected final RenderProvider renderProvider;
+    protected final GameComponents gameComponents;
     protected final SoundPlayer soundPlayer;
     protected final CommandConstructor commandConstructor;
     protected final TextFormatter textFormatter;
@@ -115,7 +115,7 @@ public abstract class ZFuctoneImpl implements ZFuctone {
         listenerRegistry = new ListenerRegistryImpl();
         commandRegistry = builder.buildCommandRegistry();
 
-        renderProvider = builder.buildRenderProvider();
+        gameComponents = builder.buildRenderProvider();
         soundPlayer = builder.buildSoundPlayer();
 
         playerService = new PlatformPlayerServiceImpl();
@@ -250,7 +250,7 @@ public abstract class ZFuctoneImpl implements ZFuctone {
 
         protected abstract CommandRegistry buildCommandRegistry();
 
-        protected abstract RenderProvider buildRenderProvider();
+        protected abstract GameComponents buildRenderProvider();
 
         protected abstract ServerPlaceholderModule buildServerPlaceholderModule();
 

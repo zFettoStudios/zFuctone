@@ -14,7 +14,7 @@ public class MinecraftBrandRender implements BrandRender {
     public @NonNull BrandRender render(@NonNull PlatformPlayer recipient, @NonNull Component component) {
         if (!recipient.isPlayer() || ((MinecraftPlatformPlayer) recipient).user().getChannel() == null) return this;
 
-        String message = LegacyComponentSerializer.legacyAmpersand().serialize(component);
+        String message = LegacyComponentSerializer.legacyAmpersand().serialize(component) + ValueConstant.LEGACY_RESET_STYLE;
 
         ((MinecraftPlatformPlayer) recipient).user().sendPacket(
             new WrapperPlayServerPluginMessage(ValueConstant.MINECRAFT_BRAND, BrandPacketSerializer.serialize(message)));

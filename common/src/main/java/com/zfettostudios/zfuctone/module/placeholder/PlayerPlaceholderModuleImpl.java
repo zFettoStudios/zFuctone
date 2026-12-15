@@ -3,7 +3,7 @@ package com.zfettostudios.zfuctone.module.placeholder;
 import com.zfettostudios.zfuctone.module.Module;
 import com.zfettostudios.zfuctone.annotation.NonNull;
 
-public class PlayerPlaceholderModuleImpl extends StandardPlaceholderModuleImpl<PlayerPlaceholderModule> implements PlayerPlaceholderModule {
+public class PlayerPlaceholderModuleImpl extends StandardPlaceholderModuleImpl implements PlayerPlaceholderModule {
     @Override
     public @NonNull PlayerPlaceholderModule get() {
         return this;

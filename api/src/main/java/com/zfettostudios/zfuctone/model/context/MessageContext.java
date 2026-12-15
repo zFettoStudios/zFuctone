@@ -4,15 +4,16 @@ import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.Accessors;
 
+import com.zfettostudios.zfuctone.model.constant.EmptyArraysConstant;
+import com.zfettostudios.zfuctone.model.value.text.ValueString;
 import com.zfettostudios.zfuctone.util.GetMessage;
-import com.zfettostudios.zfuctone.model.constant.ValueConstant;
 import com.zfettostudios.zfuctone.model.value.Range;
 import com.zfettostudios.zfuctone.model.value.destination.Destination;
 import com.zfettostudios.zfuctone.model.value.destination.DestinationImpl;
 import com.zfettostudios.zfuctone.platform.entity.PlatformPlayer;
 import com.zfettostudios.zfuctone.annotation.NonNull;
 
-import static java.util.Objects.requireNonNull;
+import static com.zfettostudios.zfuctone.util.Utils.requireNonNull;
 
 public record MessageContext(
     @NonNull PlatformPlayer sender,
@@ -49,10 +50,10 @@ public record MessageContext(
         public @NonNull MessageContext build() {
             requireNonNull(sender, "sender");
 
-            if (getMessage == null) getMessage = GetMessage.ofLocalization(_ -> "");
+            if (getMessage == null) getMessage = GetMessage.ofLocalization(_ -> ValueString.build());
             if (destination == null) destination = new DestinationImpl();
             if (range == null) range = new Range();
-            if (recipients == null) recipients = ValueConstant.EMPTY_ARRAY_PLAYER;
+            if (recipients == null) recipients = EmptyArraysConstant.PLAYER;
 
             return new MessageContext(sender, getMessage, destination, range,
                 everyone, consoleIsRecipient, recipients);

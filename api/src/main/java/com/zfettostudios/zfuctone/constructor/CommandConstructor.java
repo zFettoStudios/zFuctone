@@ -4,7 +4,7 @@ import com.zfettostudios.zfuctone.model.lifecycle.Reloadable;
 import com.zfettostudios.zfuctone.model.value.command.CommandValue;
 import com.zfettostudios.zfuctone.annotation.NonNull;
 
-public interface CommandConstructor extends Reloadable<CommandConstructor> {
+public interface CommandConstructor extends Reloadable {
     @NonNull CommandConstructor register(@NonNull CommandValue command);
     @NonNull CommandConstructor unregister(@NonNull String name);
 }

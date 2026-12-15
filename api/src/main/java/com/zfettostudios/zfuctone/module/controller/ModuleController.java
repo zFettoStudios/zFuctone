@@ -7,11 +7,11 @@ import com.zfettostudios.zfuctone.annotation.Nullable;
 
 import java.util.Map;
 
-public interface ModuleController extends Reloadable<ModuleController> {
-    @NonNull <T extends Module<T>> T register(@NonNull Class<T> moduleClass, Module<T> module);
-    @Nullable <T extends Module<T>> T unregister(@NonNull Class<T> moduleClass);
+public interface ModuleController extends Reloadable {
+    @NonNull <T extends Module> T register(@NonNull Class<T> moduleClass, Module module);
+    @Nullable <T extends Module> T unregister(@NonNull Class<T> moduleClass);
 
-    <T extends Module<T>> T get(@NonNull Class<T> moduleClass);
+    <T extends Module> T get(@NonNull Class<T> moduleClass);
 
-    @NonNull Map<Class<? extends Module<?>>, Module<?>> modules();
+    @NonNull Map<Class<? extends Module>, Module> modules();
 }

@@ -5,7 +5,7 @@ import com.zfettostudios.zfuctone.provider.ZFuctoneProvider;
 import com.zfettostudios.zfuctone.platform.adapter.PlatformServerAdapter;
 import com.zfettostudios.zfuctone.annotation.NonNull;
 
-public class ServerPlaceholderModuleImpl extends StandardPlaceholderModuleImpl<ServerPlaceholderModule> implements ServerPlaceholderModule {
+public class ServerPlaceholderModuleImpl extends StandardPlaceholderModuleImpl implements ServerPlaceholderModule {
     private final PlatformServerAdapter serverAdapter = ZFuctoneProvider.get().serverAdapter();
 
     @Override

@@ -1,7 +1,9 @@
 package com.zfettostudios.zfuctone.dispatcher;
 
 import com.zfettostudios.zfuctone.ZFuctone;
-import com.zfettostudios.zfuctone.formatter.TextFormatter;
+import com.zfettostudios.zfuctone.formatting.TextFormatter;
+import com.zfettostudios.zfuctone.model.context.FormattingContext;
+import com.zfettostudios.zfuctone.model.value.text.Component;
 import com.zfettostudios.zfuctone.platform.console.Console;
 import com.zfettostudios.zfuctone.model.context.MessageContext;
 import com.zfettostudios.zfuctone.model.value.destination.ActionBar;
@@ -13,13 +15,12 @@ import com.zfettostudios.zfuctone.platform.entity.PlatformPlayer;
 import com.zfettostudios.zfuctone.scheduler.TaskScheduler;
 import com.zfettostudios.zfuctone.service.PlatformPlayerService;
 import com.zfettostudios.zfuctone.util.lazy.LazyInstance;
-import net.kyori.adventure.text.Component;
 import com.zfettostudios.zfuctone.annotation.NonNull;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import static java.util.Objects.requireNonNull;
+import static com.zfettostudios.zfuctone.util.Utils.requireNonNull;
 
 public class MessageDispatcherImpl implements MessageDispatcher {
     private final LazyInstance<TaskScheduler> taskScheduler = LazyInstance.build(TaskScheduler.class,
@@ -58,9 +59,10 @@ public class MessageDispatcherImpl implements MessageDispatcher {
     }
 
     private void dispatchToPlayer(MessageContext context, PlatformPlayer recipient) {
-        String message = context.getMessage().apply(recipient);
-
-        Component component = textFormatter.get().formatting(context.sender(), recipient, message);
+        Component component = textFormatter.get().format(FormattingContext.build()
+            .setRawText(context.getMessage().apply(recipient))
+            .setSender(context.sender())
+            .setRecipient(recipient));
         Destination destination = context.destination();
 
         switch (destination.type()) {
@@ -74,9 +76,14 @@ public class MessageDispatcherImpl implements MessageDispatcher {
             case CHAT -> recipient.sendMessage(component);
             case BRAND -> recipient.sendBrand(component);
             case TITLE -> {
-                if (destination instanceof Title title)
-                    recipient.sendTitle(component, textFormatter.get().formatting(context.sender(),
-                        recipient, title.subtitle()), title.times());
+                if (destination instanceof Title title) {
+                    recipient.sendTitle(component,
+                        textFormatter.get().format(FormattingContext.build()
+                            .setRawText(title.subtitle())
+                            .setSender(context.sender())
+                            .setRecipient(recipient)),
+                        title.times());
+                }
             }
             case TAB_HEADER -> recipient.sendTabHeader(component);
             case TAB_FOOTER -> recipient.sendTabFooter(component);

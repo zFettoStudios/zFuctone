@@ -28,8 +28,6 @@ public interface PlaceholderRegistry {
     @Nullable Function<@NonNull FormattingContext, @Nullable String> get(@NonNull Class<?> moduleClass,
                                                                          @NonNull String name);
 
-    @Nullable Map<String, Function<FormattingContext, String>> getPlaceholders(@NonNull Class<?> moduleClass);
-
     @NonNull Map<Class<?>, Map<String, Function<@NonNull FormattingContext, @Nullable String>>> getPlaceholders();
 
     @NonNull List<String> getPlaceholderAPIPlaceholders();

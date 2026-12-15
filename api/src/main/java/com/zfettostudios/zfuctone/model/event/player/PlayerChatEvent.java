@@ -7,14 +7,14 @@ import lombok.experimental.Accessors;
 
 import com.zfettostudios.zfuctone.model.event.Event;
 import com.zfettostudios.zfuctone.platform.entity.PlatformPlayer;
-import net.kyori.adventure.text.Component;
+import com.zfettostudios.zfuctone.model.value.text.Component;
 import com.zfettostudios.zfuctone.annotation.NonNull;
 
 @Getter(onMethod_ = @NonNull)
 @Setter(onMethod_ = @NonNull, onParam_ = @NonNull)
 @Accessors(fluent = true)
 @RequiredArgsConstructor(onConstructor_ = {@NonNull})
-public class PlayerChatEvent implements Event<PlayerChatEvent> {
+public class PlayerChatEvent implements Event {
     private final PlatformPlayer player;
     private final Component message;
     private final String rawMessage;

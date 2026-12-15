@@ -6,7 +6,7 @@ import com.zfettostudios.zfuctone.annotation.NonNull;
 
 import java.util.UUID;
 
-public interface GeyserModule extends IntegrationModule<GeyserModule> {
+public interface GeyserModule extends IntegrationModule {
     int getProtocolVersion(@NonNull UUID uuid);
 
     @NonNull IntegrationConfig.Geyser config();

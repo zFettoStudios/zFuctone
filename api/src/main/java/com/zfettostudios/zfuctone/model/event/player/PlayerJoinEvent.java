@@ -14,7 +14,7 @@ import com.zfettostudios.zfuctone.annotation.NonNull;
 @Setter(onMethod_ = @NonNull, onParam_ = @NonNull)
 @Accessors(fluent = true)
 @RequiredArgsConstructor
-public class PlayerJoinEvent implements Event<PlayerJoinEvent> {
+public class PlayerJoinEvent implements Event {
     private final PlatformPlayer player;
     @Getter(value = AccessLevel.NONE)
     private final @NonNull Runnable removeJoinMessage;

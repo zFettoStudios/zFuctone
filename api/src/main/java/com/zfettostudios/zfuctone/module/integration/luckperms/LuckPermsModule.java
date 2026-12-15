@@ -6,7 +6,7 @@ import com.zfettostudios.zfuctone.annotation.NonNull;
 
 import java.util.UUID;
 
-public interface LuckPermsModule extends IntegrationModule<LuckPermsModule> {
+public interface LuckPermsModule extends IntegrationModule {
     boolean hasPermission(@NonNull UUID uuid, @NonNull String permission);
 
     @NonNull IntegrationConfig.LuckPerms config();

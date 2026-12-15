@@ -1,4 +1,4 @@
-package com.zfettostudios.zfuctone.formatter.format;
+package com.zfettostudios.zfuctone.formatting.format;
 
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -13,12 +13,15 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
+public class TextColorImpl {
+}
+
 @Getter(onMethod_ = @NonNull)
 @Accessors(fluent = true)
 @RequiredArgsConstructor(access = AccessLevel.PRIVATE)
-public class TextColor {
+public class TextColorT {
     public static final Map<String, TextColor> COLORS = new ConcurrentHashMap<>();
-    public static final Cache<String, TextColor> COLOR_CACHE = Caffeine.newBuilder().softValues().build();
+    private static final Cache<String, TextColor> COLOR_CACHE = Caffeine.newBuilder().softValues().build();
 
     public static final TextColor BLACK        = buildPermanent(0x000000, "black");
     public static final TextColor DARK_BLUE    = buildPermanent(0x0000AA, "dark_blue");

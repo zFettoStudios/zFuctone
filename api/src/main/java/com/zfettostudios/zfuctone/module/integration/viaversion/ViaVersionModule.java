@@ -8,7 +8,7 @@ import com.zfettostudios.zfuctone.annotation.Nullable;
 
 import java.util.UUID;
 
-public interface ViaVersionModule extends IntegrationModule<ViaVersionModule> {
+public interface ViaVersionModule extends IntegrationModule {
     @Nullable String getVersion(@NonNull UUID uuid);
     @Nullable String getDisplayVersion(@NonNull PlatformPlayer player);
     int getProtocolVersion(@NonNull UUID uuid);

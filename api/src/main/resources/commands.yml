@@ -164,3 +164,9 @@ core_component:
   lifecycle_type: "RELOAD"
   component_type: ""
   arguments: ""
+condition:
+  type: "CONDITION"
+  condition: ""
+  on:
+    true_actions: []
+    false_actions: []

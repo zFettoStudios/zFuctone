@@ -21,7 +21,7 @@ import com.zfettostudios.zfuctone.annotation.NonNull;
 import tools.jackson.core.JacksonException;
 import tools.jackson.databind.JsonNode;
 
-import static java.util.Objects.requireNonNull;
+import static com.zfettostudios.zfuctone.util.Utils.requireNonNull;
 
 @RequiredArgsConstructor
 public class FileLoaderImpl implements FileLoader {

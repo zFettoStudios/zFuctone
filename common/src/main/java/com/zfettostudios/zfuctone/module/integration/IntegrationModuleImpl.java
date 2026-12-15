@@ -3,7 +3,7 @@ package com.zfettostudios.zfuctone.module.integration;
 import com.zfettostudios.zfuctone.module.ExtendedModule;
 import com.zfettostudios.zfuctone.provider.ZFuctoneProvider;
 
-public abstract class IntegrationModuleImpl<T> extends ExtendedModule<T> {
+public abstract class IntegrationModuleImpl<T> extends ExtendedModule {
     protected boolean isEnable(boolean enable) {
         return enable && isPluginExits();
     }

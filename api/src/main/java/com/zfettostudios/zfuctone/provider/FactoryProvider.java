@@ -1,15 +1,15 @@
 package com.zfettostudios.zfuctone.provider;
 
 import com.zfettostudios.zfuctone.exception.NotInitializedException;
+import com.zfettostudios.zfuctone.factory.GeneralFactory;
 import com.zfettostudios.zfuctone.factory.ModelFactory;
-import com.zfettostudios.zfuctone.factory.PlatformPlayerFactory;
 import com.zfettostudios.zfuctone.factory.UtilFactory;
 import com.zfettostudios.zfuctone.annotation.NonNull;
 
 public abstract class FactoryProvider {
     protected static ModelFactory modelFactory;
     protected static UtilFactory utilFactory;
-    protected static PlatformPlayerFactory playerFactory;
+    protected static GeneralFactory generalFactory;
 
     public static @NonNull ModelFactory modelFactory() {
         if (modelFactory == null) throw NotInitializedException.of("modelFactory");
@@ -23,9 +23,9 @@ public abstract class FactoryProvider {
         return utilFactory;
     }
 
-    public static @NonNull PlatformPlayerFactory playerFactory() {
-        if (playerFactory == null) throw NotInitializedException.of("playerFactory");
+    public static @NonNull GeneralFactory generalFactory() {
+        if (generalFactory == null) throw NotInitializedException.of("generalFactory");
 
-        return playerFactory;
+        return generalFactory;
     }
 }

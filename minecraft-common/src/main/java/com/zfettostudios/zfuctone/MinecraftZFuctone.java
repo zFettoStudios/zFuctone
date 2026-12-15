@@ -7,8 +7,8 @@ import com.zfettostudios.zfuctone.module.placeholder.ServerPlaceholderModule;
 import com.zfettostudios.zfuctone.platform.player.MinecraftSoundPlayer;
 import com.zfettostudios.zfuctone.platform.player.SoundPlayer;
 import com.zfettostudios.zfuctone.provider.MinecraftPacketProvider;
-import com.zfettostudios.zfuctone.provider.MinecraftRenderProvider;
-import com.zfettostudios.zfuctone.provider.RenderProvider;
+import com.zfettostudios.zfuctone.provider.MinecraftGameComponents;
+import com.zfettostudios.zfuctone.platform.GameComponents;
 import com.zfettostudios.zfuctone.resolver.ReflectionResolver;
 import com.zfettostudios.zfuctone.annotation.NonNull;
 
@@ -30,8 +30,8 @@ public abstract class MinecraftZFuctone extends ZFuctoneImpl {
 
     public abstract static class MinecraftBuilder extends ZFuctoneImpl.Builder {
         @Override
-        protected RenderProvider buildRenderProvider() {
-            return new MinecraftRenderProvider();
+        protected GameComponents buildRenderProvider() {
+            return new MinecraftGameComponents();
         }
 
         @Override

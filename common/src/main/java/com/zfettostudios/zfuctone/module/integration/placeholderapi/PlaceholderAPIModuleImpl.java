@@ -7,7 +7,7 @@ import com.zfettostudios.zfuctone.model.config.IntegrationConfig;
 import com.zfettostudios.zfuctone.module.integration.IntegrationModuleImpl;
 import com.zfettostudios.zfuctone.annotation.NonNull;
 
-public abstract class PlaceholderAPIModuleImpl extends IntegrationModuleImpl<PlaceholderAPIModule> implements PlaceholderAPIModule {
+public abstract class PlaceholderAPIModuleImpl extends IntegrationModuleImpl implements PlaceholderAPIModule {
     public boolean isEnable() {
         return isEnable(config().enable());
     }
