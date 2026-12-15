@@ -16,7 +16,7 @@ import com.zfettostudios.zfuctone.module.Module;
 @Accessors(fluent = true)
 @RequiredArgsConstructor
 public class ModuleLifecycleEvent implements Event {
-    private final Module<?> module;
+    private final Module module;
     private final EventType type;
     private final LifecycleType lifecycleType;
     private boolean cancelled = false;

@@ -19,7 +19,7 @@ public interface ModelFactory {
     @NonNull ValueString buildValueString(@NonNull List<String> list);
     @NonNull ValueString buildValueString(@NonNull String... list);
 
-    @NonNull IntegrationHook<?> emptyIntegrationHook();
+    @NonNull IntegrationHook emptyIntegrationHook();
 
     @NonNull Component.Builder builderComponent();
 

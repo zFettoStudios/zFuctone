@@ -9,5 +9,5 @@ public interface ListenerRegistry {
     @NonNull ListenerRegistry unregisterAll(@NonNull Class<?> moduleClass);
     @NonNull ListenerRegistry unregisterAll();
 
-    @NonNull <T extends Event<T>> ListenerRegistry run(@NonNull Class<T> eventClass, @NonNull T event);
+    @NonNull <T extends Event> ListenerRegistry run(@NonNull Class<T> eventClass, @NonNull T event);
 }

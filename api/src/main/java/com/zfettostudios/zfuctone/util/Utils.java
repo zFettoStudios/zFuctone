@@ -5,7 +5,6 @@ import com.zfettostudios.zfuctone.annotation.config.FilePath;
 import com.zfettostudios.zfuctone.annotation.config.LocaleName;
 import com.zfettostudios.zfuctone.exception.AnnotationNotFoundException;
 import com.zfettostudios.zfuctone.model.constant.EmptyArraysConstant;
-import com.zfettostudios.zfuctone.model.constant.ValueConstant;
 import com.zfettostudios.zfuctone.resolver.ReflectionResolver;
 import com.zfettostudios.zfuctone.util.lazy.LazyInstance;
 import com.zfettostudios.zfuctone.annotation.NonNull;
@@ -23,7 +22,7 @@ public class Utils {
     private final LazyInstance<ReflectionResolver> reflectionResolver = LazyInstance.build(ReflectionResolver.class,
         ZFuctone::reflectionResolver);
 
-    public <T> @NonNull T requireNonNull(@Nullable T object, @NonNull String name) {
+    public static <T> @NonNull T requireNonNull(@Nullable T object, @NonNull String name) {
         if (name == null) throw new NullPointerException("argument name was passed as null");
         if (object == null) throw new NullPointerException(format("argument {} was passed as null", name));
 
