@@ -40,8 +40,7 @@ public class MessageDispatcherImpl implements MessageDispatcher {
             List<PlatformPlayer> recipients = collectRecipients(context);
             if (recipients.isEmpty()) return;
 
-            for (PlatformPlayer recipient : recipients)
-                dispatchToPlayer(context, recipient);
+            for (PlatformPlayer recipient : recipients) dispatchToPlayer(context, recipient);
         });
 
         return this;

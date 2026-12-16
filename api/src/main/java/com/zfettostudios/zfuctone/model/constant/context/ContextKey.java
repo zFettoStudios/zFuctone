@@ -5,6 +5,7 @@ import lombok.RequiredArgsConstructor;
 
 import com.zfettostudios.zfuctone.annotation.NonNull;
 
+import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -37,5 +38,10 @@ public class ContextKey {
         if (!(obj instanceof ContextKey other)) return false;
 
         return key.equalsIgnoreCase(other.key);
+    }
+
+    @Override
+    public int hashCode() {
+        return key.toLowerCase(Locale.ROOT).hashCode();
     }
 }

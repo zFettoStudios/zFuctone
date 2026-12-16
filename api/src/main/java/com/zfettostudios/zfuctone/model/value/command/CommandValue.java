@@ -22,7 +22,7 @@ public class CommandValue {
     private boolean enable;
     private ValueString aliases;
     private boolean displayInTab;
-    private String description;
+    private ValueString description;
     private PermissionCommand permission;
     private Actions actions;
     private SubCommands subCommands;

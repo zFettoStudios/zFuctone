@@ -19,7 +19,6 @@ public record MessageContext(
     @NonNull PlatformPlayer sender,
     @NonNull GetMessage getMessage,
     @NonNull Destination destination,
-    @NonNull Range range,
     boolean everyone,
     boolean consoleIsRecipient,
     @NonNull PlatformPlayer[] recipients
@@ -35,7 +34,6 @@ public record MessageContext(
         private PlatformPlayer sender;
         private GetMessage getMessage;
         private Destination destination;
-        private Range range;
         private boolean everyone = false;
         private boolean consoleIsRecipient = false;
         private PlatformPlayer[] recipients;
@@ -52,11 +50,9 @@ public record MessageContext(
 
             if (getMessage == null) getMessage = GetMessage.ofLocalization(_ -> ValueString.build());
             if (destination == null) destination = new DestinationImpl();
-            if (range == null) range = new Range();
             if (recipients == null) recipients = EmptyArraysConstant.PLAYER;
 
-            return new MessageContext(sender, getMessage, destination, range,
-                everyone, consoleIsRecipient, recipients);
+            return new MessageContext(sender, getMessage, destination, everyone, consoleIsRecipient, recipients);
         }
     }
 }
