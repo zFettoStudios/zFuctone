@@ -2,7 +2,7 @@ package com.zfettostudios.zfuctone.module.integration.floodgate;
 
 import com.zfettostudios.zfuctone.ZFuctone;
 import com.zfettostudios.zfuctone.model.config.setting.PermissionSetting;
-import com.zfettostudios.zfuctone.model.value.text.ValueString;
+import com.zfettostudios.zfuctone.model.value.text.ListOrString;
 import com.zfettostudios.zfuctone.module.Module;
 import com.zfettostudios.zfuctone.file.FileFacade;
 import com.zfettostudios.zfuctone.model.config.IntegrationConfig;
@@ -11,7 +11,7 @@ import com.zfettostudios.zfuctone.model.constant.type.LocalizationType;
 import com.zfettostudios.zfuctone.model.constant.minecraft.player.PlayerEdition;
 import com.zfettostudios.zfuctone.module.integration.IntegrationModuleImpl;
 import com.zfettostudios.zfuctone.module.integration.geyser.GeyserModule;
-import com.zfettostudios.zfuctone.platform.entity.PlatformPlayer;
+import com.zfettostudios.zfuctone.platform.user.PlatformUser;
 import com.zfettostudios.zfuctone.util.lazy.LazyInstance;
 import org.geysermc.floodgate.api.FloodgateApi;
 import com.zfettostudios.zfuctone.annotation.NonNull;
@@ -80,7 +80,8 @@ public class FloodgateModuleImpl extends IntegrationModuleImpl implements Floodg
     }
 
     @Override
-    public @Nullable String getDisplayEdition(@NonNull PlatformPlayer player) {
+    public @Nullable String getDisplayEdition(@NonNull
+                                              PlatformUser player) {
         requireNonNull(player, "player");
 
         if (!isEnable()) return null;
@@ -104,7 +105,8 @@ public class FloodgateModuleImpl extends IntegrationModuleImpl implements Floodg
     }
 
     @Override
-    public @Nullable String getDisplayVersion(@NonNull PlatformPlayer player) {
+    public @Nullable String getDisplayVersion(@NonNull
+                                              PlatformUser player) {
         requireNonNull(player, "player");
 
         if (!isEnable()) return null;
@@ -112,9 +114,9 @@ public class FloodgateModuleImpl extends IntegrationModuleImpl implements Floodg
         int protocol = geyser.get().getProtocolVersion(player.uuid());
         if (protocol == -1) return null;
 
-        ValueString valueString = fileFacade.get().localizationOrDefault(player.getLocale(), LocalizationType.PLAYER)
+        ListOrString listOrString = fileFacade.get().localizationOrDefault(player.getLocale(), LocalizationType.PLAYER)
             .message().player().version().bedrock().get(protocol);
-        if (valueString != null) return valueString.asString();
+        if (listOrString != null) return listOrString.asString();
 
         return getVersion(player.uuid());
     }

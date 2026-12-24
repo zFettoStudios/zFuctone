@@ -11,30 +11,28 @@ import java.util.List;
 public class ValueStringSerializer extends ValueSerializer<ValueString> {
     @Override
     public void serialize(ValueString value, JsonGenerator generator, SerializationContext context) throws JacksonException {
-        if (value == null) {
-            generator.writeNull();
+        if (value.isEmpty()) {
+            generator.writeString("");
             return;
         }
 
-        if (value.isList()) {
-            List<String> list = value.getList();
-            if (list == null) {
-                generator.writeString("");
-                return;
-            }
+        List<String> list = value.getList();
+        int size = list.size();
 
-            generator.writeStartArray();
-            for (String element : list) if (element != null) generator.writeString(element);
+        if (size == 1) {
+            String first = list.getFirst();
+            generator.writeString(first != null ? first : "");
 
-            generator.writeEndArray();
             return;
         }
 
-        if (value.isString()) {
-            generator.writeString(value.getString());
-            return;
+        generator.writeStartArray();
+
+        for (int i = 0; i < size; i++) {
+            String element = list.get(i);
+            if (element != null) generator.writeString(element);
         }
 
-        generator.writeNull();
+        generator.writeEndArray();
     }
 }

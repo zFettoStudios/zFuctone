@@ -5,6 +5,6 @@ import com.zfettostudios.zfuctone.annotation.NonNull;
 import com.zfettostudios.zfuctone.model.value.text.Component;
 
 public interface TextFormatter {
-    @NonNull Component format(@NonNull FormattingContext context);
-    @NonNull String formatOnlyPlaceholders(@NonNull FormattingContext context);
+    @NonNull Component format(@NonNull String string, @NonNull FormattingContext context);
+    @NonNull String formatOnlyPlaceholders(@NonNull String string, @NonNull FormattingContext context);
 }

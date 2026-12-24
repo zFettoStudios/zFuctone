@@ -16,12 +16,21 @@ import com.zfettostudios.zfuctone.annotation.NonNull;
 @AllArgsConstructor
 @NoArgsConstructor
 public class Toast implements Destination {
-    @Builder.Default private String icon = "minecraft:diamond";
-    @Builder.Default private Style style = Style.GOAL;
+    private String icon;
+    private Style style;
 
     @Override
     public @NonNull Type type() {
         return Type.TOAST;
+    }
+
+    public static class ToastBuilder {
+        public @NonNull Toast build() {
+            if (icon == null) icon = "";
+            if (style == null) style = Style.GOAL;
+
+            return new Toast(icon, style);
+        }
     }
 
     public enum Style {

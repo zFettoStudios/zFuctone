@@ -2,20 +2,11 @@ package com.zfettostudios.zfuctone.module.integration.miniplaceholders;
 
 import com.zfettostudios.zfuctone.model.config.IntegrationConfig;
 import com.zfettostudios.zfuctone.module.integration.IntegrationModule;
-import com.zfettostudios.zfuctone.platform.entity.PlatformPlayer;
-import com.zfettostudios.zfuctone.model.value.text.Component;
-import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
 import com.zfettostudios.zfuctone.annotation.NonNull;
+import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
 
 public interface MiniPlaceholdersModule extends IntegrationModule {
-    @NonNull TagResolver audiencePlaceholders();
-
-    @NonNull TagResolver globalPlaceholders();
-
-    @NonNull TagResolver audienceGlobalPlaceholders();
-
-    @NonNull Component setPlaceholders(@NonNull PlatformPlayer sender, @NonNull String string,
-                                       @NonNull TagResolver... tagResolvers);
+    @NonNull TagResolver getPlaceholders();
 
     @NonNull IntegrationConfig.MiniPlaceholders config();
 }

@@ -19,7 +19,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
 @Accessors(fluent = true)
 @FilePath(path = "integration")
 public class IntegrationConfig implements EnableSetting {
-    private Boolean enable = true;
+    private boolean enable = true;
     private final PlaceholderAPI placeholderapi = new PlaceholderAPI();
     private final MiniPlaceholders miniplaceholders = new MiniPlaceholders();
     private final Floodgate floodgate = new Floodgate();
@@ -32,15 +32,15 @@ public class IntegrationConfig implements EnableSetting {
     @Getter(onMethod_ = @NonNull)
     @Setter(onMethod_ = @NonNull, onParam_ = @NonNull)
     public static class PlaceholderAPI implements EnableSetting {
-        private Boolean enable = true;
+        private boolean enable = true;
         private String identifier = BuildConstant.PROJECT_NAME.toLowerCase();
-        private Boolean processNestedPlaceholders = true;
+        private boolean processNestedPlaceholders = true;
     }
 
     @Getter(onMethod_ = @NonNull)
     @Setter(onMethod_ = @NonNull, onParam_ = @NonNull)
     public static class MiniPlaceholders implements EnableSetting {
-        private Boolean enable = true;
+        private boolean enable = true;
         private String identifier = BuildConstant.PROJECT_NAME.toLowerCase();
     }
 
@@ -48,32 +48,32 @@ public class IntegrationConfig implements EnableSetting {
     @Getter(onMethod_ = @NonNull)
     @Setter(onMethod_ = @NonNull, onParam_ = @NonNull)
     public static class Floodgate implements EnableSetting {
-        private Boolean enable = true;
+        private boolean enable = true;
     }
 
     @Getter(onMethod_ = @NonNull)
     @Setter(onMethod_ = @NonNull, onParam_ = @NonNull)
     public static class Geyser implements EnableSetting {
-        private Boolean enable = true;
+        private boolean enable = true;
     }
 
     @Getter(onMethod_ = @NonNull)
     @Setter(onMethod_ = @NonNull, onParam_ = @NonNull)
     public static class ViaVersion implements EnableSetting {
-        private Boolean enable = true;
+        private boolean enable = true;
     }
 
     @Getter(onMethod_ = @NonNull)
     @Setter(onMethod_ = @NonNull, onParam_ = @NonNull)
     public static class SkinsRestorer implements EnableSetting {
-        private Boolean enable = true;
-        private Boolean loadMojangSkin = true;
+        private boolean enable = true;
+        private boolean loadMojangSkin = true;
     }
 
     @Getter(onMethod_ = @NonNull)
     @Setter(onMethod_ = @NonNull, onParam_ = @NonNull)
     public static class LuckPerms implements EnableSetting {
-        private Boolean enable = true;
+        private boolean enable = true;
         private final List<String> tabGroupOrder = new CopyOnWriteArrayList<>();
         private final List<String> groupOrder = new CopyOnWriteArrayList<>();
     }
@@ -81,14 +81,14 @@ public class IntegrationConfig implements EnableSetting {
     @Getter(onMethod_ = @NonNull)
     @Setter(onMethod_ = @NonNull, onParam_ = @NonNull)
     public static class FlectonePulse implements EnableSetting {
-        private Boolean enable = true;
+        private boolean enable = true;
         private final Map<String, ModuleSetting> modules = new ConcurrentHashMap<>();
 
         @Getter(onMethod_ = @NonNull)
         @Setter(onMethod_ = @NonNull, onParam_ = @NonNull)
         public static class ModuleSetting {
-            private Boolean disableFlectonepulseModule = true;
-            private Boolean disableZfuctoneModule = false;
+            private boolean disableFlectonepulseModule = true;
+            private boolean disableZfuctoneModule = false;
         }
     }
 }

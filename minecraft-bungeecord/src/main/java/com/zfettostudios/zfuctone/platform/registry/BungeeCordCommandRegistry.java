@@ -1,7 +1,7 @@
 package com.zfettostudios.zfuctone.platform.registry;
 
 import com.zfettostudios.zfuctone.BungeeCordLoader;
-import com.zfettostudios.zfuctone.platform.entity.PlatformPlayer;
+import com.zfettostudios.zfuctone.platform.user.PlatformUser;
 import com.zfettostudios.zfuctone.platform.cloud.mapper.BungeeCordSenderMapper;
 import com.zfettostudios.zfuctone.provider.ZFuctoneProvider;
 import org.incendo.cloud.CommandManager;
@@ -10,7 +10,7 @@ import org.incendo.cloud.execution.ExecutionCoordinator;
 
 public class BungeeCordCommandRegistry extends CommandRegistryImpl {
     @Override
-    protected CommandManager<PlatformPlayer> buildCommandManager() {
+    protected CommandManager<PlatformUser> buildCommandManager() {
         return new BungeeCommandManager<>(ZFuctoneProvider.get().getLoader(BungeeCordLoader.class),
             ExecutionCoordinator.asyncCoordinator(), new BungeeCordSenderMapper());
     }

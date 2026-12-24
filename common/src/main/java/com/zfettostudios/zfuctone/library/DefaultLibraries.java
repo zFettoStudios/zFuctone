@@ -11,7 +11,7 @@ import java.util.List;
  * The complete list of libraries downloaded at runtime. Dependencies of the libraries are NOT resolved from their POM
  * files: everything that is needed is listed here explicitly. To add a library, add it to the matching method below.
  *
- * <p>Every library is relocated with the same rules that {@code build.gradle} applies to the plugin classes
+ * <p>Every library is relocated with the same rules that {@code empty.gradle} applies to the plugin classes
  * (see {@link #relocations(PlatformType)}), otherwise the plugin and the libraries would not see each other.
  */
 final class DefaultLibraries {
@@ -139,7 +139,7 @@ final class DefaultLibraries {
     }
 
     /**
-     * The same relocations as in the {@code shadowJar} block of build.gradle, for the libraries that are downloaded
+     * The same relocations as in the {@code shadowJar} block of empty.gradle, for the libraries that are downloaded
      * (ASM, NanoJson and Libby are packed into the plugin jar, so they are not listed here).
      * {@code assets.mappings} is intentionally missing: the plugin jar does not contain PacketEvents, and the runtime
      * relocator moves files but cannot rewrite the resource paths inside classes, so moving them would break PacketEvents.
@@ -158,7 +158,7 @@ final class DefaultLibraries {
             rule("org{}slf4j", relocated("slf4j"))
         ));
 
-        // build.gradle does not relocate Adventure in the Bukkit and Velocity modules
+        // empty.gradle does not relocate Adventure in the Bukkit and Velocity modules
         if (platform != PlatformType.BUKKIT && platform != PlatformType.PAPER
             && platform != PlatformType.FOLIA && platform != PlatformType.VELOCITY) {
             rules.add(rule("net{}kyori", BuildConstant.PROJECT_PATH_LIBRARIES));

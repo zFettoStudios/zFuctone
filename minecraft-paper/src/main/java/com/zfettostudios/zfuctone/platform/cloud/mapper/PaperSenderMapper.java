@@ -1,6 +1,6 @@
 package com.zfettostudios.zfuctone.platform.cloud.mapper;
 
-import com.zfettostudios.zfuctone.platform.entity.PlatformPlayer;
+import com.zfettostudios.zfuctone.platform.user.PlatformUser;
 import com.zfettostudios.zfuctone.provider.ZFuctoneProvider;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import net.minecraft.server.MinecraftServer;
@@ -9,20 +9,21 @@ import org.bukkit.entity.Player;
 import org.incendo.cloud.SenderMapper;
 import com.zfettostudios.zfuctone.annotation.NonNull;
 
-public class PaperSenderMapper implements SenderMapper<CommandSourceStack, PlatformPlayer> {
+public class PaperSenderMapper implements SenderMapper<CommandSourceStack, PlatformUser> {
     @Override
-    public @NonNull PlatformPlayer map(@NonNull CommandSourceStack base) {
+    public @NonNull PlatformUser map(@NonNull CommandSourceStack base) {
         if (!(base.getSender() instanceof Player player)) return ZFuctoneProvider.get().console();
 
-        PlatformPlayer platformPlayer = ZFuctoneProvider.get().playerService().getPlayer(player.getUniqueId());
-        if (platformPlayer == null) return ZFuctoneProvider.get().console();
+        PlatformUser user = ZFuctoneProvider.get().playerService().getPlayer(player.getUniqueId());
+        if (user == null) return ZFuctoneProvider.get().console();
 
-        return platformPlayer;
+        return user;
     }
 
     @Override
-    public @NonNull CommandSourceStack reverse(@NonNull PlatformPlayer mapped) {
-        if (!mapped.isPlayer()) return MinecraftServer.getServer().createCommandSourceStack();
+    public @NonNull CommandSourceStack reverse(@NonNull
+                                               PlatformUser mapped) {
+        if (!mapped.isConsole()) return MinecraftServer.getServer().createCommandSourceStack();
 
         return ((CraftPlayer) mapped.getRawPlayer(Player.class)).getHandle().createCommandSourceStack();
     }

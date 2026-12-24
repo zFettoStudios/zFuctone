@@ -9,8 +9,8 @@ import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerAc
 import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerChatMessage;
 import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerSystemChatMessage;
 import com.zfettostudios.zfuctone.ZFuctone;
-import com.zfettostudios.zfuctone.platform.entity.MinecraftPlatformPlayer;
-import com.zfettostudios.zfuctone.platform.entity.PlatformPlayer;
+import com.zfettostudios.zfuctone.platform.user.MinecraftUser;
+import com.zfettostudios.zfuctone.platform.user.PlatformUser;
 import com.zfettostudios.zfuctone.provider.MinecraftPacketProvider;
 import com.zfettostudios.zfuctone.scheduler.TaskScheduler;
 import com.zfettostudios.zfuctone.util.lazy.LazyInstance;
@@ -21,10 +21,11 @@ public class MinecraftActionBarRender implements ActionBarRender {
     private final LazyInstance<TaskScheduler> taskScheduler = LazyInstance.build(TaskScheduler.class, ZFuctone::taskScheduler);
 
     @Override
-    public @NonNull ActionBarRender render(@NonNull PlatformPlayer recipient, @NonNull Component component, long stay) {
-        if (!recipient.isPlayer() || ((MinecraftPlatformPlayer) recipient).user().getChannel() == null) return this;
+    public @NonNull ActionBarRender render(@NonNull
+                                           PlatformUser recipient, @NonNull Component component, long stay) {
+        if (!recipient.isConsole() || ((MinecraftUser) recipient).user().getChannel() == null) return this;
 
-        User user = ((MinecraftPlatformPlayer) recipient).user();
+        User user = ((MinecraftUser) recipient).user();
 
         if (MinecraftPacketProvider.getServerVersion().isNewerThanOrEquals(ServerVersion.V_1_19))
             user.sendPacket(new WrapperPlayServerSystemChatMessage(true, component));

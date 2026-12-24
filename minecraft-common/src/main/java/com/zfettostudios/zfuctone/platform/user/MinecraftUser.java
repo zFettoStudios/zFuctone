@@ -1,4 +1,4 @@
-package com.zfettostudios.zfuctone.platform.entity;
+package com.zfettostudios.zfuctone.platform.user;
 
 import lombok.Getter;
 import lombok.experimental.Accessors;
@@ -9,7 +9,7 @@ import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerDi
 import com.zfettostudios.zfuctone.model.constant.minecraft.player.PlayerEdition;
 import com.zfettostudios.zfuctone.model.constant.type.LocalizationType;
 import com.zfettostudios.zfuctone.model.value.destination.ScreenText;
-import com.zfettostudios.zfuctone.model.value.text.ValueString;
+import com.zfettostudios.zfuctone.model.value.text.ListOrString;
 import net.kyori.adventure.text.Component;
 import com.zfettostudios.zfuctone.annotation.NonNull;
 
@@ -17,10 +17,10 @@ import java.util.UUID;
 
 @Getter
 @Accessors(fluent = true)
-public class MinecraftPlatformPlayer extends PlatformPlayerImpl {
+public class MinecraftUser extends PlatformUserImpl {
     private final User user;
 
-    public MinecraftPlatformPlayer(UUID uuid, Object rawPlayer, User user) {
+    public MinecraftUser(UUID uuid, Object rawPlayer, User user) {
         super(uuid);
 
         this.rawPlayer = rawPlayer;
@@ -38,12 +38,12 @@ public class MinecraftPlatformPlayer extends PlatformPlayerImpl {
     }
 
     @Override
-    public @NonNull PlatformPlayer sendScreenText(@NonNull Component message, @NonNull ScreenText screenText) {
+    public @NonNull PlatformUser sendScreenText(@NonNull Component message, @NonNull ScreenText screenText) {
         return null;
     }
 
     @Override
-    public @NonNull PlatformPlayer sudoMessage(@NonNull Component message) {
+    public @NonNull PlatformUser sudoMessage(@NonNull Component message) {
         return null;
     }
 
@@ -87,10 +87,10 @@ public class MinecraftPlatformPlayer extends PlatformPlayerImpl {
         if (version == null) {
             int protocolVersion = getProtocolVersion();
 
-            ValueString valueString = fileFacade.get().localizationOrDefault(getLocale(), LocalizationType.PLAYER)
+            ListOrString listOrString = fileFacade.get().localizationOrDefault(getLocale(), LocalizationType.PLAYER)
                 .message().player().version().java().get(protocolVersion);
 
-            if (valueString != null) version = valueString.asString();
+            if (listOrString != null) version = listOrString.asString();
         }
 
         return version != null ? version : getVersion();
@@ -107,14 +107,14 @@ public class MinecraftPlatformPlayer extends PlatformPlayerImpl {
         String edition = floodgateModule.get().getDisplayEdition(this);
         if (edition != null) return edition;
 
-        ValueString valueString = fileFacade.get().localizationOrDefault(getLocale(), LocalizationType.PLAYER).message().player().edition().java();
-        if (valueString != null) return valueString.asString();
+        ListOrString listOrString = fileFacade.get().localizationOrDefault(getLocale(), LocalizationType.PLAYER).message().player().edition().java();
+        if (listOrString != null) return listOrString.asString();
 
         return getEdition().name();
     }
 
     @Override
-    public @NonNull PlatformPlayer kick(@NonNull Component reason) {
+    public @NonNull PlatformUser kick(@NonNull Component reason) {
         user.sendPacket(new WrapperPlayServerDisconnect(reason));
         user.closeConnection();
 
@@ -122,12 +122,12 @@ public class MinecraftPlatformPlayer extends PlatformPlayerImpl {
     }
 
     @Override
-    public @NonNull PlatformPlayer grantPermission(@NonNull String permission) {
+    public @NonNull PlatformUser grantPermission(@NonNull String permission) {
         return null;
     }
 
     @Override
-    public @NonNull PlatformPlayer takePermission(@NonNull String permission) {
+    public @NonNull PlatformUser takePermission(@NonNull String permission) {
         return null;
     }
 

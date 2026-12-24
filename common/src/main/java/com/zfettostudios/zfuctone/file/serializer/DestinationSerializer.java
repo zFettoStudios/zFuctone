@@ -4,7 +4,7 @@ import com.zfettostudios.zfuctone.model.value.destination.ActionBar;
 import com.zfettostudios.zfuctone.model.value.destination.BossBar;
 import com.zfettostudios.zfuctone.model.value.destination.Destination;
 import com.zfettostudios.zfuctone.model.value.destination.HeadText;
-import com.zfettostudios.zfuctone.model.value.destination.Times;
+import com.zfettostudios.zfuctone.model.value.destination.ScreenText;
 import com.zfettostudios.zfuctone.model.value.destination.Title;
 import com.zfettostudios.zfuctone.model.value.destination.Toast;
 import tools.jackson.core.JacksonException;
@@ -16,79 +16,72 @@ public class DestinationSerializer extends ValueSerializer<Destination> {
     @Override
     public void serialize(Destination value, JsonGenerator generator, SerializationContext context) throws JacksonException {
         generator.writeStartObject();
+
         generator.writeStringProperty("type", value.type().name());
 
         switch (value) {
-            case ActionBar actionBar -> writeTimes(actionBar.times(), generator, false);
-            case BossBar bossBar -> {
-                writeTimes(bossBar.times(), generator, false);
-                generator.writeNumberProperty("health", bossBar.health());
-                writeEnumProperty("overlay", bossBar.overlay(), generator, context);
-                writeEnumProperty("color", bossBar.color(), generator, context);
-                generator.writeBooleanProperty("play_boos_music", bossBar.playBoosMusic());
-                generator.writeBooleanProperty("create_world_fog", bossBar.createWorldFog());
-                generator.writeBooleanProperty("darken_screen", bossBar.darkenScreen());
-            }
-
-            case Title title -> {
-                context.writeValue(generator, title.subtitle());
-                writeTimes(title.times(), generator, true);
-            }
-
-            case Toast toast -> {
-                generator.writeStringProperty("icon", toast.icon());
-                writeEnumProperty("style", toast.style(), generator, context);
-            }
-
-            case HeadText headText -> {
-                generator.writeBooleanProperty("visible_to_self", headText.visibleToSelf());
-                generator.writeBooleanProperty("hide_when_sneaking", headText.hideWhenSneaking());
-                generator.writeBooleanProperty("filter_ignores", headText.filterIgnores());
-                generator.writeBooleanProperty("movable", headText.movable());
-                generator.writeNumberProperty("row", headText.row());
-                generator.writeNumberProperty("max_count", headText.maxCount());
-                generator.writeNumberProperty("distance", headText.distance());
-                writeTimes(headText.times(), generator, true);
-                writeModern(headText.modern(), generator, context);
-            }
+            case ActionBar actionBar -> writeActionBar(actionBar, generator);
+            case BossBar bossBar -> writeBossBar(bossBar, generator);
+            case HeadText headText -> writeHeadText(headText, generator);
+            case ScreenText screenText -> writeScreenText(screenText, generator);
+            case Title title -> writeTitle(title, generator);
+            case Toast toast -> writeToast(toast, generator);
             default -> {}
         }
 
         generator.writeEndObject();
     }
 
-    private void writeTimes(Times times, JsonGenerator generator, boolean isTitle) throws JacksonException {
-        generator.writeObjectPropertyStart("times");
-        if (isTitle) generator.writeNumberProperty("fade_in", times.fadeIn());
-        generator.writeNumberProperty("stay", times.stay());
-        if (isTitle) generator.writeNumberProperty("fade_out", times.fadeOut());
-        generator.writeEndObject();
+    private void writeToast(Toast toast, JsonGenerator generator) {
+        generator.writeStringProperty("icon", toast.icon());
+        generator.writeStringProperty("style", toast.style().name());
     }
 
-    private void writeModern(HeadText.Modern modern, JsonGenerator generator, SerializationContext context) throws JacksonException {
-        generator.writeObjectPropertyStart("modern");
-        generator.writeBooleanProperty("enable", modern.enable());
-        generator.writeBooleanProperty("has_shadow", modern.hasShadow());
-        generator.writeBooleanProperty("see_through", modern.seeThrough());
-        generator.writeBooleanProperty("disable_see_through_when_sneaking", modern.disableSeeThroughWhenSneaking());
-        generator.writeStringProperty("background", modern.background());
-        generator.writeNumberProperty("offset_x", modern.offsetX());
-        generator.writeNumberProperty("offset_y", modern.offsetY());
-        generator.writeNumberProperty("offset_z", modern.offsetZ());
-        generator.writeNumberProperty("scale", modern.scale());
-        generator.writeBooleanProperty("scale_with_player", modern.scaleWithPlayer());
-        generator.writeNumberProperty("space", modern.space());
-        writeEnumProperty("billboard", modern.billboard(), generator, context);
-        generator.writeEndObject();
+    private void writeTitle(Title title, JsonGenerator generator) {
+        generator.writePOJOProperty("subtitle", title.subtitle());
+        generator.writePOJOProperty("times", title.times());
     }
 
-    private <E extends Enum<E>> void writeEnumProperty(
-        String fieldName,
-        E enumValue,
-        JsonGenerator generator,
-        SerializationContext context
-    ) throws JacksonException {
-        generator.writeName(fieldName);
-        context.writeValue(generator, enumValue);
+    private void writeScreenText(ScreenText screenText, JsonGenerator generator) {
+        generator.writeBooleanProperty("enable", screenText.enable());
+        generator.writePOJOProperty("times", screenText.times());
+        generator.writeBooleanProperty("has_shadow", screenText.hasShadow());
+        generator.writeBooleanProperty("see_through", screenText.seeThrough());
+        generator.writeBooleanProperty("disable_see_through_when_sneaking",
+            screenText.disableSeeThroughWhenSneaking());
+        generator.writeStringProperty("background", screenText.background());
+        generator.writeNumberProperty("offset_x", screenText.offsetX());
+        generator.writeNumberProperty("offset_y", screenText.offsetY());
+        generator.writeNumberProperty("offset_z", screenText.offsetZ());
+        generator.writeNumberProperty("scale", screenText.scale());
+        generator.writeBooleanProperty("scale_with_player", screenText.scaleWithPlayer());
+        generator.writeNumberProperty("space", screenText.space());
+        generator.writeStringProperty("billboard", screenText.billboard().name());
+    }
+
+    private void writeHeadText(HeadText headText, JsonGenerator generator) {
+        generator.writeBooleanProperty("visible_to_self", headText.visibleToSelf());
+        generator.writeBooleanProperty("hide_when_sneaking", headText.hideWhenSneaking());
+        generator.writeBooleanProperty("filter_ignores", headText.filterIgnores());
+        generator.writeBooleanProperty("movable", headText.movable());
+        generator.writeNumberProperty("row", headText.row());
+        generator.writeNumberProperty("max_count", headText.maxCount());
+        generator.writeNumberProperty("distance", headText.distance());
+        generator.writePOJOProperty("times", headText.times());
+        generator.writePOJOProperty("modern", headText.modern());
+    }
+
+    private void writeActionBar(ActionBar actionBar, JsonGenerator generator) {
+        generator.writePOJOProperty("times", actionBar.times());
+    }
+
+    private void writeBossBar(BossBar bossBar, JsonGenerator generator) {
+        generator.writePOJOProperty("times", bossBar.times());
+        generator.writeNumberProperty("health", bossBar.health());
+        generator.writeStringProperty("overlay", bossBar.overlay().name());
+        generator.writeStringProperty("color", bossBar.color().name());
+        generator.writeBooleanProperty("play_boos_music", bossBar.playBoosMusic());
+        generator.writeBooleanProperty("create_world_fog", bossBar.createWorldFog());
+        generator.writeBooleanProperty("darken_screen", bossBar.darkenScreen());
     }
 }

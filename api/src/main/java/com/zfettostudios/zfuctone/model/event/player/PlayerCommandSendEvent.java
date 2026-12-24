@@ -6,7 +6,7 @@ import lombok.Setter;
 import lombok.experimental.Accessors;
 
 import com.zfettostudios.zfuctone.model.event.Event;
-import com.zfettostudios.zfuctone.platform.entity.PlatformPlayer;
+import com.zfettostudios.zfuctone.platform.user.PlatformUser;
 import com.zfettostudios.zfuctone.annotation.NonNull;
 
 import java.util.Collection;
@@ -16,7 +16,7 @@ import java.util.Collection;
 @Accessors(fluent = true)
 @RequiredArgsConstructor
 public class PlayerCommandSendEvent implements Event {
-    private final PlatformPlayer player;
+    private final PlatformUser player;
     private final Collection<String> commands;
     private boolean cancelled = false;
 }

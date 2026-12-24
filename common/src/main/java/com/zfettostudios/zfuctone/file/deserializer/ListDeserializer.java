@@ -2,6 +2,8 @@ package com.zfettostudios.zfuctone.file.deserializer;
 
 import lombok.RequiredArgsConstructor;
 
+import com.zfettostudios.zfuctone.annotation.config.ListOrString;
+
 import tools.jackson.core.JacksonException;
 import tools.jackson.core.JsonParser;
 import tools.jackson.core.JsonToken;
@@ -11,28 +13,38 @@ import tools.jackson.databind.DeserializationContext;
 import tools.jackson.databind.JavaType;
 import tools.jackson.databind.ValueDeserializer;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 @RequiredArgsConstructor
 public class ListDeserializer extends ValueDeserializer<List<Object>> {
     private final ValueDeserializer<Object> elementDeserializer;
+    private final boolean listOrString;
 
     public ListDeserializer() {
-        this(null);
+        this.elementDeserializer = null;
+        this.listOrString = false;
     }
 
     @Override
     public ValueDeserializer<?> createContextual(DeserializationContext context, BeanProperty property) {
-        if (property != null) {
-            JavaType elementType = property.getType().containedType(0);
-            if (elementType != null) {
-                ValueDeserializer<Object> found = context.findContextualValueDeserializer(elementType, property);
-                return new ListDeserializer(found);
-            }
+        boolean hasAnnotation = property.getAnnotation(ListOrString.class) != null;
+        JavaType listType = property.getType();
+        ValueDeserializer<Object> resolved = null;
+
+        if (listType != null) {
+            JavaType elementType = listType.containedType(0);
+            if (elementType != null) resolved = context.findContextualValueDeserializer(elementType, property);
         }
 
-        return this;
+        if (resolved == null && !hasAnnotation) return this;
+        return new ListDeserializer(resolved, hasAnnotation);
+    }
+
+    @Override
+    public boolean isCachable() {
+        return true;
     }
 
     @Override
@@ -42,11 +54,16 @@ public class ListDeserializer extends ValueDeserializer<List<Object>> {
 
     @Override
     public List<Object> getAbsentValue(DeserializationContext context) {
-        return null;
+        return new CopyOnWriteArrayList<>();
     }
 
     @Override
     public List<Object> getNullValue(DeserializationContext context) {
+        return new CopyOnWriteArrayList<>();
+    }
+
+    @Override
+    public List<Object> getEmptyValue(DeserializationContext context) {
         return new CopyOnWriteArrayList<>();
     }
 
@@ -58,31 +75,40 @@ public class ListDeserializer extends ValueDeserializer<List<Object>> {
     }
 
     @Override
-    public List<Object> deserialize(JsonParser parser, DeserializationContext context, List<Object> intoValue) throws JacksonException {
-        if (parser.currentToken() == JsonToken.VALUE_NULL) {
-            if (intoValue == null) return new CopyOnWriteArrayList<>();
-
-            intoValue.clear();
-
-            return intoValue;
+    public List<Object> deserialize(JsonParser parser, DeserializationContext context, List<Object> value) throws JacksonException {
+        if (value == null) value = new CopyOnWriteArrayList<>();
+        else {
+            try {
+                value.clear();
+            } catch (UnsupportedOperationException e) {
+                value = new CopyOnWriteArrayList<>();
+            }
         }
 
-        if (intoValue == null) intoValue = new CopyOnWriteArrayList<>();
-        else intoValue.clear();
+        JsonToken token = parser.currentToken();
+        if (token == JsonToken.VALUE_NULL) return value;
 
-        if (!parser.isExpectedStartArrayToken()) {
-            Object value = elementDeserializer != null ? elementDeserializer.deserialize(parser, context) : parser.getValueAsString();
-            if (value != null) intoValue.add(value);
-            return intoValue;
+        if (token != JsonToken.START_ARRAY) {
+            if (listOrString && token == JsonToken.VALUE_STRING) value.add(parser.getValueAsString());
+            else if (token != null && token.isStructStart()) parser.skipChildren();
+            return value;
         }
 
-        while (parser.nextToken() != JsonToken.END_ARRAY) {
-            if (parser.currentToken() == JsonToken.VALUE_NULL) continue;
+        List<Object> buffer = new ArrayList<>();
+        JsonToken current;
+        while ((current = parser.nextToken()) != null && current != JsonToken.END_ARRAY) {
+            if (current == JsonToken.VALUE_NULL) continue;
 
-            Object value = elementDeserializer != null ? elementDeserializer.deserialize(parser, context) : parser.getValueAsString();
-            if (value != null) intoValue.add(value);
+            Object object = readElement(parser, context);
+            if (object != null) buffer.add(object);
         }
 
-        return intoValue;
+        if (!buffer.isEmpty()) value.addAll(buffer);
+        return value;
+    }
+
+    private Object readElement(JsonParser parser, DeserializationContext context) throws JacksonException {
+        return elementDeserializer != null ? elementDeserializer.deserialize(parser, context)
+            : context.readValue(parser, Object.class);
     }
 }

@@ -44,7 +44,7 @@ public class Config {
         @Setter(onMethod_ = @NonNull, onParam_ = @NonNull)
         public static class Player {
             private String type = "en_us";
-            private Boolean byPlayer = true;
+            private boolean byPlayer = true;
         }
 
         @Getter(onMethod_ = @NonNull)
@@ -57,8 +57,8 @@ public class Config {
         @Setter(onMethod_ = @NonNull, onParam_ = @NonNull)
         public static class CommandBlock {
             private String type = "en_us";
-            private Boolean byConsole = false;
-            private Boolean byPlayer = true;
+            private boolean byConsole = false;
+            private boolean byPlayer = true;
         }
     }
 
@@ -66,20 +66,20 @@ public class Config {
     @Setter(onMethod_ = @NonNull, onParam_ = @NonNull)
     public static class Database {
         private DatabaseType type = DatabaseType.H2;
-        private String name = BuildConstant.PROJECT_NAME.toLowerCase();
+        private String name = BuildConstant.PROJECT_LOWERCASE_NAME;
         private String host = "127.0.0.1";
-        private Integer port = 3306;
+        private int port = 3306;
         private String user = "root";
         private String password = "password";
         private String parameters = "?autoReconnect=true&useSSL=false&useUnicode=true&characterEncoding=UTF-8";
-        private String prefix = BuildConstant.PROJECT_NAME.toLowerCase() + "_";
+        private String prefix = BuildConstant.PROJECT_LOWERCASE_NAME + "_";
         private final PoolSettings poolSettings = new PoolSettings();
 
         @Getter(onMethod_ = @NonNull)
         @Setter(onMethod_ = @NonNull, onParam_ = @NonNull)
         public static class PoolSettings {
-            private Integer maxSize = 10;
-            private Integer minIdle = 10;
+            private int maxSize = 10;
+            private int minIdle = 10;
             private final TimeSetting maxLifetime = new TimeSetting(1800000L, TimeUnit.MILLISECONDS);
             private final TimeSetting keepaliveTime = new TimeSetting(0L, TimeUnit.MILLISECONDS);
             private final TimeSetting timeout = new TimeSetting(5000L, TimeUnit.MILLISECONDS);
@@ -89,7 +89,7 @@ public class Config {
     @Getter(onMethod_ = @NonNull)
     @Setter(onMethod_ = @NonNull, onParam_ = @NonNull)
     public static class Executor {
-        private Integer maxPoolSize = 100;
+        private int maxPoolSize = 100;
         private final TimeSetting shutdownTimeout = new TimeSetting(5L, TimeUnit.SECONDS);
     }
 
@@ -97,17 +97,17 @@ public class Config {
     @Setter(onMethod_ = @NonNull, onParam_ = @NonNull)
     public static class Proxy {
         private final Set<String> clusters = new CopyOnWriteArraySet<>();
-        private Boolean bungeecord = false;
-        private Boolean velocity = false;
+        private boolean bungeecord = false;
+        private boolean velocity = false;
         private final Redis redis = new Redis();
 
         @Getter(onMethod_ = @NonNull)
         @Setter(onMethod_ = @NonNull, onParam_ = @NonNull)
         public static class Redis implements EnableSetting {
-            private Boolean enable = false;
+            private boolean enable = false;
             private String host = "127.0.0.1";
-            private Integer port = 6379;
-            private Boolean ssl = false;
+            private int port = 6379;
+            private boolean ssl = false;
             private String user = "root";
             private String password = "password";
         }
@@ -116,8 +116,8 @@ public class Config {
     @Getter(onMethod_ = @NonNull)
     @Setter(onMethod_ = @NonNull, onParam_ = @NonNull)
     public static class Internal implements EnableSetting {
-        private Boolean enable = true;
-        private Boolean unregisterCommandOnReload = false;
+        private boolean enable = true;
+        private boolean unregisterCommandOnReload = false;
         private final Set<String> vanillaCommandsToRemove = new CopyOnWriteArraySet<>();
     }
 
@@ -151,6 +151,6 @@ public class Config {
     @Getter(onMethod_ = @NonNull)
     @Setter(onMethod_ = @NonNull, onParam_ = @NonNull)
     public static class Metrics implements EnableSetting {
-        private Boolean enable = true;
+        private boolean enable = true;
     }
 }

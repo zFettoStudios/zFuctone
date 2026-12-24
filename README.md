@@ -26,7 +26,7 @@ Inspired by the **[FlectonePulse](https://github.com/Flectone/FlectonePulse)** p
 
 ## Key Features
 
-* **Unified Cross-Platform API:** Write commands, event listeners, permissions, placeholders, and scheduled tasks once using platform-independent abstractions (`PlatformPlayer`, `CommandRegistry`, `TaskScheduler`).
+* **Unified Cross-Platform API:** Write commands, event listeners, permissions, placeholders, and scheduled tasks once using platform-independent abstractions (`PlatformUser`, `CommandRegistry`, `TaskScheduler`).
 * **Modular Lifecycle (`SimpleModule` & `ExtendedModule`):** Structured module registration, enabling, disabling, and hot-reloading via `ModuleController`.
 * **Cached & Reactive Core References (`LazyInstance`):** Lightweight versioned lazy wrappers with built-in instance caching that automatically refresh references if the core instance is reloaded or replaced via `ZFuctoneProvider`.
 * **Asynchronous YAML Configuration (`FileFacade`):** Declarative configuration mapping powered by Jackson 3 and `@FilePath`.

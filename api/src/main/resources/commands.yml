@@ -42,10 +42,16 @@ actions:
 
 send_message:
   type: "SEND_MESSAGE"
-  recipient: "player" # ValueString, if all_players_is_recipients: true, this not recipient
-  all_players_is_recipients: false
-  console_is_recipient: false
   message: "message"
+  recipients:
+    values: "player" # ValueString
+    add_console: false
+    add_server_players: false
+    add_proxy_players: false
+    condition:
+      enable: false
+      type: "DEFAULT" # PERMISSION
+      arguments: ""
   destination:
 
     # action_bar

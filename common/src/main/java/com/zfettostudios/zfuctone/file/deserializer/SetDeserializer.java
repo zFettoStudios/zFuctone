@@ -24,15 +24,20 @@ public class SetDeserializer extends ValueDeserializer<Set<Object>> {
 
     @Override
     public ValueDeserializer<?> createContextual(DeserializationContext context, BeanProperty property) {
-        if (property != null) {
-            JavaType elementType = property.getType().containedType(0);
-            if (elementType != null) {
-                ValueDeserializer<Object> found = context.findContextualValueDeserializer(elementType, property);
-                return new SetDeserializer(found);
-            }
+        JavaType setType = property != null ? property.getType() : context.getContextualType();
+        if (setType != null) {
+            JavaType elementType = setType.containedType(0);
+
+            if (elementType != null)
+                return new SetDeserializer(context.findContextualValueDeserializer(elementType, property));
         }
 
         return this;
+    }
+
+    @Override
+    public boolean isCachable() {
+        return true;
     }
 
     @Override
@@ -42,7 +47,7 @@ public class SetDeserializer extends ValueDeserializer<Set<Object>> {
 
     @Override
     public Set<Object> getAbsentValue(DeserializationContext context) {
-        return null;
+        return new CopyOnWriteArraySet<>();
     }
 
     @Override
@@ -59,27 +64,39 @@ public class SetDeserializer extends ValueDeserializer<Set<Object>> {
 
     @Override
     public Set<Object> deserialize(JsonParser parser, DeserializationContext context, Set<Object> intoValue) throws JacksonException {
-        if (parser.currentToken() == JsonToken.VALUE_NULL) {
-            if (intoValue != null) intoValue.clear();
-            return intoValue == null ? new CopyOnWriteArraySet<>() : intoValue;
+        if (intoValue == null) {
+            intoValue = new CopyOnWriteArraySet<>();
+        } else {
+            try {
+                intoValue.clear();
+            } catch (UnsupportedOperationException e) {
+                intoValue = new CopyOnWriteArraySet<>();
+            }
         }
 
-        if (intoValue == null) intoValue = new CopyOnWriteArraySet<>();
-        else intoValue.clear();
+        if (parser.currentToken() == JsonToken.VALUE_NULL) return intoValue;
 
         if (!parser.isExpectedStartArrayToken()) {
-            Object value = elementDeserializer != null ? elementDeserializer.deserialize(parser, context) : parser.getValueAsString();
+            Object value = readElement(parser, context);
             if (value != null) intoValue.add(value);
             return intoValue;
         }
 
+        Set<Object> buffer = new CopyOnWriteArraySet<>();
         while (parser.nextToken() != JsonToken.END_ARRAY) {
             if (parser.currentToken() == JsonToken.VALUE_NULL) continue;
 
-            Object value = elementDeserializer != null ? elementDeserializer.deserialize(parser, context) : parser.getValueAsString();
-            if (value != null) intoValue.add(value);
+            Object value = readElement(parser, context);
+            if (value != null) buffer.add(value);
         }
 
+        if (!buffer.isEmpty()) intoValue.addAll(buffer);
         return intoValue;
+    }
+
+    private Object readElement(JsonParser parser, DeserializationContext context) throws JacksonException {
+        return elementDeserializer != null
+            ? elementDeserializer.deserialize(parser, context)
+            : context.readValue(parser, Object.class);
     }
 }

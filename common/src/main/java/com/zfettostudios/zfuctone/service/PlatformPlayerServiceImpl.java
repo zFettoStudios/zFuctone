@@ -1,10 +1,10 @@
 package com.zfettostudios.zfuctone.service;
 
 import com.zfettostudios.zfuctone.ZFuctone;
-import com.zfettostudios.zfuctone.model.value.Range;
+import com.zfettostudios.zfuctone.model.value.range.Range;
 import com.zfettostudios.zfuctone.platform.registry.ListenerRegistry;
 import com.zfettostudios.zfuctone.platform.adapter.PlatformPlayerAdapter;
-import com.zfettostudios.zfuctone.platform.entity.PlatformPlayer;
+import com.zfettostudios.zfuctone.platform.user.PlatformUser;
 import com.zfettostudios.zfuctone.provider.ZFuctoneProvider;
 import com.zfettostudios.zfuctone.service.listener.PlatformPlayerServiceListener;
 import com.zfettostudios.zfuctone.util.lazy.LazyInstance;
@@ -23,7 +23,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.Predicate;
 
 public class PlatformPlayerServiceImpl implements PlatformPlayerService {
-    private final Map<UUID, PlatformPlayer> onlinePlayers = new ConcurrentHashMap<>();
+    private final Map<UUID, PlatformUser> onlinePlayers = new ConcurrentHashMap<>();
     private final LazyInstance<PlatformPlayerAdapter> playerAdapter = LazyInstance.build(PlatformPlayerAdapter.class, ZFuctone::playerAdapter);
     private final LazyInstance<ListenerRegistry> listenerRegistry = LazyInstance.build(ListenerRegistry.class, ZFuctone::listenerRegistry);
     private final PlatformPlayerServiceListener listener = new PlatformPlayerServiceListener(this);
@@ -41,34 +41,35 @@ public class PlatformPlayerServiceImpl implements PlatformPlayerService {
     }
 
     @Override
-    public @Nullable PlatformPlayer getPlayer(@NonNull UUID uuid) {
+    public @Nullable PlatformUser getPlayer(@NonNull UUID uuid) {
         return onlinePlayers.get(uuid);
     }
 
     @Override
-    public @Nullable PlatformPlayer getPlayer(@NonNull String nickname) {
+    public @Nullable PlatformUser getPlayer(@NonNull String nickname) {
         return onlinePlayers.get(playerAdapter.get().getUUIDFromNickname(nickname));
     }
 
     @Override
-    public @NonNull List<PlatformPlayer> getPlayers() {
+    public @NonNull List<PlatformUser> getPlayers() {
         return new LinkedList<>(onlinePlayers.values());
     }
 
     @Override
-    public @NonNull List<PlatformPlayer> getPlayers(@NonNull PlatformPlayer... except) {
-        Set<PlatformPlayer> excluded = except.length == 0 ? Set.of() : Set.of(except);
-        List<PlatformPlayer> players = new ArrayList<>(onlinePlayers.size());
+    public @NonNull List<PlatformUser> getPlayers(@NonNull PlatformUser... except) {
+        Set<PlatformUser> excluded = except.length == 0 ? Set.of() : Set.of(except);
+        List<PlatformUser> players = new ArrayList<>(onlinePlayers.size());
 
-        for (PlatformPlayer player : onlinePlayers.values())
+        for (PlatformUser player : onlinePlayers.values())
             if (player != null && !excluded.contains(player)) players.add(player);
 
         return players;
     }
 
     @Override
-    public @NonNull PlatformPlayerService addPlayer(@NonNull PlatformPlayer platformPlayer) {
-        onlinePlayers.put(platformPlayer.uuid(), platformPlayer);
+    public @NonNull PlatformPlayerService addPlayer(@NonNull
+                                                    PlatformUser user) {
+        onlinePlayers.put(user.uuid(), user);
         return this;
     }
 
@@ -85,15 +86,16 @@ public class PlatformPlayerServiceImpl implements PlatformPlayerService {
     }
 
     @Override
-    public @NonNull PlatformPlayer[] getPlayers(@NonNull PlatformPlayer sender, @NonNull Range range) {
-        PlatformPlayer console = ZFuctoneProvider.get().console();
+    public @NonNull PlatformUser[] getPlayers(@NonNull
+                                              PlatformUser sender, @NonNull Range range) {
+        PlatformUser console = ZFuctoneProvider.get().console();
 
         return switch (range.type()) {
             case PROXY, SERVER -> withConsoleFirst(console, onlinePlayers.values());
 
             case PLAYER -> sender.equals(console)
-                ? new PlatformPlayer[]{console}
-                : new PlatformPlayer[]{console, sender};
+                ? new PlatformUser[]{console}
+                : new PlatformUser[]{console, sender};
 
             case PERMISSION -> {
                 String permission = range.value();
@@ -121,33 +123,33 @@ public class PlatformPlayerServiceImpl implements PlatformPlayerService {
 
             case BLOCKS -> {
                 int blocks = range.blocks();
-                if (blocks <= 0) yield new PlatformPlayer[]{console};
+                if (blocks <= 0) yield new PlatformUser[]{console};
 
                 yield filterPlayers(console, player -> checkDistance(sender, player, blocks));
             }
         };
     }
 
-    private PlatformPlayer[] filterPlayers(PlatformPlayer console, Predicate<PlatformPlayer> predicate) {
-        List<PlatformPlayer> matched = new CopyOnWriteArrayList<>();
+    private PlatformUser[] filterPlayers(PlatformUser console, Predicate<PlatformUser> predicate) {
+        List<PlatformUser> matched = new CopyOnWriteArrayList<>();
 
-        for (PlatformPlayer player : onlinePlayers.values())
+        for (PlatformUser player : onlinePlayers.values())
             if (predicate.test(player)) matched.add(player);
 
         return withConsoleFirst(console, matched);
     }
 
-    private PlatformPlayer[] withConsoleFirst(PlatformPlayer console, Collection<PlatformPlayer> players) {
-        PlatformPlayer[] result = new PlatformPlayer[players.size() + 1];
+    private PlatformUser[] withConsoleFirst(PlatformUser console, Collection<PlatformUser> players) {
+        PlatformUser[] result = new PlatformUser[players.size() + 1];
         result[0] = console;
 
         int index = 1;
-        for (PlatformPlayer player : players) result[index++] = player;
+        for (PlatformUser player : players) result[index++] = player;
 
         return result;
     }
 
-    private boolean checkDistance(PlatformPlayer first, PlatformPlayer second, int range) {
+    private boolean checkDistance(PlatformUser first, PlatformUser second, int range) {
         double distance = playerAdapter.get().distance(first.getRawPlayer(), second.getRawPlayer());
         return distance != -1.0 && distance <= range;
     }

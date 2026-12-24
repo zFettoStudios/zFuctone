@@ -6,8 +6,8 @@ import com.zfettostudios.zfuctone.util.Utils;
 
 @UtilityClass
 public class ValueConstant {
-    public final double[] TPS_EMPTY = new double[0];
-    public final String HTTP_USER_AGENT = Utils.format("zFuctone/{} {}", BuildConstant.PROJECT_VERSION, BuildConstant.PROJECT_WEBSITE);
+    public final String HTTP_USER_AGENT = Utils.format("zFuctone/{} {}",
+        BuildConstant.PROJECT_VERSION, BuildConstant.PROJECT_WEBSITE);
     public final String GLOBAL_CLASS_LOADER_NAME = "global";
     public final String MINECRAFT_BRAND = "minecraft:brand";
     public final String LEGACY_RESET_STYLE = "§r";

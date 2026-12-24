@@ -3,8 +3,8 @@ package com.zfettostudios.zfuctone.platform.render;
 import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerBossBar;
 import com.zfettostudios.zfuctone.ZFuctone;
 import com.zfettostudios.zfuctone.model.value.destination.BossBar;
-import com.zfettostudios.zfuctone.platform.entity.MinecraftPlatformPlayer;
-import com.zfettostudios.zfuctone.platform.entity.PlatformPlayer;
+import com.zfettostudios.zfuctone.platform.user.MinecraftUser;
+import com.zfettostudios.zfuctone.platform.user.PlatformUser;
 import com.zfettostudios.zfuctone.scheduler.TaskScheduler;
 import com.zfettostudios.zfuctone.util.lazy.LazyInstance;
 import net.kyori.adventure.text.Component;
@@ -16,8 +16,9 @@ public class MinecraftBossBarRender implements BossBarRender {
     private final LazyInstance<TaskScheduler> taskScheduler = LazyInstance.build(TaskScheduler.class, ZFuctone::taskScheduler);
 
     @Override
-    public @NonNull BossBarRender render(@NonNull PlatformPlayer recipient, @NonNull Component component, @NonNull BossBar bossBar) {
-        if (!recipient.isPlayer() || ((MinecraftPlatformPlayer) recipient).user().getChannel() == null) return this;
+    public @NonNull BossBarRender render(@NonNull
+                                         PlatformUser recipient, @NonNull Component component, @NonNull BossBar bossBar) {
+        if (!recipient.isConsole() || ((MinecraftUser) recipient).user().getChannel() == null) return this;
 
         UUID bossBarUUID = UUID.randomUUID();
 
@@ -28,10 +29,10 @@ public class MinecraftBossBarRender implements BossBarRender {
         addWrapper.setOverlay(bossBar.overlay());
         addWrapper.setColor(bossBar.color());
 
-        ((MinecraftPlatformPlayer) recipient).user().sendPacket(addWrapper);
+        ((MinecraftUser) recipient).user().sendPacket(addWrapper);
 
         taskScheduler.get().runAsyncLater(() ->
-            ((MinecraftPlatformPlayer) recipient).user().sendPacket(new WrapperPlayServerBossBar(bossBarUUID, WrapperPlayServerBossBar.Action.REMOVE)), bossBar.times().stay());
+            ((MinecraftUser) recipient).user().sendPacket(new WrapperPlayServerBossBar(bossBarUUID, WrapperPlayServerBossBar.Action.REMOVE)), bossBar.times().stay());
 
         return this;
     }

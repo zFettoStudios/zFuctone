@@ -15,6 +15,6 @@ import com.zfettostudios.zfuctone.annotation.NonNull;
 @NoArgsConstructor
 @Accessors(fluent = true)
 public class TimeSetting {
-    private Long duration;
+    private long duration;
     private TimeUnit timeUnit;
 }

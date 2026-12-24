@@ -7,7 +7,7 @@ import com.zfettostudios.zfuctone.file.FileFacade;
 import com.zfettostudios.zfuctone.model.config.IntegrationConfig;
 import com.zfettostudios.zfuctone.model.config.PlaceholderConfig;
 import com.zfettostudios.zfuctone.model.context.FormattingContext;
-import com.zfettostudios.zfuctone.platform.entity.PlatformPlayer;
+import com.zfettostudios.zfuctone.platform.user.PlatformUser;
 import com.zfettostudios.zfuctone.util.lazy.LazyInstance;
 import com.zfettostudios.zfuctone.annotation.NonNull;
 import com.zfettostudios.zfuctone.annotation.Nullable;
@@ -39,7 +39,7 @@ public class PlaceholderRegistryImpl implements PlaceholderRegistry {
         if (modulePlaceholders == null) modulePlaceholders = new ConcurrentHashMap<>();
 
         modulePlaceholders.put(name, context -> {
-            PlatformPlayer player = context.getSender();
+            PlatformUser player = context.getSender();
             if (player == null || !player.hasPermission(permission)) return null;
 
             return handler.apply(context);

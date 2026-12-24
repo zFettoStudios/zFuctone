@@ -2,7 +2,7 @@ package com.zfettostudios.zfuctone.factory;
 
 import lombok.experimental.UtilityClass;
 
-import com.zfettostudios.zfuctone.platform.entity.PlatformPlayer;
+import com.zfettostudios.zfuctone.platform.user.PlatformUser;
 import com.zfettostudios.zfuctone.platform.cloud.mapper.PaperSenderMapper;
 import com.zfettostudios.zfuctone.provider.ZFuctoneProvider;
 import org.bukkit.command.CommandSender;
@@ -15,13 +15,13 @@ import org.incendo.cloud.paper.PaperCommandManager;
 
 @UtilityClass
 public class PaperCommandManagerFactory {
-    public CommandManager<PlatformPlayer> build() {
+    public CommandManager<PlatformUser> build() {
         return PaperCommandManager.builder(new PaperSenderMapper())
             .executionCoordinator(ExecutionCoordinator.asyncCoordinator())
             .buildOnEnable(ZFuctoneProvider.get().getLoader(JavaPlugin.class));
     }
 
-    public CommandManager<PlatformPlayer> buildLegacy(SenderMapper<CommandSender, PlatformPlayer> senderMapper) {
+    public CommandManager<PlatformUser> buildLegacy(SenderMapper<CommandSender, PlatformUser> senderMapper) {
         return new LegacyPaperCommandManager<>(
             ZFuctoneProvider.get().getLoader(JavaPlugin.class),
             ExecutionCoordinator.asyncCoordinator(),

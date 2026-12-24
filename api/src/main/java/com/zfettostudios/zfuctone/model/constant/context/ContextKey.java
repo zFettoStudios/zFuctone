@@ -18,8 +18,8 @@ public class ContextKey {
     public static final ContextKey COMMAND_CONTEXT = of("cloud:command_context");
     public static final ContextKey COMMAND_VALUE = of("zfuctone:command_value");
 
-    public static final ContextKey TAG_ARGUMENTS = of("zfuctone:formatter:tag_arguments");
     public static final ContextKey TAG_RESOLVER = of("zfuctone:formatter:tag_resolver");
+    public static final ContextKey TAG_ARGUMENTS = of("zfuctone:formatter:tag_arguments");
 
     private final String key;
 

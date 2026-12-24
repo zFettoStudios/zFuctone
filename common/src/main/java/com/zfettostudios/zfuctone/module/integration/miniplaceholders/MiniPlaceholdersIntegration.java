@@ -6,7 +6,7 @@ import com.zfettostudios.zfuctone.provider.ZFuctoneProvider;
 import com.zfettostudios.zfuctone.model.config.IntegrationConfig;
 import com.zfettostudios.zfuctone.model.constant.BuildConstant;
 import com.zfettostudios.zfuctone.module.integration.IntegrationHook;
-import com.zfettostudios.zfuctone.platform.entity.PlatformPlayer;
+import com.zfettostudios.zfuctone.platform.user.PlatformUser;
 import com.zfettostudios.zfuctone.platform.registry.PlaceholderRegistry;
 import com.zfettostudios.zfuctone.scheduler.TaskScheduler;
 import com.zfettostudios.zfuctone.service.PlatformPlayerService;
@@ -59,10 +59,10 @@ public class MiniPlaceholdersIntegration implements IntegrationHook<MiniPlacehol
                     Optional<UUID> uuid = audience.get(Identity.UUID);
                     if (uuid.isEmpty()) return Tag.preProcessParsed("");
 
-                    PlatformPlayer sender = playerService.get().getPlayer(uuid.get());
+                    PlatformUser sender = playerService.get().getPlayer(uuid.get());
                     if (sender == null) return Tag.preProcessParsed("");
 
-                    FormattingContext formattingContext = FormattingContext.build();
+                    FormattingContext formattingContext = FormattingContext.empty();
                     formattingContext.setSender(sender);
 
                     return Tag.preProcessParsed(placeholder.getValue().apply(formattingContext));

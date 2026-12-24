@@ -14,6 +14,6 @@ import com.zfettostudios.zfuctone.annotation.NonNull;
 @NoArgsConstructor
 @Accessors(fluent = true)
 public class CooldownSetting implements EnableSetting {
-    private Boolean enable = false;
-    private Long duration = 20L;
+    private boolean enable = false;
+    private long duration = 20L;
 }

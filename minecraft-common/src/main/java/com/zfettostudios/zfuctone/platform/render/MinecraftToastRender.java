@@ -11,8 +11,8 @@ import com.github.retrooper.packetevents.protocol.item.type.ItemTypes;
 import com.github.retrooper.packetevents.resources.ResourceLocation;
 import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerUpdateAdvancements;
 import com.zfettostudios.zfuctone.model.value.destination.Toast;
-import com.zfettostudios.zfuctone.platform.entity.MinecraftPlatformPlayer;
-import com.zfettostudios.zfuctone.platform.entity.PlatformPlayer;
+import com.zfettostudios.zfuctone.platform.user.MinecraftUser;
+import com.zfettostudios.zfuctone.platform.user.PlatformUser;
 import net.kyori.adventure.text.Component;
 import com.zfettostudios.zfuctone.annotation.NonNull;
 
@@ -24,8 +24,9 @@ import java.util.concurrent.ConcurrentHashMap;
 
 public class MinecraftToastRender implements ToastRender {
     @Override
-    public @NonNull ToastRender render(@NonNull PlatformPlayer recipient, @NonNull Component title, @NonNull Toast toast) {
-        if (!recipient.isPlayer() || ((MinecraftPlatformPlayer) recipient).user().getChannel() == null) return this;
+    public @NonNull ToastRender render(@NonNull
+                                       PlatformUser recipient, @NonNull Component title, @NonNull Toast toast) {
+        if (!recipient.isConsole() || ((MinecraftUser) recipient).user().getChannel() == null) return this;
 
         ItemType itemType = ItemTypes.getByName(toast.icon());
 
@@ -49,12 +50,12 @@ public class MinecraftToastRender implements ToastRender {
                     List.of(criteria), false))),
             Set.of(), Map.of(advancementId, new AdvancementProgress(progressMap)), true);
 
-        ((MinecraftPlatformPlayer) recipient).user().sendPacket(showPacket);
+        ((MinecraftUser) recipient).user().sendPacket(showPacket);
 
         WrapperPlayServerUpdateAdvancements removePacket = new WrapperPlayServerUpdateAdvancements(
             false, List.of(), Set.of(advancementId), Map.of(), false);
 
-        ((MinecraftPlatformPlayer) recipient).user().sendPacket(removePacket);
+        ((MinecraftUser) recipient).user().sendPacket(removePacket);
 
         return this;
     }

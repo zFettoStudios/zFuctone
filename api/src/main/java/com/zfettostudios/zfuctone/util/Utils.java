@@ -4,11 +4,14 @@ import com.zfettostudios.zfuctone.ZFuctone;
 import com.zfettostudios.zfuctone.annotation.config.FilePath;
 import com.zfettostudios.zfuctone.annotation.config.LocaleName;
 import com.zfettostudios.zfuctone.exception.AnnotationNotFoundException;
-import com.zfettostudios.zfuctone.model.constant.EmptyArraysConstant;
+import com.zfettostudios.zfuctone.model.constant.EmptyConstant;
 import com.zfettostudios.zfuctone.resolver.ReflectionResolver;
 import com.zfettostudios.zfuctone.util.lazy.LazyInstance;
 import com.zfettostudios.zfuctone.annotation.NonNull;
 import com.zfettostudios.zfuctone.annotation.Nullable;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.DeserializationContext;
+import tools.jackson.databind.JsonNode;
 
 import lombok.experimental.UtilityClass;
 
@@ -21,6 +24,24 @@ import java.util.concurrent.ConcurrentHashMap;
 public class Utils {
     private final LazyInstance<ReflectionResolver> reflectionResolver = LazyInstance.build(ReflectionResolver.class,
         ZFuctone::reflectionResolver);
+
+    public <E extends Enum<E>> E parseEnumOrDefault(@Nullable JsonNode node, @NonNull DeserializationContext context,
+                                                     @NonNull Class<E> enumClass, @NonNull E fallback) {
+        requireNonNull(context, "context");
+        requireNonNull(enumClass, "enumClass");
+        requireNonNull(fallback, "fallback");
+
+        if (node == null || node.isMissingNode() || node.isNull()) return fallback;
+
+        E value = null;
+
+        try {
+            value = context.readTreeAsValue(node, enumClass);
+        } catch (JacksonException _) {
+        }
+
+        return value != null ? value : fallback;
+    }
 
     public static <T> @NonNull T requireNonNull(@Nullable T object, @NonNull String name) {
         if (name == null) throw new NullPointerException("argument name was passed as null");
@@ -66,7 +87,7 @@ public class Utils {
         return sb.toString();
     }
 
-    public @NonNull String getLocaleName(@NonNull Class<?> type) {
+    public @NonNull String getLocale(@NonNull Class<?> type) {
         requireNonNull(type, "type");
 
         String locale;
@@ -88,7 +109,7 @@ public class Utils {
         requireNonNull(path, "path");
 
         int length = path.length();
-        if (length == 0) return EmptyArraysConstant.STRING;
+        if (length == 0) return EmptyConstant.ARRAY_STRING;
 
         if (path.indexOf('[') < 0) return splitByDotFast(path, length);
 
@@ -127,7 +148,7 @@ public class Utils {
 
         if (start < length) result = append(result, size++, path.substring(start, length));
 
-        return size == 0 ? EmptyArraysConstant.STRING
+        return size == 0 ? EmptyConstant.ARRAY_STRING
             : (size == result.length ? result : Arrays.copyOf(result, size));
     }
 
@@ -148,7 +169,7 @@ public class Utils {
 
         if (start < length) result = append(result, size++, path.substring(start, length));
 
-        return size == 0 ? EmptyArraysConstant.STRING
+        return size == 0 ? EmptyConstant.ARRAY_STRING
             : (size == result.length ? result : Arrays.copyOf(result, size));
     }
 
@@ -207,9 +228,14 @@ public class Utils {
         requireNonNull(keyClass, "keyClass");
         requireNonNull(valueClass, "valueClass");
 
+        if (map.isEmpty()) return true;
+
         for (Map.Entry<?, ?> entry : map.entrySet()) {
-            if (!entry.getKey().getClass().equals(keyClass)) return false;
-            if (entry.getValue() == null || !entry.getValue().getClass().equals(valueClass)) return false;
+            Object key = entry.getKey();
+            if (key == null || key.getClass() != keyClass) return false;
+
+            Object value = entry.getValue();
+            if (value == null || value.getClass() != valueClass) return false;
         }
 
         return true;

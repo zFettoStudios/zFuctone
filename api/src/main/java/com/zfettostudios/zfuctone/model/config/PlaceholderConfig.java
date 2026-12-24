@@ -18,14 +18,14 @@ import java.util.concurrent.ConcurrentHashMap;
 @Accessors(fluent = true)
 @FilePath(path = "placeholder")
 public class PlaceholderConfig implements EnableSetting {
-    private Boolean enable = true;
+    private boolean enable = true;
     private final Map<String, PlaceholderValueSetting> values = new ConcurrentHashMap<>();
     private final Standard standard = new Standard();
 
     @Getter(onMethod_ = @NonNull)
     @Setter(onMethod_ = @NonNull, onParam_ = @NonNull)
     public static class Standard implements EnableSetting {
-        private Boolean enable = true;
+        private boolean enable = true;
 
         private final PlaceholderSetting projectAuthors = new PlaceholderSetting("project_authors");
         private final PlaceholderSetting projectDescription = new PlaceholderSetting("project_description");

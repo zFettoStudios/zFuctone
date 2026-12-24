@@ -2,8 +2,8 @@ package com.zfettostudios.zfuctone.model.context;
 
 import com.zfettostudios.zfuctone.model.constant.context.ContextKey;
 import com.zfettostudios.zfuctone.model.constant.context.ContextType;
-import com.zfettostudios.zfuctone.model.value.text.ValueString;
-import com.zfettostudios.zfuctone.platform.entity.PlatformPlayer;
+import com.zfettostudios.zfuctone.model.value.text.ListOrString;
+import com.zfettostudios.zfuctone.platform.user.PlatformUser;
 import com.zfettostudios.zfuctone.provider.FactoryProvider;
 import com.zfettostudios.zfuctone.annotation.NonNull;
 import com.zfettostudios.zfuctone.annotation.Nullable;
@@ -11,8 +11,8 @@ import com.zfettostudios.zfuctone.annotation.Nullable;
 import java.util.Map;
 
 public interface FormattingContext {
-    static @NonNull FormattingContext build() {
-        return FactoryProvider.modelFactory().buildFormattingContext();
+    static @NonNull FormattingContext empty() {
+        return FactoryProvider.modelFactory().emptyFormattingContext();
     }
 
     @NonNull FormattingContext set(@NonNull ContextKey key, @NonNull Object value);
@@ -21,25 +21,32 @@ public interface FormattingContext {
 
     @Nullable Object get(@NonNull ContextKey key);
 
-    @Nullable FormattingContext remove(@NonNull ContextKey key);
+    @NonNull FormattingContext remove(@NonNull ContextKey key);
 
-    @NonNull FormattingContext setSender(@NonNull PlatformPlayer sender);
+    @NonNull FormattingContext setSender(@NonNull
+                                         PlatformUser sender);
 
-    @Nullable PlatformPlayer getSender();
+    @Nullable
+    PlatformUser getSender();
 
-    @NonNull FormattingContext setRecipient(@NonNull PlatformPlayer recipient);
+    @NonNull FormattingContext setRecipient(@NonNull
+                                            PlatformUser recipient);
 
-    @Nullable PlatformPlayer getRecipient();
+    @Nullable
+    PlatformUser getRecipient();
 
-    @NonNull FormattingContext setRawText(@NonNull ValueString rawText);
+    @NonNull FormattingContext setRawText(@NonNull
+                                          ListOrString rawText);
 
-    @Nullable ValueString getRawText();
+    @Nullable
+    ListOrString getRawText();
 
-    @NonNull Map<String, Object> getRawContext();
+    @NonNull Map<ContextKey, Object> getRawContext();
 
     @NonNull ContextType getType();
 
     @NonNull FormattingContext setType(@NonNull ContextType type);
 
     @NonNull FormattingContext copy();
+    @NonNull FormattingContext clear();
 }

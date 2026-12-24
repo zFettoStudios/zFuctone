@@ -14,7 +14,7 @@ import com.zfettostudios.zfuctone.model.value.command.sub.SubCommand;
 import com.zfettostudios.zfuctone.model.value.command.sub.SubCommands;
 import com.zfettostudios.zfuctone.platform.cloud.parser.PlayerParser;
 import com.zfettostudios.zfuctone.platform.cloud.parser.WorldParser;
-import com.zfettostudios.zfuctone.platform.entity.PlatformPlayer;
+import com.zfettostudios.zfuctone.platform.user.PlatformUser;
 import com.zfettostudios.zfuctone.platform.registry.CommandRegistry;
 import com.zfettostudios.zfuctone.platform.registry.ListenerRegistry;
 import com.zfettostudios.zfuctone.platform.registry.PermissionRegistry;
@@ -92,8 +92,8 @@ public class CommandConstructorImpl implements CommandConstructor {
         if (!command.displayInTab()) notDisplayInTabAliases.add(aliases);
 
         commandRegistry.get().register(CommandConstructor.class, manager -> {
-            Command.Builder<PlatformPlayer> builder = hasDescription
-                ? manager.commandBuilder(name, Description.description(command.description()), tail)
+            Command.Builder<PlatformUser> builder = hasDescription
+                ? manager.commandBuilder(name, Description.description(command.description().asString()), tail)
                 : manager.commandBuilder(name, tail);
 
             registerSubCommands(manager, builder, command, command.subCommands());
@@ -102,12 +102,12 @@ public class CommandConstructorImpl implements CommandConstructor {
         });
     }
 
-    private Command.Builder<PlatformPlayer> commonHandler(Command.Builder<PlatformPlayer> builder,
-                                                          CommandValue command) {
+    private Command.Builder<PlatformUser> commonHandler(Command.Builder<PlatformUser> builder,
+                                                        CommandValue command) {
         return builder.handler(context -> {
-            PlatformPlayer sender = context.sender();
+            PlatformUser sender = context.sender();
 
-            FormattingContext formattingContext = FormattingContext.build();
+            FormattingContext formattingContext = FormattingContext.empty();
 
             formattingContext.setType(ContextType.COMMAND);
             formattingContext.setSender(sender);
@@ -139,7 +139,7 @@ public class CommandConstructorImpl implements CommandConstructor {
         return this;
     }
 
-    private void registerSubCommands(CommandManager<PlatformPlayer> manager, Command.Builder<PlatformPlayer> parent,
+    private void registerSubCommands(CommandManager<PlatformUser> manager, Command.Builder<PlatformUser> parent,
                                      CommandValue command, SubCommands subs) {
         if (subs == null || !subs.enable()) return;
 
@@ -152,12 +152,12 @@ public class CommandConstructorImpl implements CommandConstructor {
             String name = aliases.getFirst();
             String[] tail = Utils.tailAfter(aliases, 0);
 
-            Command.Builder<PlatformPlayer> builder;
+            Command.Builder<PlatformUser> builder;
 
             if (sub.isInput()) builder = applyArgument(parent, sub);
             else {
                 builder = sub.description() != null && !sub.description().isEmpty()
-                    ? parent.literal(name, Description.description(sub.description()), tail)
+                    ? parent.literal(name, Description.description(sub.description().asString()), tail)
                     : parent.literal(name, tail);
             }
 
@@ -169,7 +169,7 @@ public class CommandConstructorImpl implements CommandConstructor {
         }
     }
 
-    private Command.Builder<PlatformPlayer> applyArgument(Command.Builder<PlatformPlayer> builder, SubCommand subCommand) {
+    private Command.Builder<PlatformUser> applyArgument(Command.Builder<PlatformUser> builder, SubCommand subCommand) {
         SubCommand.InputType type = subCommand.inputType() != null ? subCommand.inputType() :
             SubCommand.InputType.STRING;
 
@@ -190,13 +190,13 @@ public class CommandConstructorImpl implements CommandConstructor {
         };
     }
 
-    private <T extends Number> Command.Builder<PlatformPlayer> applyNumber(Command.Builder<PlatformPlayer> builder,
-                                                SubCommand.Range range, Class<T> numberClass, String name) {
+    private <T extends Number> Command.Builder<PlatformUser> applyNumber(Command.Builder<PlatformUser> builder,
+                                                                         SubCommand.Range range, Class<T> numberClass, String name) {
         boolean useRange = range != null && range.enable();
         Number min = useRange ? range.min() : null;
         Number max = useRange ? range.max() : null;
 
-        ParserDescriptor<PlatformPlayer, ?> parser = switch (numberClass) {
+        ParserDescriptor<PlatformUser, ?> parser = switch (numberClass) {
             case Class<?> c when c == Double.class -> useRange
                 ? DoubleParser.doubleParser(
                     min != null ? min.doubleValue() : Double.MIN_VALUE,

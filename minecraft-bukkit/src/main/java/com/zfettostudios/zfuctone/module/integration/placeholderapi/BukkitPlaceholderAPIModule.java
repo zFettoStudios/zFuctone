@@ -1,7 +1,7 @@
 package com.zfettostudios.zfuctone.module.integration.placeholderapi;
 
 import com.zfettostudios.zfuctone.module.integration.IntegrationHook;
-import com.zfettostudios.zfuctone.platform.entity.PlatformPlayer;
+import com.zfettostudios.zfuctone.platform.user.PlatformUser;
 import com.zfettostudios.zfuctone.provider.ZFuctoneProvider;
 import me.clip.placeholderapi.PlaceholderAPI;
 import org.bukkit.entity.Player;
@@ -17,7 +17,8 @@ public class BukkitPlaceholderAPIModule extends PlaceholderAPIModuleImpl {
     }
 
     @Override
-    public @NonNull String setPlaceholders(@Nullable PlatformPlayer sender, @NonNull String input) {
+    public @NonNull String setPlaceholders(@Nullable
+                                           PlatformUser sender, @NonNull String input) {
         if (!isEnable()) return input;
         if (sender == null || !(sender.getRawPlayer() instanceof Player player))
             return setPlaceholders(input);

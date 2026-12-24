@@ -16,19 +16,29 @@ import com.zfettostudios.zfuctone.annotation.NonNull;
 @AllArgsConstructor
 @NoArgsConstructor
 public class HeadText implements Destination {
-    @Builder.Default private boolean visibleToSelf = true;
-    @Builder.Default private boolean hideWhenSneaking = false;
-    @Builder.Default private boolean filterIgnores = false;
-    @Builder.Default private boolean movable = true;
-    @Builder.Default private int row = 0;
-    @Builder.Default private int maxCount = 1;
+    private boolean visibleToSelf;
+    private boolean hideWhenSneaking;
+    private boolean filterIgnores;
+    private boolean movable;
+    private int row;
+    private int maxCount;
     private double distance;
-    @Builder.Default private Times times = new Times(0, 0, 0);
-    @Builder.Default private Modern modern = new Modern();
+    private Times times;
+    private Modern modern;
 
     @Override
     public @NonNull Type type() {
         return Type.HEAD_TEXT;
+    }
+
+    public static class HeadTextBuilder {
+        public @NonNull HeadText build() {
+            if (times == null) times = new Times();
+            if (modern == null) modern = Modern.builder().build();
+
+            return new HeadText(visibleToSelf, hideWhenSneaking, filterIgnores, movable, row,
+                maxCount, distance, times, modern);
+        }
     }
 
     @Builder
@@ -36,20 +46,34 @@ public class HeadText implements Destination {
     @Setter(onMethod_ = @NonNull, onParam_ = @NonNull)
     @Accessors(fluent = true)
     @AllArgsConstructor
-    @NoArgsConstructor
     public static class Modern {
-        @Builder.Default private boolean enable = true;
-        @Builder.Default private boolean hasShadow = true;
-        @Builder.Default private boolean seeThrough = false;
-        @Builder.Default private boolean disableSeeThroughWhenSneaking = true;
-        @Builder.Default private String background = "#00000040";
-        @Builder.Default private float offsetX = 0F;
-        @Builder.Default private float offsetY = 0.2F;
-        @Builder.Default private float offsetZ = 0F;
-        @Builder.Default private float scale = 1.0F;
-        @Builder.Default private boolean scaleWithPlayer = false;
-        @Builder.Default private float space = 0.3F;
-        @Builder.Default private Billboard billboard = Billboard.CENTER;
+        private boolean enable;
+        private boolean hasShadow;
+        private boolean seeThrough;
+        private boolean disableSeeThroughWhenSneaking;
+        private String background;
+        private float offsetX;
+        private float offsetY;
+        private float offsetZ;
+        private float scale;
+        private boolean scaleWithPlayer;
+        private float space;
+        private Billboard billboard;
+
+        public static @NonNull Modern empty() {
+            return new Modern(false, false, false, false,
+                "", 0, 0, 0, 0, false, 0, Billboard.CENTER);
+        }
+
+        public static class ModernBuilder {
+            public @NonNull Modern build() {
+                if (background == null) background = "";
+                if (billboard == null) billboard = Billboard.CENTER;
+
+                return new Modern(enable, hasShadow, seeThrough, disableSeeThroughWhenSneaking,
+                    background, offsetX, offsetY, offsetZ, scale, scaleWithPlayer, space, billboard);
+            }
+        }
 
         public enum Billboard {
             FIXED,

@@ -5,7 +5,7 @@ import com.zfettostudios.zfuctone.model.event.player.PlayerCommandSendEvent;
 import com.zfettostudios.zfuctone.model.event.player.PlayerJoinEvent;
 import com.zfettostudios.zfuctone.model.event.player.PlayerQuitEvent;
 import com.zfettostudios.zfuctone.platform.adapter.PlatformPlayerAdapter;
-import com.zfettostudios.zfuctone.platform.entity.PlatformPlayer;
+import com.zfettostudios.zfuctone.platform.user.PlatformUser;
 import com.zfettostudios.zfuctone.platform.registry.ListenerRegistry;
 import com.zfettostudios.zfuctone.service.PlatformPlayerService;
 import com.zfettostudios.zfuctone.util.lazy.LazyInstance;
@@ -22,7 +22,7 @@ public class PlatformListener {
         ZFuctone::playerService);
 
     protected void executePlayerJoin(Object rawPlayer, Runnable removeJoinMessage) {
-        PlatformPlayer player = PlatformPlayer.build(rawPlayer);
+        PlatformUser player = PlatformUser.build(rawPlayer);
         if (player == null) return;
 
         listenerRegistry.get().run(PlayerJoinEvent.class, new PlayerJoinEvent(player, removeJoinMessage));
@@ -32,7 +32,7 @@ public class PlatformListener {
         UUID uuid = playerAdapter.get().getUUID(rawPlayer);
         if (uuid == null) return;
 
-        PlatformPlayer player = playerService.get().getPlayer(uuid);
+        PlatformUser player = playerService.get().getPlayer(uuid);
         if (player == null) return;
 
         listenerRegistry.get().run(PlayerQuitEvent.class, new PlayerQuitEvent(player, removeQuitMessage));
@@ -42,7 +42,7 @@ public class PlatformListener {
         UUID uuid = playerAdapter.get().getUUID(rawPlayer);
         if (uuid == null) return;
 
-        PlatformPlayer player = playerService.get().getPlayer(uuid);
+        PlatformUser player = playerService.get().getPlayer(uuid);
         if (player == null) return;
 
         listenerRegistry.get().run(PlayerCommandSendEvent.class, new PlayerCommandSendEvent(player, removeCommand));

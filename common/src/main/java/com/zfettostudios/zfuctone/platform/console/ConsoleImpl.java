@@ -13,7 +13,7 @@ import com.zfettostudios.zfuctone.model.value.destination.ScreenText;
 import com.zfettostudios.zfuctone.model.value.destination.Times;
 import com.zfettostudios.zfuctone.model.value.destination.Toast;
 import com.zfettostudios.zfuctone.platform.adapter.PlatformServerAdapter;
-import com.zfettostudios.zfuctone.platform.entity.PlatformPlayer;
+import com.zfettostudios.zfuctone.platform.user.PlatformUser;
 import com.zfettostudios.zfuctone.provider.ZFuctoneProvider;
 import com.zfettostudios.zfuctone.model.config.Config;
 import com.zfettostudios.zfuctone.model.constant.BuildConstant;
@@ -206,72 +206,72 @@ public class ConsoleImpl implements Console {
     }
 
     @Override
-    public @NonNull PlatformPlayer setOperator(boolean operator) {
+    public @NonNull PlatformUser setOperator(boolean operator) {
         return this;
     }
 
     @Override
-    public @NonNull PlatformPlayer sendMessage(@NonNull Component message) {
+    public @NonNull PlatformUser sendMessage(@NonNull Component message) {
         info(message);
         return this;
     }
 
     @Override
-    public @NonNull PlatformPlayer sendActionBar(@NonNull Component message, long stay) {
+    public @NonNull PlatformUser sendActionBar(@NonNull Component message, long stay) {
         info(message);
         return this;
     }
 
     @Override
-    public @NonNull PlatformPlayer sendBossBar(@NonNull Component message, @NonNull BossBar bossBar) {
+    public @NonNull PlatformUser sendBossBar(@NonNull Component message, @NonNull BossBar bossBar) {
         info(message);
         return this;
     }
 
     @Override
-    public @NonNull PlatformPlayer sendBrand(@NonNull Component message) {
+    public @NonNull PlatformUser sendBrand(@NonNull Component message) {
         info(message);
         return this;
     }
 
     @Override
-    public @NonNull PlatformPlayer sendTitle(@NonNull Component title, @NonNull Component subtitle, @NonNull Times times) {
+    public @NonNull PlatformUser sendTitle(@NonNull Component title, @NonNull Component subtitle, @NonNull Times times) {
         info(title);
         return this;
     }
 
     @Override
-    public @NonNull PlatformPlayer sendTabHeader(@NonNull Component message) {
+    public @NonNull PlatformUser sendTabHeader(@NonNull Component message) {
         info(message);
         return this;
     }
 
     @Override
-    public @NonNull PlatformPlayer sendTabFooter(@NonNull Component message) {
+    public @NonNull PlatformUser sendTabFooter(@NonNull Component message) {
         info(message);
         return this;
     }
 
     @Override
-    public @NonNull PlatformPlayer sendToast(@NonNull Component title, @NonNull Toast toast) {
+    public @NonNull PlatformUser sendToast(@NonNull Component title, @NonNull Toast toast) {
         info(title);
         return this;
     }
 
     @Override
-    public @NonNull PlatformPlayer sendHeadText(@NonNull Component message, @NonNull HeadText headText) {
+    public @NonNull PlatformUser sendHeadText(@NonNull Component message, @NonNull HeadText headText) {
         info(message);
         return this;
     }
 
     @Override
-    public @NonNull PlatformPlayer sendScreenText(@NonNull Component message, @NonNull ScreenText screenText) {
+    public @NonNull PlatformUser sendScreenText(@NonNull Component message, @NonNull ScreenText screenText) {
         info(message);
         return this;
     }
 
     @Override
-    public @NonNull PlatformPlayer playSound(@NonNull SoundSetting sound) {
+    public @NonNull PlatformUser playSound(@NonNull SoundSetting sound) {
         return this;
     }
 
@@ -301,38 +301,38 @@ public class ConsoleImpl implements Console {
     }
 
     @Override
-    public @NonNull PlatformPlayer executeCommand(@NonNull String command) {
+    public @NonNull PlatformUser executeCommand(@NonNull String command) {
         serverAdapter.get().consoleExecuteCommand(command);
         return this;
     }
 
     @Override
-    public @NonNull PlatformPlayer executeProxyCommand(@NonNull String command) {
+    public @NonNull PlatformUser executeProxyCommand(@NonNull String command) {
         return this;
     }
 
     @Override
-    public @NonNull PlatformPlayer sudoMessage(@NonNull Component message) {
+    public @NonNull PlatformUser sudoMessage(@NonNull Component message) {
         return this;
     }
 
     @Override
-    public @NonNull PlatformPlayer kick(@NonNull Component reason) {
+    public @NonNull PlatformUser kick(@NonNull Component reason) {
         return this;
     }
 
     @Override
-    public @NonNull PlatformPlayer grantPermission(@NonNull String permission) {
+    public @NonNull PlatformUser grantPermission(@NonNull String permission) {
         return this;
     }
 
     @Override
-    public @NonNull PlatformPlayer takePermission(@NonNull String permission) {
+    public @NonNull PlatformUser takePermission(@NonNull String permission) {
         return this;
     }
 
     @Override
-    public boolean isPlayer() {
+    public boolean isConsole() {
         return false;
     }
 

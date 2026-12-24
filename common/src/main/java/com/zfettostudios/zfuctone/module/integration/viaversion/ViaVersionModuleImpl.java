@@ -3,13 +3,13 @@ package com.zfettostudios.zfuctone.module.integration.viaversion;
 import com.viaversion.viaversion.api.Via;
 import com.zfettostudios.zfuctone.ZFuctone;
 import com.zfettostudios.zfuctone.model.config.setting.PermissionSetting;
-import com.zfettostudios.zfuctone.model.value.text.ValueString;
+import com.zfettostudios.zfuctone.model.value.text.ListOrString;
 import com.zfettostudios.zfuctone.module.Module;
 import com.zfettostudios.zfuctone.file.FileFacade;
 import com.zfettostudios.zfuctone.model.config.IntegrationConfig;
 import com.zfettostudios.zfuctone.model.constant.type.LocalizationType;
 import com.zfettostudios.zfuctone.module.integration.IntegrationModuleImpl;
-import com.zfettostudios.zfuctone.platform.entity.PlatformPlayer;
+import com.zfettostudios.zfuctone.platform.user.PlatformUser;
 import com.zfettostudios.zfuctone.util.lazy.LazyInstance;
 import com.zfettostudios.zfuctone.annotation.NonNull;
 import com.zfettostudios.zfuctone.annotation.Nullable;
@@ -77,14 +77,15 @@ public class ViaVersionModuleImpl extends IntegrationModuleImpl implements ViaVe
     }
 
     @Override
-    public @Nullable String getDisplayVersion(@NonNull PlatformPlayer player) {
+    public @Nullable String getDisplayVersion(@NonNull
+                                              PlatformUser player) {
         requireNonNull(player, "player");
 
         if (!isEnable()) return null;
 
-        ValueString valueString = fileFacade.get().localizationOrDefault(player.getLocale(), LocalizationType.PLAYER)
+        ListOrString listOrString = fileFacade.get().localizationOrDefault(player.getLocale(), LocalizationType.PLAYER)
             .message().player().version().java().get(getProtocolVersion(player.uuid()));
-        if (valueString != null) return valueString.asString();
+        if (listOrString != null) return listOrString.asString();
 
         return getVersion(player.uuid());
     }

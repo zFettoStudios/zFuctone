@@ -19,10 +19,6 @@ import static com.zfettostudios.zfuctone.util.Utils.requireNonNull;
 public class Localization {
     private final Map<String, Object> values = new ConcurrentHashMap<>();
 
-    public Localization() {
-
-    }
-
     @JsonAnySetter
     public void put(@NonNull String key, @NonNull Object value) {
         requireNonNull(key, "key");

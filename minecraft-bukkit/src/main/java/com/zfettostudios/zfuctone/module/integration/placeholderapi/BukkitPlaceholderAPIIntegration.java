@@ -6,7 +6,7 @@ import com.zfettostudios.zfuctone.provider.ZFuctoneProvider;
 import com.zfettostudios.zfuctone.model.config.IntegrationConfig;
 import com.zfettostudios.zfuctone.model.constant.BuildConstant;
 import com.zfettostudios.zfuctone.module.integration.IntegrationHook;
-import com.zfettostudios.zfuctone.platform.entity.PlatformPlayer;
+import com.zfettostudios.zfuctone.platform.user.PlatformUser;
 import com.zfettostudios.zfuctone.platform.registry.PlaceholderRegistry;
 import com.zfettostudios.zfuctone.scheduler.TaskScheduler;
 import com.zfettostudios.zfuctone.service.PlatformPlayerService;
@@ -72,14 +72,14 @@ public class BukkitPlaceholderAPIIntegration extends PlaceholderExpansion implem
     @Override
     public @Nullable String onPlaceholderRequest(Player player, @NotNull String params) {
         params = params.toLowerCase();
-        FormattingContext context = FormattingContext.build(params);
+        FormattingContext context = FormattingContext.empty(params);
 
         if (player == null) return null;
 
-        PlatformPlayer platformPlayer = playerService.get().getPlayer(player.getUniqueId());
-        if (platformPlayer == null) return null;
+        PlatformUser user = playerService.get().getPlayer(player.getUniqueId());
+        if (user == null) return null;
 
-        context.setSender(platformPlayer);
+        context.setSender(user);
 
         for (Map<String, Function<FormattingContext, String>> modulePlaceholders : placeholderRegistry.get().getPlaceholders().values()) {
             for (Map.Entry<String, Function<FormattingContext, String>> entry : modulePlaceholders.entrySet())

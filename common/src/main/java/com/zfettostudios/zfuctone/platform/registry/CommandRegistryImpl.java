@@ -2,7 +2,7 @@ package com.zfettostudios.zfuctone.platform.registry;
 
 import lombok.Getter;
 
-import com.zfettostudios.zfuctone.platform.entity.PlatformPlayer;
+import com.zfettostudios.zfuctone.platform.user.PlatformUser;
 import org.incendo.cloud.CloudCapability;
 import org.incendo.cloud.Command;
 import org.incendo.cloud.CommandManager;
@@ -20,7 +20,7 @@ import java.util.function.Function;
 
 @Getter
 public abstract class CommandRegistryImpl implements CommandRegistry {
-    private final CommandManager<PlatformPlayer> commandManager = buildCommandManager();
+    private final CommandManager<PlatformUser> commandManager = buildCommandManager();
     private final Map<Class<?>, Set<String>> commands = new ConcurrentHashMap<>();
 
     public CommandRegistryImpl() {
@@ -31,14 +31,14 @@ public abstract class CommandRegistryImpl implements CommandRegistry {
 
     @Override
     public @NonNull CommandRegistry register(@NonNull Class<?> moduleClass,
-                                             @NonNull Function<@NonNull CommandManager<PlatformPlayer>,
-                                        Command.@NonNull Builder<PlatformPlayer>> builder) {
-        Command.Builder<PlatformPlayer> commandBuilder = builder.apply(commandManager);
+                                             @NonNull Function<@NonNull CommandManager<PlatformUser>,
+                                        Command.@NonNull Builder<PlatformUser>> builder) {
+        Command.Builder<PlatformUser> commandBuilder = builder.apply(commandManager);
 
         Permission permission = commandBuilder.commandPermission();
         String permissionName = permission.permissionString();
 
-        Command<PlatformPlayer> command = permissionName == null || permissionName.isEmpty()
+        Command<PlatformUser> command = permissionName == null || permissionName.isEmpty()
             ? commandBuilder.build()
             : commandBuilder.permission(player ->
                 PermissionResult.of(player.hasPermission(permissionName), permission)).build();
@@ -113,5 +113,5 @@ public abstract class CommandRegistryImpl implements CommandRegistry {
         return commands.get(moduleClass);
     }
 
-    protected abstract CommandManager<PlatformPlayer> buildCommandManager();
+    protected abstract CommandManager<PlatformUser> buildCommandManager();
 }

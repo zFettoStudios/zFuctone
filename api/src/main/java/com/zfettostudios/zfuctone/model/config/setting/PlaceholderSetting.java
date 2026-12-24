@@ -14,7 +14,7 @@ import static com.zfettostudios.zfuctone.util.Utils.requireNonNull;
 @NoArgsConstructor
 @Accessors(fluent = true)
 public class PlaceholderSetting implements EnableSetting {
-    private Boolean enable;
+    private boolean enable;
     private String name;
 
     public PlaceholderSetting(@NonNull String name) {

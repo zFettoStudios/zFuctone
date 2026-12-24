@@ -3,7 +3,7 @@ package com.zfettostudios.zfuctone.model.context;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 
-import com.zfettostudios.zfuctone.platform.entity.PlatformPlayer;
+import com.zfettostudios.zfuctone.platform.user.PlatformUser;
 import com.zfettostudios.zfuctone.annotation.NonNull;
 import com.zfettostudios.zfuctone.annotation.Nullable;
 
@@ -16,7 +16,7 @@ import static com.zfettostudios.zfuctone.util.Utils.requireNonNull;
 @NoArgsConstructor
 public class FormattingContextImpl implements FormattingContext {
     private final Map<String, Object> rawContext = new ConcurrentHashMap<>();
-    private PlatformPlayer sender;
+    private PlatformUser sender;
     private String rawText;
 
     public FormattingContextImpl(String rawText) {
@@ -58,11 +58,12 @@ public class FormattingContextImpl implements FormattingContext {
         return rawContext.remove(requireNonNull(key, "key"));
     }
 
-    public @NonNull PlatformPlayer setSender(@NonNull PlatformPlayer sender) {
+    public @NonNull PlatformUser setSender(@NonNull
+                                           PlatformUser sender) {
         return this.sender = requireNonNull(sender, "sender");
     }
 
-    public @Nullable PlatformPlayer getSender() {
+    public @Nullable PlatformUser getSender() {
         return sender;
     }
 

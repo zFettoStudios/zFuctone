@@ -1,6 +1,6 @@
 package com.zfettostudios.zfuctone.platform.registry;
 
-import com.zfettostudios.zfuctone.platform.entity.PlatformPlayer;
+import com.zfettostudios.zfuctone.platform.user.PlatformUser;
 import org.incendo.cloud.Command;
 import org.incendo.cloud.CommandManager;
 import com.zfettostudios.zfuctone.annotation.NonNull;
@@ -9,8 +9,8 @@ import java.util.function.Function;
 
 public interface CommandRegistry {
     @NonNull CommandRegistry register(@NonNull Class<?> moduleClass,
-                                      @NonNull Function<@NonNull CommandManager<PlatformPlayer>,
-                                          Command.@NonNull Builder<PlatformPlayer>> builder);
+                                      @NonNull Function<@NonNull CommandManager<PlatformUser>,
+                                          Command.@NonNull Builder<PlatformUser>> builder);
 
     @NonNull CommandRegistry unregister(@NonNull Class<?> moduleClass, @NonNull String commandName);
     @NonNull CommandRegistry unregister(@NonNull String commandName);
@@ -18,5 +18,5 @@ public interface CommandRegistry {
     @NonNull CommandRegistry unregisterAll(@NonNull Class<?> moduleClass);
     @NonNull CommandRegistry unregisterAll();
 
-    @NonNull CommandManager<PlatformPlayer> getCommandManager();
+    @NonNull CommandManager<PlatformUser> getCommandManager();
 }

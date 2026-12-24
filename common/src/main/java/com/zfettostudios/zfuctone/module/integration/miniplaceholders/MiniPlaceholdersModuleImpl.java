@@ -6,7 +6,7 @@ import com.zfettostudios.zfuctone.model.config.PermissionConfig;
 import com.zfettostudios.zfuctone.module.Module;
 import com.zfettostudios.zfuctone.module.integration.IntegrationHook;
 import com.zfettostudios.zfuctone.module.integration.IntegrationModuleImpl;
-import com.zfettostudios.zfuctone.platform.entity.PlatformPlayer;
+import com.zfettostudios.zfuctone.platform.user.PlatformUser;
 import com.zfettostudios.zfuctone.provider.ZFuctoneProvider;
 import com.zfettostudios.zfuctone.scheduler.TaskScheduler;
 import com.zfettostudios.zfuctone.util.lazy.LazyInstance;
@@ -47,7 +47,8 @@ public class MiniPlaceholdersModuleImpl extends IntegrationModuleImpl implements
     }
 
     @Override
-    public @NonNull Component setPlaceholders(@NonNull PlatformPlayer sender,
+    public @NonNull Component setPlaceholders(@NonNull
+                                              PlatformUser sender,
                                               @NonNull String input, @NonNull TagResolver... tagResolvers) {
         requireNonNull(sender, "sender");
         requireNonNull(input, "input");

@@ -11,7 +11,7 @@ import com.zfettostudios.zfuctone.annotation.NonNull;
 @Getter(onMethod_ = @NonNull)
 @Setter(onMethod_ = @NonNull, onParam_ = @NonNull)
 @Accessors(fluent = true)
-@AllArgsConstructor(onConstructor_ = @NonNull)
+@AllArgsConstructor
 public class PermissionCommand {
     private boolean enable;
     private String name;

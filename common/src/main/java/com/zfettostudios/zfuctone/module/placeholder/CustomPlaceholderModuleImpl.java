@@ -13,7 +13,7 @@ import com.zfettostudios.zfuctone.model.config.setting.PermissionSetting;
 import com.zfettostudios.zfuctone.model.config.setting.PlaceholderValueSetting;
 import com.zfettostudios.zfuctone.model.constant.type.LocalizationType;
 import com.zfettostudios.zfuctone.module.integration.placeholderapi.PlaceholderAPIModule;
-import com.zfettostudios.zfuctone.platform.entity.PlatformPlayer;
+import com.zfettostudios.zfuctone.platform.user.PlatformUser;
 import com.zfettostudios.zfuctone.util.lazy.LazyInstance;
 import com.zfettostudios.zfuctone.annotation.NonNull;
 
@@ -75,7 +75,7 @@ public class CustomPlaceholderModuleImpl extends ExtendedModule implements Custo
 
     private Function<FormattingContext, String> createHandler(String placeholderKey, PlaceholderValueSetting valueSetting) {
         return context -> {
-            PlatformPlayer sender = context.getSender();
+            PlatformUser sender = context.getSender();
             if (sender == null) return null;
 
             Set<String> resolving = RESOLVING.get();

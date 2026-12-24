@@ -1,10 +1,11 @@
 package com.zfettostudios.zfuctone.factory;
 
 import com.zfettostudios.zfuctone.ZFuctone;
+import com.zfettostudios.zfuctone.model.value.text.ListOrString;
 import com.zfettostudios.zfuctone.util.GetMessage;
 import com.zfettostudios.zfuctone.util.GetMessageImpl;
 import com.zfettostudios.zfuctone.model.config.localization.Localization;
-import com.zfettostudios.zfuctone.platform.entity.PlatformPlayer;
+import com.zfettostudios.zfuctone.platform.user.PlatformUser;
 import com.zfettostudios.zfuctone.util.lazy.LazyInstance;
 import com.zfettostudios.zfuctone.util.lazy.LazyInstanceImpl;
 import com.zfettostudios.zfuctone.annotation.NonNull;
@@ -34,14 +35,12 @@ public class UtilFactoryImpl implements UtilFactory {
     }
 
     @Override
-    public @NonNull GetMessage buildGetMessageOfPlayer(@NonNull Function<@NonNull PlatformPlayer,
-        @NonNull String> function) {
-        return new GetMessageImpl(requireNonNull(function, "function"), null);
+    public GetMessage buildGetMessageOfPlayer(Function<@NonNull PlatformUser, @NonNull ListOrString> getMessage) {
+        return new GetMessageImpl(requireNonNull(getMessage, "getMessage"), null);
     }
 
     @Override
-    public @NonNull GetMessage buildGetMessageOfLocalization(@NonNull Function<@NonNull Localization,
-        @NonNull String> function) {
-        return new GetMessageImpl(null, requireNonNull(function, "function"));
+    public GetMessage buildGetMessageOfLocalization(Function<@NonNull Localization, @NonNull ListOrString> getMessage) {
+        return new GetMessageImpl(null, requireNonNull(getMessage, "getMessage"));
     }
 }

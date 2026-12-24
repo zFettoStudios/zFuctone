@@ -5,7 +5,7 @@ import com.zfettostudios.zfuctone.model.config.PlaceholderConfig;
 import com.zfettostudios.zfuctone.model.config.setting.PermissionSetting;
 import com.zfettostudios.zfuctone.model.config.setting.PlaceholderSetting;
 import com.zfettostudios.zfuctone.module.ExtendedModule;
-import com.zfettostudios.zfuctone.platform.entity.PlatformPlayer;
+import com.zfettostudios.zfuctone.platform.user.PlatformUser;
 import com.zfettostudios.zfuctone.provider.ZFuctoneProvider;
 import com.zfettostudios.zfuctone.annotation.NonNull;
 
@@ -33,7 +33,7 @@ public abstract class StandardPlaceholderModuleImpl<T> extends ExtendedModule {
     }
 
     protected void register(PlaceholderSetting setting, PermissionSetting permission,
-                          Function<PlatformPlayer, String> handler) {
+                          Function<PlatformUser, String> handler) {
         if (!setting.enable()) return;
 
         permissionRegistry.get().register(PlayerPlaceholderModule.class, permission.name(), permission.type());

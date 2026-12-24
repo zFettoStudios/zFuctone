@@ -1,36 +1,62 @@
 package com.zfettostudios.zfuctone.model.value.text;
 
-import com.zfettostudios.zfuctone.provider.FactoryProvider;
-import com.zfettostudios.zfuctone.annotation.NonNull;
-import com.zfettostudios.zfuctone.annotation.Nullable;
+import lombok.Getter;
 
+import com.zfettostudios.zfuctone.annotation.NonNull;
+import com.zfettostudios.zfuctone.util.Utils;
+
+import java.util.Arrays;
 import java.util.List;
 
-public interface ValueString {
-    static @NonNull ValueString build() {
-        return FactoryProvider.modelFactory().buildValueString();
-    }
-    static @NonNull ValueString build(@NonNull String string) {
-        return FactoryProvider.modelFactory().buildValueString(string);
-    }
-    static @NonNull ValueString build(@NonNull List<String> list) {
-        return FactoryProvider.modelFactory().buildValueString(list);
-    }
-    static @NonNull ValueString build(@NonNull String... list) {
-        return FactoryProvider.modelFactory().buildValueString(list);
+public class ValueString {
+    @Getter(onMethod_ = @NonNull)
+    private List<String> list;
+    private String string;
+
+    public ValueString(@NonNull List<String> list) {
+        Utils.requireNonNull(list, "list");
+
+        this.list = list;
+        setString();
     }
 
-    boolean isList();
-    boolean isString();
+    public ValueString(@NonNull String... strings) {
+        Utils.requireNonNull(strings, "strings");
 
-    @Nullable List<String> getList();
-    @Nullable String getString();
+        this.list = Arrays.asList(strings);
+        setString();
+    }
 
-    @NonNull List<String> setList(@NonNull List<String> list);
-    @NonNull String setString(@NonNull String string);
+    public @NonNull String get() {
+        return string;
+    }
 
-    @NonNull String asString();
-    @NonNull List<String> asList();
+    public @NonNull ValueString set(@NonNull List<String> list) {
+        Utils.requireNonNull(list, "list");
 
-    @NonNull ValueString set(@NonNull ValueString valueString);
+        this.list = list;
+        setString();
+
+        return this;
+    }
+
+    public @NonNull ValueString set(@NonNull String... strings) {
+        Utils.requireNonNull(strings, "strings");
+
+        this.list = Arrays.asList(strings);
+        setString();
+
+        return this;
+    }
+
+    private void setString() {
+        if (list.isEmpty()) this.string = "";
+        this.string = String.join("", list);
+    }
+
+    public boolean isEmpty() {
+        if (list.isEmpty() && !string.isEmpty()) string = "";
+
+        return list.isEmpty();
+    }
 }

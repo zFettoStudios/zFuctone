@@ -7,7 +7,7 @@ import lombok.Setter;
 import lombok.experimental.Accessors;
 
 import com.zfettostudios.zfuctone.model.event.Event;
-import com.zfettostudios.zfuctone.platform.entity.PlatformPlayer;
+import com.zfettostudios.zfuctone.platform.user.PlatformUser;
 import com.zfettostudios.zfuctone.annotation.NonNull;
 
 @Getter(onMethod_ = @NonNull)
@@ -15,7 +15,7 @@ import com.zfettostudios.zfuctone.annotation.NonNull;
 @Accessors(fluent = true)
 @RequiredArgsConstructor
 public class PlayerJoinEvent implements Event {
-    private final PlatformPlayer player;
+    private final PlatformUser player;
     @Getter(value = AccessLevel.NONE)
     private final @NonNull Runnable removeJoinMessage;
     private boolean cancelled = false;
